@@ -1,6 +1,5 @@
 import { Capacitor } from '@capacitor/core';
 import { App as CapacitorApp } from '@capacitor/app';
-import { Preferences } from '@capacitor/preferences';
 import { StatusBar, Style } from '@capacitor/status-bar';
 import { Keyboard } from '@capacitor/keyboard';
 import { SplashScreen } from '@capacitor/splash-screen';
@@ -96,62 +95,6 @@ export function resolveApiEndpoint(
   }
 
   return normalizedPath;
-}
-
-/**
- * espelha assincronamente uma chave do localStorage no armazenamento nativo
- * SharedPreferences do Android (`@capacitor/preferences`), prevenindo perda de dados
- * caso o sistema Android limpe o cache da WebView.
- */
-export async function mirrorKeyToNativePreferences(
-  key: string,
-  value: string | null
-): Promise<void> {
-  try {
-    if (value === null) {
-      await Preferences.remove({ key });
-    } else {
-      await Preferences.set({ key, value });
-    }
-  } catch {
-    // Ignora silenciosamente em ambientes de teste Node sem DOM/Capacitor
-  }
-}
-
-/**
- * Sincroniza bidirecionalmente o `localStorage` com o `@capacitor/preferences` na inicialização:
- * 1. Se uma chave existir no `Preferences` nativo mas tiver sido limpa do `localStorage` da WebView,
- *    restaura imediatamente para o `localStorage`.
- * 2. Se uma chave existir no `localStorage`, garante que esteja salva no `Preferences` nativo.
- */
-export async function hydrateLocalStorageFromNativePreferences(
-  keys: string[]
-): Promise<{ restoredKeys: string[]; backedUpKeys: string[] }> {
-  const restoredKeys: string[] = [];
-  const backedUpKeys: string[] = [];
-
-  if (typeof localStorage === 'undefined') {
-    return { restoredKeys, backedUpKeys };
-  }
-
-  for (const key of keys) {
-    try {
-      const localVal = localStorage.getItem(key);
-      const { value: nativeVal } = await Preferences.get({ key });
-
-      if ((localVal === null || localVal === '') && nativeVal !== null && nativeVal !== '') {
-        localStorage.setItem(key, nativeVal);
-        restoredKeys.push(key);
-      } else if (localVal !== null && localVal !== '' && localVal !== nativeVal) {
-        await Preferences.set({ key, value: localVal });
-        backedUpKeys.push(key);
-      }
-    } catch {
-      // Continua para as demais chaves se o plugin não estiver disponível
-    }
-  }
-
-  return { restoredKeys, backedUpKeys };
 }
 
 /**

@@ -5,7 +5,7 @@ import {
   buildWorkoutHistoryCSV,
   DEFAULT_PREFERENCES,
   validateBackupPayload
-} from './storage';
+} from '../data';
 import { DEFAULT_METRICS, DEFAULT_PROFILE, INITIAL_AI_WORKOUTS } from './constants';
 import { CheckinRecord, CompletedWorkout } from '../types';
 

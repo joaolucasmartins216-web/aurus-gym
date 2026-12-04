@@ -24,7 +24,7 @@ import {
   buildFullBackupPayload,
   isValidActiveSession,
   validateBackupPayload
-} from './storage';
+} from '../data';
 import { DEFAULT_METRICS, DEFAULT_PROFILE } from './constants';
 import { CompletedWorkout, SetLog, WorkoutDay } from '../types';
 

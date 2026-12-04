@@ -5,6 +5,11 @@ import '@fontsource/ibm-plex-mono/500.css';
 import '@fontsource/ibm-plex-mono/600.css';
 import '@fontsource/ibm-plex-mono/700.css';
 import App from './App.tsx';
+import { initDataLayer } from './data';
 import './index.css';
 
-createRoot(document.getElementById('root')!).render(<App />);
+// Restaura os dados salvos ANTES de desenhar a tela (evita que valores padrão
+// sobrescrevam o backup nativo do Android).
+initDataLayer().finally(() => {
+  createRoot(document.getElementById('root')!).render(<App />);
+});

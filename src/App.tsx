@@ -18,32 +18,7 @@ import {
 } from './types';
 import { calculateGoldenAnalysis } from './utils/goldenMath';
 import { ALL_WEEK_DAYS, DEFAULT_PROFILE, DEFAULT_METRICS, INITIAL_AI_WORKOUTS, HYBRID_WORKOUT_TEMPLATE } from './utils/constants';
-import {
-  clearActiveSession,
-  exportFullBackupJSON,
-  loadActiveSession,
-  loadCheckins,
-  loadCustomExercises,
-  loadCustomWorkouts,
-  loadLastWeights,
-  loadMetrics,
-  loadOnboardingCompleted,
-  loadPreferences,
-  loadProfile,
-  loadWorkoutHistory,
-  saveActiveSession,
-  saveCheckins,
-  saveCustomExercises,
-  saveCustomWorkouts,
-  saveLastWeights,
-  saveMetrics,
-  saveOnboardingCompleted,
-  savePreferences,
-  saveProfile,
-  saveWorkoutHistory,
-  syncAllStorageWithNativePreferences,
-  validateBackupPayload
-} from './utils/storage';
+import { exportFullBackupJSON, repository, validateBackupPayload } from './data';
 import {
   BackNavigationStateSnapshot,
   initCapacitorNativeShell,
@@ -102,7 +77,7 @@ import {
 
 export default function App() {
   // Load persisted incomplete session once on boot
-  const [initialPersistedSession] = useState<ActiveWorkoutSession | null>(() => loadActiveSession());
+  const [initialPersistedSession] = useState<ActiveWorkoutSession | null>(() => repository.get('activeSession'));
 
   // Navigation & UI States
   const [activeTab, setActiveTab] = useState<string>(() =>
@@ -113,22 +88,22 @@ export default function App() {
   const [showDailyGuideModal, setShowDailyGuideModal] = useState(false);
 
   // Profile & Biometrics
-  const [profile, setProfile] = useState<UserProfile>(loadProfile);
-  const [metrics, setMetrics] = useState<BiometricMetrics>(loadMetrics);
+  const [profile, setProfile] = useState<UserProfile>(() => repository.get('profile'));
+  const [metrics, setMetrics] = useState<BiometricMetrics>(() => repository.get('metrics'));
   const [wizardStep, setWizardStep] = useState(1);
-  const [onboardingCompleted, setOnboardingCompleted] = useState<boolean>(loadOnboardingCompleted);
+  const [onboardingCompleted, setOnboardingCompleted] = useState<boolean>(() => repository.get('onboardingDone'));
   const [isSavingMetrics, setIsSavingMetrics] = useState(false);
 
   // 3D Scanner Selected Part
   const [selectedPartKey, setSelectedPartKey] = useState<BodyPartKey>('ombros');
 
   // Workouts & Arena
-  const [customAiWorkouts, setCustomAiWorkouts] = useState<WorkoutDay[] | null>(loadCustomWorkouts);
+  const [customAiWorkouts, setCustomAiWorkouts] = useState<WorkoutDay[] | null>(() => repository.get('customWorkouts'));
   const [selectedDayId, setSelectedDayId] = useState<string>(() => {
     if (initialPersistedSession?.dayId) {
       return initialPersistedSession.dayId;
     }
-    const savedProfile = loadProfile();
+    const savedProfile = repository.get('profile');
     const activeDays =
       Array.isArray(savedProfile.diasSelecionados) && savedProfile.diasSelecionados.length > 0
         ? savedProfile.diasSelecionados
@@ -166,7 +141,7 @@ export default function App() {
   const [sessionSets, setSessionSets] = useState<Record<string, SetLog[]>>(
     () => initialPersistedSession?.sessionSets ?? {}
   );
-  const [lastExerciseWeights, setLastExerciseWeights] = useState<Record<string, number>>(loadLastWeights);
+  const [lastExerciseWeights, setLastExerciseWeights] = useState<Record<string, number>>(() => repository.get('lastWeights'));
   const [isSavingWorkout, setIsSavingWorkout] = useState(false);
   const [swappingExerciseId, setSwappingExerciseId] = useState<string | null>(null);
 
@@ -213,10 +188,10 @@ export default function App() {
   ]);
 
   // History, Checkins & Custom Exercises Catalog
-  const [checkins, setCheckins] = useState<CheckinRecord[]>(loadCheckins);
-  const [workoutHistory, setWorkoutHistory] = useState<CompletedWorkout[]>(loadWorkoutHistory);
-  const [customExercises, setCustomExercises] = useState<CatalogExercise[]>(loadCustomExercises);
-  const [preferences, setPreferences] = useState<AppPreferences>(loadPreferences);
+  const [checkins, setCheckins] = useState<CheckinRecord[]>(() => repository.get('checkins'));
+  const [workoutHistory, setWorkoutHistory] = useState<CompletedWorkout[]>(() => repository.get('workoutHistory'));
+  const [customExercises, setCustomExercises] = useState<CatalogExercise[]>(() => repository.get('customExercises'));
+  const [preferences, setPreferences] = useState<AppPreferences>(() => repository.get('preferences'));
   const [profileSubView, setProfileSubView] = useState<ProfileSubView>('profile_home');
   const [initialEvolutionExerciseId, setInitialEvolutionExerciseId] = useState<string | null>(null);
   const [initialEvolutionSubView, setInitialEvolutionSubView] = useState<
@@ -244,35 +219,35 @@ export default function App() {
 
   // Save changes to storage
   useEffect(() => {
-    saveProfile(profile);
+    repository.set('profile', profile);
   }, [profile]);
 
   useEffect(() => {
-    saveMetrics(metrics);
+    repository.set('metrics', metrics);
   }, [metrics]);
 
   useEffect(() => {
-    saveCustomWorkouts(customAiWorkouts);
+    repository.set('customWorkouts', customAiWorkouts);
   }, [customAiWorkouts]);
 
   useEffect(() => {
-    saveLastWeights(lastExerciseWeights);
+    repository.set('lastWeights', lastExerciseWeights);
   }, [lastExerciseWeights]);
 
   useEffect(() => {
-    saveCheckins(checkins);
+    repository.set('checkins', checkins);
   }, [checkins]);
 
   useEffect(() => {
-    saveWorkoutHistory(workoutHistory);
+    repository.set('workoutHistory', workoutHistory);
   }, [workoutHistory]);
 
   useEffect(() => {
-    saveCustomExercises(customExercises);
+    repository.set('customExercises', customExercises);
   }, [customExercises]);
 
   useEffect(() => {
-    savePreferences(preferences);
+    repository.set('preferences', preferences);
   }, [preferences]);
 
   // Pure Golden Ratio calculation
@@ -564,46 +539,12 @@ export default function App() {
 
   useEffect(() => {
     if (activeSessionSnapshot) {
-      saveActiveSession(activeSessionSnapshot);
+      repository.set('activeSession', activeSessionSnapshot);
     }
   }, [activeSessionSnapshot]);
 
-  // Hidratação e espelhamento nativo Android (@capacitor/preferences) na inicialização
-  useEffect(() => {
-    let mounted = true;
-    syncAllStorageWithNativePreferences()
-      .then(({ restoredKeys }) => {
-        if (!mounted || restoredKeys.length === 0) return;
-        setProfile(loadProfile());
-        setMetrics(loadMetrics());
-        setCustomAiWorkouts(loadCustomWorkouts());
-        setLastExerciseWeights(loadLastWeights());
-        setCheckins(loadCheckins());
-        setWorkoutHistory(loadWorkoutHistory());
-        setCustomExercises(loadCustomExercises());
-        setPreferences(loadPreferences());
-        setOnboardingCompleted(loadOnboardingCompleted());
-        const restoredSession = loadActiveSession();
-        if (restoredSession && stopwatch.status === 'not_started') {
-          setSelectedDayId(restoredSession.dayId);
-          setActiveExerciseIndex(restoredSession.activeExerciseIndex);
-          setArenaPhase(restoredSession.arenaPhase);
-          setMobilityChecked(restoredSession.mobilityChecked);
-          setCardioCompleted(restoredSession.cardioCompleted);
-          setSessionSets(restoredSession.sessionSets);
-          setStopwatch(restoredSession.stopwatch);
-          setRestTimer(restoredSession.restTimer);
-          setActiveSessionId(restoredSession.sessionId);
-          setSessionStartedAtMs(restoredSession.startedAtMs);
-          setShowResumeBanner(true);
-          setActiveTab('executar');
-        }
-      })
-      .catch(() => {});
-    return () => {
-      mounted = false;
-    };
-  }, []);
+  // A restauração do backup nativo do Android acontece em main.tsx (initDataLayer),
+  // ANTES desta tela montar — por isso os estados acima já nascem com os dados restaurados.
 
   // Referência atualizada para navegação pelo botão Voltar do Android e ciclo de vida nativo
   const backNavStateRef = useRef<BackNavigationStateSnapshot>({
@@ -708,9 +649,9 @@ export default function App() {
       },
       onAppBackground: () => {
         if (activeSessionRef.current) {
-          saveActiveSession(activeSessionRef.current);
+          repository.set('activeSession', activeSessionRef.current);
         }
-        void syncAllStorageWithNativePreferences();
+        void repository.flushDurableBackup();
       },
       onAppResume: () => {
         const currentNow = Date.now();
@@ -874,7 +815,7 @@ export default function App() {
 
   const resetActiveSessionState = useCallback(
     (targetDayWorkout?: WorkoutDay, weightsMap: Record<string, number> = lastExerciseWeights) => {
-      clearActiveSession();
+      repository.set('activeSession', null);
       setActiveSessionId(null);
       setSessionStartedAtMs(null);
       setStopwatch(createInitialStopwatchState());
@@ -971,9 +912,9 @@ export default function App() {
 
   const handleSaveAndFinishWizard = (goToTab = 'scanner') => {
     setIsSavingMetrics(true);
-    saveMetrics(metrics);
-    saveProfile(profile);
-    saveOnboardingCompleted(true);
+    repository.set('metrics', metrics);
+    repository.set('profile', profile);
+    repository.set('onboardingDone', true);
     setOnboardingCompleted(true);
     setIsSavingMetrics(false);
     showToast('Diagnóstico Biométrico salvo! Avatar 3D calibrado.', 'emerald');
@@ -1127,8 +1068,8 @@ export default function App() {
       });
 
       // Persist workoutHistory and lastExerciseWeights BEFORE clearing active session
-      saveLastWeights(result.updatedLastWeights);
-      saveWorkoutHistory(result.updatedHistory);
+      repository.set('lastWeights', result.updatedLastWeights);
+      repository.set('workoutHistory', result.updatedHistory);
       setLastExerciseWeights(result.updatedLastWeights);
       setWorkoutHistory(result.updatedHistory);
 
@@ -1160,7 +1101,7 @@ export default function App() {
         const updated = prev.map((wk) =>
           wk.id === workoutId ? { ...wk, sessionRpe: rpe, sessionNotes: notes } : wk
         );
-        saveWorkoutHistory(updated);
+        repository.set('workoutHistory', updated);
         return updated;
       });
     },
@@ -1423,7 +1364,7 @@ export default function App() {
       if (data.profile) setProfile(data.profile);
       if (data.metrics) setMetrics(data.metrics);
       if (data.profile || data.metrics) {
-        saveOnboardingCompleted(true);
+        repository.set('onboardingDone', true);
         setOnboardingCompleted(true);
       }
       if (data.lastExerciseWeights) setLastExerciseWeights(data.lastExerciseWeights);
@@ -1469,7 +1410,7 @@ export default function App() {
 
       if (data.activeSession) {
         const restored = data.activeSession;
-        saveActiveSession(restored);
+        repository.set('activeSession', restored);
         setActiveSessionId(restored.sessionId);
         setSessionStartedAtMs(restored.startedAtMs);
         setSelectedDayId(restored.dayId);
@@ -1502,17 +1443,17 @@ export default function App() {
   );
 
   const handleExportBackup = () => {
-    exportFullBackupJSON(
+    exportFullBackupJSON(repository, {
       profile,
       metrics,
-      customAiWorkouts,
-      lastExerciseWeights,
+      customWorkouts: customAiWorkouts,
+      lastWeights: lastExerciseWeights,
       checkins,
       workoutHistory,
-      activeSessionSnapshot,
+      activeSession: activeSessionSnapshot,
       customExercises,
       preferences
-    );
+    });
     showToast(
       activeSessionSnapshot
         ? 'Backup completo (incluindo sessão ativa em andamento) exportado!'
@@ -1646,7 +1587,7 @@ export default function App() {
         onCompleteOnboarding={(updatedProfile, updatedMetrics, destination = 'inicio') => {
           setProfile(updatedProfile);
           setMetrics(updatedMetrics);
-          saveOnboardingCompleted(true);
+          repository.set('onboardingDone', true);
           setOnboardingCompleted(true);
           setShowOnboardingModal(false);
           setActiveTab(destination);
@@ -1821,7 +1762,7 @@ export default function App() {
               }}
               onSaveFullProfile={(updatedProfile) => {
                 setProfile(updatedProfile);
-                saveOnboardingCompleted(true);
+                repository.set('onboardingDone', true);
                 setOnboardingCompleted(true);
                 showToast('Perfil e rotina atualizados com sucesso!', 'emerald');
               }}

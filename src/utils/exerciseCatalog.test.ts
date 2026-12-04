@@ -9,7 +9,7 @@ import {
   getExercisePersonalHistorySummary
 } from './exerciseCatalog';
 import { INITIAL_AI_WORKOUTS, DEFAULT_METRICS, DEFAULT_PROFILE } from './constants';
-import { buildFullBackupPayload, validateBackupPayload } from './storage';
+import { buildFullBackupPayload, validateBackupPayload } from '../data';
 import { CompletedWorkout, SetLog } from '../types';
 
 test('1. Carregamento do catálogo: preserva todos os IDs originais (e1..e27) da Arena e inclui variações clássicas', () => {

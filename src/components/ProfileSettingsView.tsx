@@ -44,11 +44,7 @@ import {
   WorkoutDay
 } from '../types';
 import { cleanDisplayText, isUserDataConfirmed } from '../utils/dashboardLogic';
-import {
-  calculateLocalStorageUsageBytes,
-  exportWorkoutHistoryCSV,
-  loadLastBackupAt
-} from '../utils/storage';
+import { exportWorkoutHistoryCSV, repository } from '../data';
 
 export type ProfileSubView = 'profile_home' | 'edit_profile' | 'settings' | 'backup';
 
@@ -950,8 +946,8 @@ export function ProfileSettingsView({
   // SUBVIEW 4: DADOS E BACKUP (dados_e_backup_aurus_gym)
   // ============================================================================
   if (subView === 'backup') {
-    const storageStats = calculateLocalStorageUsageBytes();
-    const lastBackupIso = loadLastBackupAt();
+    const storageStats = repository.usage();
+    const lastBackupIso = repository.get('lastBackupAt');
     const lastBackupLabel = lastBackupIso
       ? new Date(lastBackupIso).toLocaleString('pt-BR', {
           day: '2-digit',
