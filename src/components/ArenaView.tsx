@@ -228,7 +228,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
           particleCount: 70,
           spread: 65,
           origin: { y: 0.65 },
-          colors: ['#D4AF37', '#10B981', '#F59E0B']
+          colors: ['#C9A961', '#5FB38A', '#D9A441']
         });
       } catch {
         // Ignore confetti errors in headless browsers
@@ -266,7 +266,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
         onConfirmDiscard={onConfirmDiscardSession}
       />
 
-      <div className="w-full max-w-md mx-auto lg:max-w-3xl space-y-5 pb-8 text-[#F4F5F7]">
+      <div className="w-full max-w-md mx-auto lg:max-w-3xl space-y-5 pb-8 text-fg">
 
       {/* BANNER DE RETOMADA DE TREINO INTERROMPIDO (STITCH 5._retomar_treino_arena_aurus_gym) */}
       {showResumeBanner && activeSession && (
@@ -282,7 +282,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
       {/* 1. CARD PRINCIPAL DA SESSÃO */}
       <section
         aria-label="Resumo da sessão em andamento"
-        className="bg-[#13151A] rounded-2xl p-4 sm:p-5 border border-white/[0.06] shadow-[0_8px_28px_rgba(0,0,0,0.45)]"
+        className="bg-surface rounded-2xl p-4 sm:p-5 border border-white/[0.06] shadow-[0_8px_28px_rgba(0,0,0,0.45)]"
       >
         {/* Status Indicator + Session Code + AI Trigger */}
         <div className="flex items-center justify-between gap-2 mb-3">
@@ -290,19 +290,19 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
             <span
               className={`w-2 h-2 rounded-full shrink-0 ${
                 sessionStatus === 'running'
-                  ? 'bg-[#10B981] animate-pulse'
+                  ? 'bg-ok animate-pulse'
                   : sessionStatus === 'paused'
                   ? 'bg-amber-400'
-                  : 'bg-[#D4AF37]'
+                  : 'bg-gold'
               }`}
             />
             <span
               className={`text-[11px] font-bold uppercase tracking-wider truncate ${
                 sessionStatus === 'running'
-                  ? 'text-[#10B981]'
+                  ? 'text-ok'
                   : sessionStatus === 'paused'
                   ? 'text-amber-400'
-                  : 'text-[#D4AF37]'
+                  : 'text-gold'
               }`}
             >
               {sessionStatus === 'running'
@@ -313,7 +313,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
             </span>
           </div>
           <div className="flex items-center gap-2 shrink-0">
-            <span className="text-[12px] font-medium text-[#9CA3AF]">
+            <span className="text-[12px] font-medium text-muted">
               Sessão {sessionLetter}
             </span>
             <button
@@ -321,8 +321,8 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
               onClick={() => setShowAiDrawer((prev) => !prev)}
               className={`px-2.5 py-1 rounded-lg border text-[11px] font-bold flex items-center gap-1.5 transition-colors ${
                 showAiDrawer
-                  ? 'bg-[#D4AF37] text-[#08090C] border-[#D4AF37]'
-                  : 'bg-[#1A1D24] text-[#D4AF37] border-[#D4AF37]/30 hover:border-[#D4AF37]/60'
+                  ? 'bg-gold text-ink border-gold'
+                  : 'bg-raised text-gold border-gold/30 hover:border-gold/60'
               }`}
             >
               <Wand2 className="w-3.5 h-3.5" />
@@ -332,7 +332,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
         </div>
 
         {/* Workout Title */}
-        <h1 className="text-[20px] sm:text-[22px] font-extrabold tracking-tight text-[#F4F5F7] leading-tight mb-3">
+        <h1 className="text-[20px] sm:text-[22px] font-extrabold tracking-tight text-fg leading-tight mb-3">
           {displayWorkoutTitle}
         </h1>
 
@@ -357,8 +357,8 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
                 }}
                 className={`px-3 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap transition-all shrink-0 border ${
                   isSelected
-                    ? 'bg-[#D4AF37]/15 text-[#D4AF37] border-[#D4AF37]/50'
-                    : 'bg-[#1A1D24]/70 text-[#9CA3AF] border-white/[0.05] hover:text-[#F4F5F7]'
+                    ? 'bg-gold/15 text-gold border-gold/50'
+                    : 'bg-raised/70 text-muted border-white/[0.05] hover:text-fg'
                 }`}
               >
                 {day.shortDay} · Treino {code}
@@ -369,23 +369,23 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
 
         {/* Collapsible AI Workout Reformulation Panel */}
         {showAiDrawer && (
-          <div className="mb-4 p-3.5 rounded-xl bg-[#1A1D24] border border-[#D4AF37]/30 space-y-3">
+          <div className="mb-4 p-3.5 rounded-xl bg-raised border border-gold/30 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#D4AF37] flex items-center gap-1.5">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-gold flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5" />
                 Reformulação Inteligente (IA)
               </span>
               <button
                 type="button"
                 onClick={() => setShowAiDrawer(false)}
-                className="text-[11px] font-semibold text-[#9CA3AF] hover:text-[#F4F5F7]"
+                className="text-[11px] font-semibold text-muted hover:text-fg"
               >
                 Fechar
               </button>
             </div>
 
             <div>
-              <p className="text-[11px] text-[#9CA3AF] mb-1.5">
+              <p className="text-[11px] text-muted mb-1.5">
                 Dias ativos na semana ({activeSelectedDays.length}d):
               </p>
               <div className="grid grid-cols-7 gap-1">
@@ -398,8 +398,8 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
                       onClick={() => onToggleTrainingDay(d.id)}
                       className={`py-1.5 rounded-lg text-[10px] font-bold border transition-all ${
                         active
-                          ? 'bg-[#D4AF37] text-[#08090C] border-[#D4AF37]'
-                          : 'bg-[#13151A] text-[#6B7280] border-white/[0.06]'
+                          ? 'bg-gold text-ink border-gold'
+                          : 'bg-surface text-subtle border-white/[0.06]'
                       }`}
                     >
                       {d.short}
@@ -415,7 +415,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
                   key={preset.label}
                   type="button"
                   onClick={() => setCustomAiPrompt(preset.prompt)}
-                  className="px-2.5 py-1 rounded-lg bg-[#13151A] border border-white/[0.06] text-[11px] text-[#9CA3AF] hover:text-[#D4AF37] hover:border-[#D4AF37]/40 transition"
+                  className="px-2.5 py-1 rounded-lg bg-surface border border-white/[0.06] text-[11px] text-muted hover:text-gold hover:border-gold/40 transition"
                 >
                   {preset.label}
                 </button>
@@ -428,7 +428,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
               onChange={(e) => setCustomAiPrompt(e.target.value)}
               placeholder="Ex: Treino de 40 min focado em halteres..."
               aria-label="Instrução personalizada para IA"
-              className="w-full px-3 py-2 rounded-lg bg-[#13151A] border border-white/10 text-[12px] text-[#F4F5F7] placeholder-[#6B7280] focus:outline-none focus:border-[#D4AF37]"
+              className="w-full px-3 py-2 rounded-lg bg-surface border border-white/10 text-[12px] text-fg placeholder-subtle focus:outline-none focus:border-gold"
             />
 
             <div className="grid grid-cols-2 gap-2">
@@ -436,7 +436,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
                 type="button"
                 disabled={isGeneratingAi}
                 onClick={() => onReformulate({ scope: 'day', customPrompt: customAiPrompt })}
-                className="py-2 px-3 rounded-lg bg-[#13151A] border border-[#D4AF37]/40 text-[#D4AF37] text-[11px] font-bold hover:bg-[#D4AF37]/10 transition disabled:opacity-50"
+                className="py-2 px-3 rounded-lg bg-surface border border-gold/40 text-gold text-[11px] font-bold hover:bg-gold/10 transition disabled:opacity-50"
               >
                 {isGeneratingAi ? 'Recalculando...' : 'Reformular Hoje'}
               </button>
@@ -444,7 +444,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
                 type="button"
                 disabled={isGeneratingAi}
                 onClick={() => onReformulate({ scope: 'week', customPrompt: customAiPrompt })}
-                className="py-2 px-3 rounded-lg bg-[#D4AF37] text-[#08090C] text-[11px] font-extrabold hover:bg-[#e2be46] transition disabled:opacity-50"
+                className="py-2 px-3 rounded-lg bg-gold text-ink text-[11px] font-extrabold hover:bg-gold-bright transition disabled:opacity-50"
               >
                 {isGeneratingAi ? 'Gerando...' : 'Recalcular Semana'}
               </button>
@@ -453,14 +453,14 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
         )}
 
         {/* Main Session Timer Box */}
-        <div className="bg-[#1A1D24] rounded-xl p-3.5 border border-white/[0.06] flex items-center justify-between gap-3 mb-3">
+        <div className="bg-raised rounded-xl p-3.5 border border-white/[0.06] flex items-center justify-between gap-3 mb-3">
           <div>
-            <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#9CA3AF] mb-1">
+            <span className="block text-[10px] font-semibold uppercase tracking-wider text-muted mb-1">
               Tempo de treino
             </span>
             <div
               data-testid="session-stopwatch"
-              className="font-mono text-[32px] sm:text-[38px] font-bold text-[#F4F5F7] leading-none tracking-tight tabular-nums"
+              className="font-mono text-[32px] sm:text-[38px] font-bold text-fg leading-none tracking-tight tabular-nums"
             >
               {formatArenaTimer(workoutElapsedSec, true)}
             </div>
@@ -470,7 +470,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
             <button
               type="button"
               onClick={onStartSession}
-              className="h-10 px-4 rounded-lg bg-[#D4AF37] hover:bg-[#e3be42] text-[#08090C] text-[13px] font-extrabold flex items-center gap-2 shadow active:scale-[0.98] transition-all shrink-0"
+              className="h-10 px-4 rounded-lg bg-gold hover:bg-gold-bright text-ink text-[13px] font-extrabold flex items-center gap-2 shadow active:scale-[0.98] transition-all shrink-0"
             >
               <Play className="w-4 h-4 fill-current" />
               <span>Iniciar treino</span>
@@ -479,16 +479,16 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
             <button
               type="button"
               onClick={onToggleStopwatch}
-              className="h-10 px-3.5 rounded-lg bg-[#13151A] border border-white/10 flex items-center gap-2 text-[#F4F5F7] text-[13px] font-semibold hover:bg-white/[0.04] active:scale-[0.98] transition-all shrink-0"
+              className="h-10 px-3.5 rounded-lg bg-surface border border-white/10 flex items-center gap-2 text-fg text-[13px] font-semibold hover:bg-white/[0.04] active:scale-[0.98] transition-all shrink-0"
             >
               {workoutStopwatchRunning ? (
                 <>
-                  <Pause className="w-4 h-4 text-[#D4AF37]" />
+                  <Pause className="w-4 h-4 text-gold" />
                   <span>Pausar</span>
                 </>
               ) : (
                 <>
-                  <Play className="w-4 h-4 text-[#10B981]" />
+                  <Play className="w-4 h-4 text-ok" />
                   <span>Retomar</span>
                 </>
               )}
@@ -498,33 +498,33 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
 
         {/* 2-Column Live Metrics: Volume total & Progresso */}
         <div className="grid grid-cols-2 gap-3 mb-3">
-          <div className="bg-[#1A1D24]/60 rounded-xl p-3 border border-white/[0.06]">
-            <span className="text-[12px] font-medium text-[#9CA3AF] block mb-1">
+          <div className="bg-raised/60 rounded-xl p-3 border border-white/[0.06]">
+            <span className="text-[12px] font-medium text-muted block mb-1">
               Volume total
             </span>
             <div className="flex items-baseline gap-1">
               <span
                 data-testid="session-tonnage"
-                className="font-mono text-[22px] sm:text-[24px] font-bold text-[#D4AF37] leading-none tracking-tight tabular-nums"
+                className="font-mono text-[22px] sm:text-[24px] font-bold text-gold leading-none tracking-tight tabular-nums"
               >
                 {tonnage.toLocaleString('pt-BR')}
               </span>
-              <span className="text-[12px] font-medium text-[#9CA3AF]">kg</span>
+              <span className="text-[12px] font-medium text-muted">kg</span>
             </div>
           </div>
 
-          <div className="bg-[#1A1D24]/60 rounded-xl p-3 border border-white/[0.06]">
-            <span className="text-[12px] font-medium text-[#9CA3AF] block mb-1">
+          <div className="bg-raised/60 rounded-xl p-3 border border-white/[0.06]">
+            <span className="text-[12px] font-medium text-muted block mb-1">
               Progresso
             </span>
             <div className="flex items-baseline gap-1.5">
               <span
                 data-testid="session-completed-sets"
-                className="font-mono text-[22px] sm:text-[24px] font-bold text-[#10B981] leading-none tracking-tight tabular-nums"
+                className="font-mono text-[22px] sm:text-[24px] font-bold text-ok leading-none tracking-tight tabular-nums"
               >
                 {completedSets}
               </span>
-              <span className="text-[13px] font-medium text-[#9CA3AF]">
+              <span className="text-[13px] font-medium text-muted">
                 de {totalSets} séries
               </span>
             </div>
@@ -532,9 +532,9 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
         </div>
 
         {/* Smooth Progress Bar */}
-        <div className="w-full h-1.5 bg-[#1A1D24] rounded-full overflow-hidden">
+        <div className="w-full h-1.5 bg-raised rounded-full overflow-hidden">
           <div
-            className="bg-[#10B981] h-full rounded-full transition-all duration-300"
+            className="bg-ok h-full rounded-full transition-all duration-300"
             style={{ width: `${progressPct}%` }}
           />
         </div>
@@ -543,7 +543,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
       {/* 2. BARRA DO CRONÔMETRO DE DESCANSO */}
       <section
         aria-label="Cronômetro de descanso"
-        className="bg-[#13151A] rounded-2xl p-3.5 sm:p-4 border border-white/[0.06]"
+        className="bg-surface rounded-2xl p-3.5 sm:p-4 border border-white/[0.06]"
       >
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-3 min-w-0">
@@ -560,7 +560,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
                   cy="22"
                   r={ringRadius}
                   fill="transparent"
-                  stroke="#1A1D24"
+                  stroke="#1A1816"
                   strokeWidth="3.5"
                 />
                 <circle
@@ -570,10 +570,10 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
                   fill="transparent"
                   stroke={
                     restTimerState.status === 'completed'
-                      ? '#10B981'
+                      ? '#5FB38A'
                       : timerRunning
-                      ? '#D4AF37'
-                      : '#6B7280'
+                      ? '#C9A961'
+                      : '#6B655C'
                   }
                   strokeWidth="3.5"
                   strokeDasharray={ringCircumference}
@@ -583,13 +583,13 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
               </svg>
               <Hourglass
                 className={`w-4 h-4 absolute ${
-                  timerRunning ? 'text-[#D4AF37] animate-pulse' : 'text-[#D4AF37]'
+                  timerRunning ? 'text-gold animate-pulse' : 'text-gold'
                 }`}
               />
             </button>
 
             <div className="min-w-0">
-              <span className="block text-[12px] font-medium text-[#9CA3AF] leading-none mb-1 truncate">
+              <span className="block text-[12px] font-medium text-muted leading-none mb-1 truncate">
                 {restTimerState.status === 'completed'
                   ? 'Descanso concluído'
                   : restTimerState.status === 'paused'
@@ -599,7 +599,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
               <span
                 data-testid="rest-timer-display"
                 className={`font-mono text-[24px] sm:text-[26px] font-bold leading-none tracking-tight tabular-nums ${
-                  restTimerState.status === 'completed' ? 'text-[#10B981]' : 'text-[#F4F5F7]'
+                  restTimerState.status === 'completed' ? 'text-ok' : 'text-fg'
                 }`}
               >
                 {formatArenaTimer(timerSeconds, false)}
@@ -614,7 +614,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
                   type="button"
                   onClick={onOpenRestModal}
                   aria-label="Expandir descanso"
-                  className="h-9 px-2.5 rounded-lg bg-[#1A1D24] border border-[#D4AF37]/30 text-[11px] font-bold text-[#D4AF37] hover:bg-[#D4AF37]/10 flex items-center gap-1 transition-all"
+                  className="h-9 px-2.5 rounded-lg bg-raised border border-gold/30 text-[11px] font-bold text-gold hover:bg-gold/10 flex items-center gap-1 transition-all"
                 >
                   <Maximize2 className="w-3.5 h-3.5" />
                   <span className="hidden sm:inline">Tela cheia</span>
@@ -625,7 +625,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
                   aria-label={
                     restTimerState.status === 'paused' ? 'Retomar descanso' : 'Pausar descanso'
                   }
-                  className="h-9 px-2.5 rounded-lg bg-[#1A1D24] border border-white/10 text-[12px] font-bold text-[#F4F5F7] hover:bg-white/[0.06] transition-all"
+                  className="h-9 px-2.5 rounded-lg bg-raised border border-white/10 text-[12px] font-bold text-fg hover:bg-white/[0.06] transition-all"
                 >
                   {restTimerState.status === 'paused' ? 'Retomar' : 'Pausar'}
                 </button>
@@ -634,14 +634,14 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
             <button
               type="button"
               onClick={() => onAdjustRestTimer(30)}
-              className="h-9 px-3 rounded-lg bg-[#1A1D24] border border-white/10 text-[12px] font-bold text-[#F4F5F7] hover:bg-white/[0.06] active:scale-95 transition-all"
+              className="h-9 px-3 rounded-lg bg-raised border border-white/10 text-[12px] font-bold text-fg hover:bg-white/[0.06] active:scale-95 transition-all"
             >
               +30s
             </button>
             <button
               type="button"
               onClick={onResetRestTimer}
-              className="h-9 px-3 rounded-lg bg-[#1A1D24] border border-white/10 text-[12px] font-semibold text-[#9CA3AF] hover:text-[#F4F5F7] active:scale-95 transition-all"
+              className="h-9 px-3 rounded-lg bg-raised border border-white/10 text-[12px] font-semibold text-muted hover:text-fg active:scale-95 transition-all"
             >
               Pular
             </button>
@@ -650,7 +650,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
 
         {/* Quick Rest Timer Presets */}
         <div className="flex items-center justify-between gap-1.5 mt-3 pt-2.5 border-t border-white/[0.05]">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-[#6B7280]">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-subtle">
             Iniciar:
           </span>
           <div className="flex items-center gap-1.5 flex-wrap">
@@ -661,8 +661,8 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
                 onClick={() => onStartRestTimer(sec)}
                 className={`px-2.5 py-1 rounded-md font-mono text-[11px] font-bold transition ${
                   timerRunning && timerTarget === sec
-                    ? 'bg-[#D4AF37] text-[#08090C]'
-                    : 'bg-[#1A1D24] text-[#9CA3AF] hover:text-[#F4F5F7] border border-white/[0.05]'
+                    ? 'bg-gold text-ink'
+                    : 'bg-raised text-muted hover:text-fg border border-white/[0.05]'
                 }`}
               >
                 {sec}s
@@ -671,7 +671,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
             <button
               type="button"
               onClick={() => onAdjustRestTimer(-15)}
-              className="px-2 py-1 rounded-md font-mono text-[11px] font-semibold bg-[#1A1D24] text-[#9CA3AF] hover:text-[#F4F5F7] border border-white/[0.05]"
+              className="px-2 py-1 rounded-md font-mono text-[11px] font-semibold bg-raised text-muted hover:text-fg border border-white/[0.05]"
             >
               -15s
             </button>
@@ -683,7 +683,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
       <div
         role="tablist"
         aria-label="Fases da sessão de treino"
-        className="grid grid-cols-3 gap-1.5 p-1 bg-[#13151A] rounded-xl border border-white/[0.06]"
+        className="grid grid-cols-3 gap-1.5 p-1 bg-surface rounded-xl border border-white/[0.06]"
       >
         <button
           role="tab"
@@ -692,8 +692,8 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
           onClick={() => setArenaPhase('mobilidade')}
           className={`py-2 px-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap transition-all flex items-center justify-center gap-1 ${
             arenaPhase === 'mobilidade'
-              ? 'bg-[#1A1D24] text-[#D4AF37] border border-[#D4AF37]/40 shadow'
-              : 'text-[#9CA3AF] hover:text-[#F4F5F7]'
+              ? 'bg-raised text-gold border border-gold/40 shadow'
+              : 'text-muted hover:text-fg'
           }`}
         >
           <span>Mobilidade</span>
@@ -709,8 +709,8 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
           onClick={() => setArenaPhase('hipertrofia')}
           className={`py-2 px-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap transition-all flex items-center justify-center gap-1 ${
             arenaPhase === 'hipertrofia'
-              ? 'bg-[#1A1D24] text-[#D4AF37] border border-[#D4AF37]/40 shadow'
-              : 'text-[#9CA3AF] hover:text-[#F4F5F7]'
+              ? 'bg-raised text-gold border border-gold/40 shadow'
+              : 'text-muted hover:text-fg'
           }`}
         >
           <span>Musculação</span>
@@ -726,8 +726,8 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
           onClick={() => setArenaPhase('cardio')}
           className={`py-2 px-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap transition-all flex items-center justify-center gap-1 ${
             arenaPhase === 'cardio'
-              ? 'bg-[#1A1D24] text-[#D4AF37] border border-[#D4AF37]/40 shadow'
-              : 'text-[#9CA3AF] hover:text-[#F4F5F7]'
+              ? 'bg-raised text-gold border border-gold/40 shadow'
+              : 'text-muted hover:text-fg'
           }`}
         >
           <span>Cardio</span>
@@ -739,17 +739,17 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
 
       {/* FASE 1: MOBILIDADE ARTICULAR */}
       {arenaPhase === 'mobilidade' && (
-        <section className="bg-[#13151A] rounded-2xl p-4 sm:p-5 border border-white/[0.06] space-y-4">
+        <section className="bg-surface rounded-2xl p-4 sm:p-5 border border-white/[0.06] space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#D4AF37] block">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-gold block">
                 Preparação Articular
               </span>
-              <h2 className="text-[18px] font-bold text-[#F4F5F7]">
+              <h2 className="text-[18px] font-bold text-fg">
                 Mobilidade e Ativação
               </h2>
             </div>
-            <span className="font-mono text-[12px] font-bold text-[#10B981]">
+            <span className="font-mono text-[12px] font-bold text-ok">
               {mobilityDoneCount} de {mobilityList.length} concluídos
             </span>
           </div>
@@ -764,27 +764,27 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
                   onClick={() => onToggleMobility(item.id)}
                   className={`w-full text-left p-3.5 rounded-xl border transition-all flex items-center justify-between gap-3 ${
                     checked
-                      ? 'bg-[#10B981]/10 border-[#10B981]/30'
-                      : 'bg-[#1A1D24] border-white/[0.06] hover:border-white/15'
+                      ? 'bg-ok/10 border-ok/30'
+                      : 'bg-raised border-white/[0.06] hover:border-white/15'
                   }`}
                 >
                   <div className="min-w-0">
                     <p
                       className={`text-[14px] font-bold ${
-                        checked ? 'line-through text-[#9CA3AF]' : 'text-[#F4F5F7]'
+                        checked ? 'line-through text-muted' : 'text-fg'
                       }`}
                     >
                       {item.name}
                     </p>
-                    <p className="text-[12px] text-[#9CA3AF] mt-0.5">
-                      {item.focus} · <span className="font-mono text-[#D4AF37]">{item.duration}</span>
+                    <p className="text-[12px] text-muted mt-0.5">
+                      {item.focus} · <span className="font-mono text-gold">{item.duration}</span>
                     </p>
                   </div>
                   <div
                     className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 border ${
                       checked
-                        ? 'bg-[#10B981] text-[#08090C] border-[#10B981]'
-                        : 'bg-[#13151A] text-transparent border-white/15'
+                        ? 'bg-ok text-ink border-ok'
+                        : 'bg-surface text-transparent border-white/15'
                     }`}
                   >
                     <Check className="w-4 h-4 stroke-[3]" />
@@ -797,7 +797,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
           <button
             type="button"
             onClick={() => setArenaPhase('hipertrofia')}
-            className="w-full h-12 rounded-xl bg-[#D4AF37] text-[#08090C] font-extrabold text-[14px] flex items-center justify-center gap-2"
+            className="w-full h-12 rounded-xl bg-gold text-ink font-extrabold text-[14px] flex items-center justify-center gap-2"
           >
             <span>Ir para Musculação</span>
             <ArrowRight className="w-4 h-4" />
@@ -807,43 +807,43 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
 
       {/* FASE 3: CARDIO METABÓLICO */}
       {arenaPhase === 'cardio' && (
-        <section className="bg-[#13151A] rounded-2xl p-4 sm:p-5 border border-white/[0.06] space-y-4">
+        <section className="bg-surface rounded-2xl p-4 sm:p-5 border border-white/[0.06] space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#D4AF37] block">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-gold block">
                 Condicionamento Final
               </span>
-              <h2 className="text-[18px] font-bold text-[#F4F5F7]">
+              <h2 className="text-[18px] font-bold text-fg">
                 {currentDayWorkout.cardioBlock?.mode || 'Protocolo Cardio Metabólico'}
               </h2>
             </div>
-            <Flame className="w-6 h-6 text-[#D4AF37]" />
+            <Flame className="w-6 h-6 text-gold" />
           </div>
 
           {currentDayWorkout.cardioBlock && (
-            <div className="space-y-3 bg-[#1A1D24] p-4 rounded-xl border border-white/[0.06]">
+            <div className="space-y-3 bg-raised p-4 rounded-xl border border-white/[0.06]">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#9CA3AF] block">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-muted block">
                   Protocolo Prescrito
                 </span>
-                <p className="text-[14px] font-semibold text-[#F4F5F7] mt-0.5">
+                <p className="text-[14px] font-semibold text-fg mt-0.5">
                   {currentDayWorkout.cardioBlock.protocol}
                 </p>
               </div>
               <div className="grid grid-cols-2 gap-2 pt-2 border-t border-white/[0.06]">
                 <div>
-                  <span className="text-[10px] uppercase text-[#9CA3AF] block">
+                  <span className="text-[10px] uppercase text-muted block">
                     Gasto Estimado
                   </span>
-                  <span className="font-mono text-[13px] font-bold text-[#D4AF37]">
+                  <span className="font-mono text-[13px] font-bold text-gold">
                     {currentDayWorkout.cardioBlock.caloriesEst}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[10px] uppercase text-[#9CA3AF] block">
+                  <span className="text-[10px] uppercase text-muted block">
                     Descompressão
                   </span>
-                  <span className="text-[12px] font-medium text-[#F4F5F7]">
+                  <span className="text-[12px] font-medium text-fg">
                     {currentDayWorkout.cardioBlock.stretching}
                   </span>
                 </div>
@@ -856,8 +856,8 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
             onClick={onToggleCardio}
             className={`w-full h-12 rounded-xl font-extrabold text-[14px] flex items-center justify-center gap-2 transition-all ${
               cardioCompleted
-                ? 'bg-[#10B981]/20 border border-[#10B981]/40 text-[#10B981]'
-                : 'bg-[#D4AF37] text-[#08090C]'
+                ? 'bg-ok/20 border border-ok/40 text-ok'
+                : 'bg-gold text-ink'
             }`}
           >
             <CheckCircle2 className="w-5 h-5" />
@@ -874,32 +874,32 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
       {arenaPhase === 'hipertrofia' && activeExercise && (
         <section aria-label="Exercício em andamento e registro de séries" className="space-y-3">
           <div className="flex items-center justify-between px-1">
-            <h2 className="text-[11px] font-bold uppercase tracking-wider text-[#9CA3AF]">
+            <h2 className="text-[11px] font-bold uppercase tracking-wider text-muted">
               Exercício em andamento ({safeExerciseIdx + 1} de {exercises.length})
             </h2>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#D4AF37]">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-gold">
               {activeExercise.partLabel || activeExercise.targetGroup}
             </span>
           </div>
 
-          <div className="bg-[#13151A] rounded-2xl p-4 sm:p-5 border border-white/[0.06] shadow-[0_8px_28px_rgba(0,0,0,0.45)] space-y-4">
+          <div className="bg-surface rounded-2xl p-4 sm:p-5 border border-white/[0.06] shadow-[0_8px_28px_rgba(0,0,0,0.45)] space-y-4">
             {/* Active Exercise Header */}
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <h3 className="text-[20px] sm:text-[22px] font-extrabold text-[#F4F5F7] tracking-tight leading-snug">
+                <h3 className="text-[20px] sm:text-[22px] font-extrabold text-fg tracking-tight leading-snug">
                   {activeExercise.name}
                 </h3>
-                <p className="text-[13px] font-medium text-[#9CA3AF] mt-0.5">
+                <p className="text-[13px] font-medium text-muted mt-0.5">
                   {activeExercise.partLabel || activeExercise.targetGroup} · Cadência{' '}
-                  <span className="font-mono text-[#F4F5F7]">{activeExercise.cadence}</span> · Descanso{' '}
-                  <span className="font-mono text-[#F4F5F7]">{activeExercise.rest}s</span>
+                  <span className="font-mono text-fg">{activeExercise.cadence}</span> · Descanso{' '}
+                  <span className="font-mono text-fg">{activeExercise.rest}s</span>
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setShowSwapDrawer((prev) => !prev)}
                 aria-label="Opções do exercício"
-                className="w-9 h-9 rounded-xl bg-[#1A1D24] border border-white/[0.06] flex items-center justify-center text-[#9CA3AF] hover:text-[#F4F5F7] shrink-0"
+                className="w-9 h-9 rounded-xl bg-raised border border-white/[0.06] flex items-center justify-center text-muted hover:text-fg shrink-0"
               >
                 <MoreVertical className="w-4 h-4" />
               </button>
@@ -907,23 +907,23 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
 
             {/* Historical Reference / PR Bar (100% real data, never fabricated) */}
             {prevRef && (
-              <div className="flex items-center justify-between gap-2 bg-[#1A1D24]/80 border border-white/[0.06] rounded-xl px-3.5 py-2.5">
+              <div className="flex items-center justify-between gap-2 bg-raised/80 border border-white/[0.06] rounded-xl px-3.5 py-2.5">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-8 h-8 rounded-lg bg-[#D4AF37]/10 border border-[#D4AF37]/25 flex items-center justify-center text-[#D4AF37] shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-gold/10 border border-gold/25 flex items-center justify-center text-gold shrink-0">
                     <Award className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
-                    <span className="block text-[10px] font-bold uppercase tracking-wider text-[#D4AF37]">
+                    <span className="block text-[10px] font-bold uppercase tracking-wider text-gold">
                       {prevRef.hasHistory ? 'Recorde / Histórico Real' : 'Referência Inicial'}
                     </span>
-                    <span className="block font-mono text-[12px] font-semibold text-[#F4F5F7] truncate">
+                    <span className="block font-mono text-[12px] font-semibold text-fg truncate">
                       {prevRef.summaryText}
                     </span>
                   </div>
                 </div>
-                <div className="px-2.5 py-1 rounded-full bg-[#13151A] border border-white/[0.06] flex items-center gap-1.5 shrink-0">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
-                  <span className="font-mono text-[11px] font-bold text-[#F4F5F7]">
+                <div className="px-2.5 py-1 rounded-full bg-surface border border-white/[0.06] flex items-center gap-1.5 shrink-0">
+                  <span className="w-1.5 h-1.5 rounded-full bg-gold" />
+                  <span className="font-mono text-[11px] font-bold text-fg">
                     Série {focusedSetIndex + 1}/{activeSets.length}
                   </span>
                 </div>
@@ -932,12 +932,12 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
 
             {/* Collapsible Biomechanical Tip & AI Equipment Swap Drawer */}
             {showSwapDrawer && (
-              <div className="p-3.5 rounded-xl bg-[#1A1D24] border border-[#D4AF37]/30 space-y-3">
-                <p className="text-[12px] text-[#9CA3AF] leading-relaxed">
-                  <strong className="text-[#D4AF37]">Dica biomecânica:</strong> {activeExercise.tip}
+              <div className="p-3.5 rounded-xl bg-raised border border-gold/30 space-y-3">
+                <p className="text-[12px] text-muted leading-relaxed">
+                  <strong className="text-gold">Dica biomecânica:</strong> {activeExercise.tip}
                 </p>
                 <div className="pt-2 border-t border-white/[0.06]">
-                  <span className="block text-[10px] font-bold uppercase tracking-wider text-[#9CA3AF] mb-2">
+                  <span className="block text-[10px] font-bold uppercase tracking-wider text-muted mb-2">
                     Substituir exercício com IA (Aparelho ocupado / Desconforto):
                   </span>
                   <div className="flex flex-wrap gap-2">
@@ -951,7 +951,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
                         type="button"
                         disabled={swappingExerciseId === activeExercise.id}
                         onClick={() => onSwapSingleExercise(activeExercise, reason)}
-                        className="px-2.5 py-1.5 rounded-lg bg-[#13151A] border border-white/10 text-[11px] font-semibold text-[#F4F5F7] hover:border-[#D4AF37] hover:text-[#D4AF37] transition disabled:opacity-50"
+                        className="px-2.5 py-1.5 rounded-lg bg-surface border border-white/10 text-[11px] font-semibold text-fg hover:border-gold hover:text-gold transition disabled:opacity-50"
                       >
                         {swappingExerciseId === activeExercise.id ? 'Trocando...' : reason}
                       </button>
@@ -963,7 +963,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
 
             {/* SETS TABLE (SÉRIE | ANTERIOR | CARGA & REPS | STATUS) */}
             <div className="space-y-1.5">
-              <div className="grid grid-cols-12 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#6B7280]">
+              <div className="grid grid-cols-12 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-subtle">
                 <div className="col-span-2">Série</div>
                 <div className="col-span-4">Anterior</div>
                 <div className="col-span-4">Carga & Reps</div>
@@ -978,31 +978,31 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
                     onClick={() => setManualFocusedSetIdx(idx)}
                     className={`grid grid-cols-12 items-center px-3 py-2.5 rounded-xl border transition-all cursor-pointer ${
                       isFocused
-                        ? 'bg-[#1A1D24] border-[#D4AF37]/50 shadow-sm'
+                        ? 'bg-raised border-gold/50 shadow-sm'
                         : setItem.completed
-                        ? 'bg-[#1A1D24]/45 border-white/[0.05] opacity-90'
-                        : 'bg-[#1A1D24]/25 border-white/[0.04] hover:border-white/10'
+                        ? 'bg-raised/45 border-white/[0.05] opacity-90'
+                        : 'bg-raised/25 border-white/[0.04] hover:border-white/10'
                     }`}
                   >
                     <div className="col-span-2 flex items-center gap-1.5">
                       <span
                         className={`font-mono text-[13px] font-bold ${
                           isFocused
-                            ? 'text-[#D4AF37]'
+                            ? 'text-gold'
                             : setItem.completed
-                            ? 'text-[#10B981]'
-                            : 'text-[#9CA3AF]'
+                            ? 'text-ok'
+                            : 'text-muted'
                         }`}
                       >
                         #{setItem.setNumber}
                       </span>
                     </div>
 
-                    <div className="col-span-4 font-mono text-[11px] text-[#9CA3AF] truncate pr-1">
+                    <div className="col-span-4 font-mono text-[11px] text-muted truncate pr-1">
                       {prevRef?.tableCellText || 'Sem registro'}
                     </div>
 
-                    <div className="col-span-4 font-mono text-[13px] font-bold text-[#F4F5F7]">
+                    <div className="col-span-4 font-mono text-[13px] font-bold text-fg">
                       {setItem.weight} kg × {setItem.reps}
                     </div>
 
@@ -1020,8 +1020,8 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
                         }}
                         className={`w-7 h-7 rounded-lg flex items-center justify-center transition-all ${
                           setItem.completed
-                            ? 'bg-[#10B981]/15 border border-[#10B981]/35 text-[#10B981]'
-                            : 'bg-[#13151A] border border-white/10 text-[#6B7280] hover:text-[#F4F5F7]'
+                            ? 'bg-ok/15 border border-ok/35 text-ok'
+                            : 'bg-surface border border-white/10 text-subtle hover:text-fg'
                         }`}
                       >
                         <Check className="w-4 h-4 stroke-[2.5]" />
@@ -1034,40 +1034,40 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
 
             {/* ACTIVE SET HERO BOX */}
             {focusedSet && (
-              <div className="bg-[#1A1D24] border border-[#D4AF37]/35 rounded-2xl p-4 relative overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.5)] space-y-3.5">
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#D4AF37] via-[#F3E5AB] to-[#D4AF37]" />
+              <div className="bg-raised border border-gold/35 rounded-2xl p-4 relative overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.5)] space-y-3.5">
+                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-gold via-[#F3E5AB] to-gold" />
 
                 {/* Active Set Header */}
                 <div className="flex items-center justify-between gap-2 pt-0.5 flex-wrap">
                   <div className="flex items-center gap-2">
-                    <span className="bg-[#D4AF37] text-[#08090C] text-[10px] font-extrabold uppercase px-2 py-0.5 rounded tracking-wider">
+                    <span className="bg-gold text-ink text-[10px] font-extrabold uppercase px-2 py-0.5 rounded tracking-wider">
                       Série {focusedSet.setNumber} de {activeSets.length}
                     </span>
-                    <span className="text-[12px] font-semibold text-[#9CA3AF]">
+                    <span className="text-[12px] font-semibold text-muted">
                       Alvo: {activeExercise.reps} reps
                     </span>
                   </div>
                   {prevRef?.hasHistory && prevRef.lastWeightKg ? (
-                    <span className="text-[11px] font-mono font-semibold text-[#D4AF37] bg-[#D4AF37]/10 px-2 py-0.5 rounded">
+                    <span className="text-[11px] font-mono font-semibold text-gold bg-gold/10 px-2 py-0.5 rounded">
                       Último: {prevRef.lastWeightKg} kg
                     </span>
                   ) : (
-                    <span className="text-[11px] font-mono text-[#9CA3AF]">
+                    <span className="text-[11px] font-mono text-muted">
                       Base: {activeExercise.defaultWeight} kg
                     </span>
                   )}
                 </div>
 
                 {/* Control 1: CARGA DE TRABALHO (KG) */}
-                <div className="bg-[#13151A] rounded-xl p-3 border border-white/[0.05]">
+                <div className="bg-surface rounded-xl p-3 border border-white/[0.05]">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#9CA3AF]">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-muted">
                       Carga de trabalho
                     </span>
                     <button
                       type="button"
                       onClick={() => weightInputRef.current?.focus()}
-                      className="text-[10px] font-bold uppercase tracking-wider text-[#D4AF37] hover:underline"
+                      className="text-[10px] font-bold uppercase tracking-wider text-gold hover:underline"
                     >
                       Digitar
                     </button>
@@ -1079,7 +1079,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
                         type="button"
                         aria-label="Diminuir 2.5 kg"
                         onClick={() => onStepSetWeight(activeExercise.id, focusedSetIndex, -2.5)}
-                        className="h-10 px-2 rounded-lg bg-[#1A1D24] border border-white/[0.06] font-mono text-[11px] font-bold text-[#9CA3AF] hover:text-[#F4F5F7] active:scale-95 transition-all"
+                        className="h-10 px-2 rounded-lg bg-raised border border-white/[0.06] font-mono text-[11px] font-bold text-muted hover:text-fg active:scale-95 transition-all"
                       >
                         -2.5
                       </button>
@@ -1087,7 +1087,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
                         type="button"
                         aria-label="Diminuir 1 kg"
                         onClick={() => onStepSetWeight(activeExercise.id, focusedSetIndex, -1)}
-                        className="h-10 w-9 rounded-lg bg-[#1A1D24] border border-white/[0.06] flex items-center justify-center text-[#F4F5F7] hover:bg-white/[0.06] active:scale-95 transition-all"
+                        className="h-10 w-9 rounded-lg bg-raised border border-white/[0.06] flex items-center justify-center text-fg hover:bg-white/[0.06] active:scale-95 transition-all"
                       >
                         <Minus className="w-3.5 h-3.5" />
                       </button>
@@ -1110,9 +1110,9 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
                             e.target.value === '' ? 0 : Math.max(0, Number(e.target.value))
                           )
                         }
-                        className="w-14 sm:w-16 text-center bg-transparent font-mono text-[24px] sm:text-[28px] font-bold text-[#F4F5F7] leading-none tracking-tight tabular-nums focus:outline-none focus:ring-1 focus:ring-[#D4AF37] rounded py-0.5 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                        className="w-14 sm:w-16 text-center bg-transparent font-mono text-[24px] sm:text-[28px] font-bold text-fg leading-none tracking-tight tabular-nums focus:outline-none focus:ring-1 focus:ring-gold rounded py-0.5 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                       />
-                      <span className="text-[11px] font-mono font-bold text-[#D4AF37] uppercase shrink-0">
+                      <span className="text-[11px] font-mono font-bold text-gold uppercase shrink-0">
                         kg
                       </span>
                     </div>
@@ -1122,7 +1122,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
                         type="button"
                         aria-label="Aumentar 1 kg"
                         onClick={() => onStepSetWeight(activeExercise.id, focusedSetIndex, 1)}
-                        className="h-10 w-9 rounded-lg bg-[#1A1D24] border border-white/[0.06] flex items-center justify-center text-[#F4F5F7] hover:bg-white/[0.06] active:scale-95 transition-all"
+                        className="h-10 w-9 rounded-lg bg-raised border border-white/[0.06] flex items-center justify-center text-fg hover:bg-white/[0.06] active:scale-95 transition-all"
                       >
                         <Plus className="w-3.5 h-3.5" />
                       </button>
@@ -1130,7 +1130,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
                         type="button"
                         aria-label="Aumentar 2.5 kg"
                         onClick={() => onStepSetWeight(activeExercise.id, focusedSetIndex, 2.5)}
-                        className="h-10 px-2 rounded-lg bg-[#1A1D24] border border-white/[0.06] font-mono text-[11px] font-bold text-[#9CA3AF] hover:text-[#F4F5F7] active:scale-95 transition-all"
+                        className="h-10 px-2 rounded-lg bg-raised border border-white/[0.06] font-mono text-[11px] font-bold text-muted hover:text-fg active:scale-95 transition-all"
                       >
                         +2.5
                       </button>
@@ -1139,13 +1139,13 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
                 </div>
 
                 {/* Control 2: REPETIÇÕES */}
-                <div className="bg-[#13151A] rounded-xl p-3 border border-white/[0.05]">
+                <div className="bg-surface rounded-xl p-3 border border-white/[0.05]">
                   <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#9CA3AF] whitespace-nowrap">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-muted whitespace-nowrap">
                       Repetições
                     </span>
                     <div className="flex items-center gap-1 shrink-0">
-                      <span className="text-[10px] font-mono font-semibold text-[#6B7280] mr-0.5">
+                      <span className="text-[10px] font-mono font-semibold text-subtle mr-0.5">
                         RPE:
                       </span>
                       {[7, 8, 9, 10].map((rpeVal) => (
@@ -1158,8 +1158,8 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
                           }
                           className={`px-2 py-0.5 rounded font-mono text-[10px] font-bold whitespace-nowrap transition ${
                             focusedSet.rpe === rpeVal
-                              ? 'bg-[#D4AF37]/20 text-[#D4AF37] border border-[#D4AF37]/40'
-                              : 'text-[#6B7280] hover:text-[#9CA3AF]'
+                              ? 'bg-gold/20 text-gold border border-gold/40'
+                              : 'text-subtle hover:text-muted'
                           }`}
                         >
                           {rpeVal}
@@ -1173,7 +1173,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
                       type="button"
                       aria-label="Diminuir 1 repetição"
                       onClick={() => onStepSetReps(activeExercise.id, focusedSetIndex, -1)}
-                      className="h-11 w-12 rounded-lg bg-[#1A1D24] border border-white/[0.06] flex items-center justify-center text-[#F4F5F7] hover:bg-white/[0.06] active:scale-95 transition-all shrink-0"
+                      className="h-11 w-12 rounded-lg bg-raised border border-white/[0.06] flex items-center justify-center text-fg hover:bg-white/[0.06] active:scale-95 transition-all shrink-0"
                     >
                       <Minus className="w-4 h-4" />
                     </button>
@@ -1195,9 +1195,9 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
                             e.target.value === '' ? 0 : Math.max(0, Number(e.target.value))
                           )
                         }
-                        className="w-16 text-center bg-transparent font-mono text-[26px] sm:text-[30px] font-bold text-[#F4F5F7] leading-none tracking-tight tabular-nums focus:outline-none focus:ring-1 focus:ring-[#D4AF37] rounded py-0.5 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                        className="w-16 text-center bg-transparent font-mono text-[26px] sm:text-[30px] font-bold text-fg leading-none tracking-tight tabular-nums focus:outline-none focus:ring-1 focus:ring-gold rounded py-0.5 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                       />
-                      <span className="text-[12px] font-mono font-bold text-[#D4AF37] uppercase shrink-0">
+                      <span className="text-[12px] font-mono font-bold text-gold uppercase shrink-0">
                         reps
                       </span>
                     </div>
@@ -1206,7 +1206,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
                       type="button"
                       aria-label="Aumentar 1 repetição"
                       onClick={() => onStepSetReps(activeExercise.id, focusedSetIndex, 1)}
-                      className="h-11 w-12 rounded-lg bg-[#1A1D24] border border-white/[0.06] flex items-center justify-center text-[#F4F5F7] hover:bg-white/[0.06] active:scale-95 transition-all shrink-0"
+                      className="h-11 w-12 rounded-lg bg-raised border border-white/[0.06] flex items-center justify-center text-fg hover:bg-white/[0.06] active:scale-95 transition-all shrink-0"
                     >
                       <Plus className="w-4 h-4" />
                     </button>
@@ -1215,11 +1215,11 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
 
                 {/* Post-set Rest Quick Bar */}
                 <div className="flex items-center justify-between px-1 text-[12px]">
-                  <div className="flex items-center gap-1.5 text-[#9CA3AF]">
-                    <Timer className="w-4 h-4 text-[#D4AF37]" />
+                  <div className="flex items-center gap-1.5 text-muted">
+                    <Timer className="w-4 h-4 text-gold" />
                     <span>
                       Descanso pós-série:{' '}
-                      <strong className="font-mono text-[#F4F5F7]">
+                      <strong className="font-mono text-fg">
                         {formatArenaTimer(activeExercise.rest, false)}
                       </strong>
                     </span>
@@ -1227,7 +1227,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
                   <button
                     type="button"
                     onClick={() => onStartRestTimer(activeExercise.rest)}
-                    className="text-[#D4AF37] font-semibold hover:underline"
+                    className="text-gold font-semibold hover:underline"
                   >
                     Disparar descanso
                   </button>
@@ -1239,8 +1239,8 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
                   onClick={handleCompleteOrRevertFocusedSet}
                   className={`w-full h-[52px] rounded-xl font-extrabold text-[15px] flex items-center justify-center gap-2 transition-all active:scale-[0.99] ${
                     focusedSet.completed
-                      ? 'bg-[#10B981]/15 border border-[#10B981]/40 text-[#10B981]'
-                      : 'bg-[#D4AF37] hover:bg-[#e0bb3e] text-[#08090C] shadow-[0_4px_20px_rgba(212,175,55,0.25)]'
+                      ? 'bg-ok/15 border border-ok/40 text-ok'
+                      : 'bg-gold hover:bg-[#e0bb3e] text-ink shadow-[0_4px_20px_rgba(201, 169, 97,0.25)]'
                   }`}
                 >
                   <CheckCircle2 className="w-5 h-5 stroke-[2.5]" />
@@ -1258,18 +1258,18 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
               <button
                 type="button"
                 onClick={() => onAddExtraSet(activeExercise.id)}
-                className="h-11 rounded-xl bg-[#1A1D24] border border-white/[0.06] text-[#9CA3AF] hover:text-[#F4F5F7] text-[12px] font-bold flex items-center justify-center gap-1.5 transition"
+                className="h-11 rounded-xl bg-raised border border-white/[0.06] text-muted hover:text-fg text-[12px] font-bold flex items-center justify-center gap-1.5 transition"
               >
-                <Plus className="w-4 h-4 text-[#D4AF37]" />
+                <Plus className="w-4 h-4 text-gold" />
                 <span>Adicionar série extra</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setShowSwapDrawer((prev) => !prev)}
-                className="h-11 rounded-xl bg-[#1A1D24] border border-white/[0.06] text-[#9CA3AF] hover:text-[#F4F5F7] text-[12px] font-bold flex items-center justify-center gap-1.5 transition"
+                className="h-11 rounded-xl bg-raised border border-white/[0.06] text-muted hover:text-fg text-[12px] font-bold flex items-center justify-center gap-1.5 transition"
               >
-                <Repeat className="w-4 h-4 text-[#D4AF37]" />
+                <Repeat className="w-4 h-4 text-gold" />
                 <span>Substituir</span>
               </button>
             </div>
@@ -1279,22 +1279,22 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
               <button
                 type="button"
                 onClick={() => handleSelectExercise(nextExerciseIdx)}
-                className="w-full p-3.5 rounded-xl bg-[#1A1D24]/60 border border-white/[0.06] hover:border-[#D4AF37]/40 flex items-center justify-between gap-3 transition text-left"
+                className="w-full p-3.5 rounded-xl bg-raised/60 border border-white/[0.06] hover:border-gold/40 flex items-center justify-between gap-3 transition text-left"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-9 h-9 rounded-lg bg-[#13151A] border border-white/[0.06] flex items-center justify-center text-[#D4AF37] shrink-0">
+                  <div className="w-9 h-9 rounded-lg bg-surface border border-white/[0.06] flex items-center justify-center text-gold shrink-0">
                     <ArrowRight className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
-                    <span className="block text-[10px] font-bold uppercase tracking-wider text-[#9CA3AF]">
+                    <span className="block text-[10px] font-bold uppercase tracking-wider text-muted">
                       A seguir
                     </span>
-                    <span className="block text-[14px] font-bold text-[#F4F5F7] truncate">
+                    <span className="block text-[14px] font-bold text-fg truncate">
                       {nextExercise.name}
                     </span>
                   </div>
                 </div>
-                <div className="flex items-center gap-1 text-[#9CA3AF] shrink-0">
+                <div className="flex items-center gap-1 text-muted shrink-0">
                   <span className="font-mono text-[12px] font-medium">
                     {(sessionSets[nextExercise.id] || []).length || nextExercise.baseSets} séries
                   </span>
@@ -1309,10 +1309,10 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
       {/* 4. FILA COMPLETA DE EXERCÍCIOS DO TREINO */}
       <section aria-label="Próximos exercícios" className="space-y-2.5">
         <div className="flex items-center justify-between px-1">
-          <h2 className="text-[11px] font-bold uppercase tracking-wider text-[#9CA3AF]">
+          <h2 className="text-[11px] font-bold uppercase tracking-wider text-muted">
             Próximos exercícios ({exercises.length})
           </h2>
-          <span className="text-[11px] font-medium text-[#6B7280]">
+          <span className="text-[11px] font-medium text-subtle">
             Toque para alternar
           </span>
         </div>
@@ -1334,11 +1334,11 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
                   setArenaPhase('hipertrofia');
                   handleSelectExercise(idx);
                 }}
-                className={`w-full text-left bg-[#13151A] rounded-2xl p-3.5 border transition-all flex items-center justify-between gap-3 ${
+                className={`w-full text-left bg-surface rounded-2xl p-3.5 border transition-all flex items-center justify-between gap-3 ${
                   isCurrent
-                    ? 'border-[#D4AF37]/50 bg-[#1A1D24]/80'
+                    ? 'border-gold/50 bg-raised/80'
                     : isAllDone
-                    ? 'border-[#10B981]/30 opacity-90'
+                    ? 'border-ok/30 opacity-90'
                     : 'border-white/[0.06] hover:border-white/15'
                 }`}
               >
@@ -1346,26 +1346,26 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
                   <div
                     className={`w-9 h-9 rounded-xl flex items-center justify-center font-mono text-[13px] font-bold shrink-0 border ${
                       isAllDone
-                        ? 'bg-[#10B981]/15 text-[#10B981] border-[#10B981]/30'
+                        ? 'bg-ok/15 text-ok border-ok/30'
                         : isCurrent
-                        ? 'bg-[#D4AF37] text-[#08090C] border-[#D4AF37]'
-                        : 'bg-[#1A1D24] text-[#9CA3AF] border-white/[0.06]'
+                        ? 'bg-gold text-ink border-gold'
+                        : 'bg-raised text-muted border-white/[0.06]'
                     }`}
                   >
                     {isAllDone ? <Check className="w-4 h-4 stroke-[2.5]" /> : idx + 1}
                   </div>
                   <div className="min-w-0">
-                    <h4 className="text-[14px] font-bold text-[#F4F5F7] truncate">
+                    <h4 className="text-[14px] font-bold text-fg truncate">
                       {ex.name}
                     </h4>
-                    <p className="text-[12px] text-[#9CA3AF] mt-0.5 font-mono">
+                    <p className="text-[12px] text-muted mt-0.5 font-mono">
                       {exDone}/{exTotal} séries · {ex.reps} reps · {refLoad} kg
                     </p>
                   </div>
                 </div>
                 <ChevronRight
                   className={`w-5 h-5 shrink-0 ${
-                    isCurrent ? 'text-[#D4AF37]' : 'text-[#6B7280]'
+                    isCurrent ? 'text-gold' : 'text-subtle'
                   }`}
                 />
               </button>
@@ -1376,15 +1376,15 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
 
       {/* MODAL / DRAWER PARA ADICIONAR EXERCÍCIO PERSONALIZADO */}
       {showAddExerciseModal && (
-        <div className="bg-[#13151A] rounded-2xl p-4 border border-[#D4AF37]/40 space-y-3">
+        <div className="bg-surface rounded-2xl p-4 border border-gold/40 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-[12px] font-bold uppercase tracking-wider text-[#D4AF37]">
+            <span className="text-[12px] font-bold uppercase tracking-wider text-gold">
               Novo Exercício na Sessão
             </span>
             <button
               type="button"
               onClick={() => setShowAddExerciseModal(false)}
-              className="text-[12px] text-[#9CA3AF] hover:text-[#F4F5F7]"
+              className="text-[12px] text-muted hover:text-fg"
             >
               Cancelar
             </button>
@@ -1395,7 +1395,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
             onChange={(e) => setCustomExName(e.target.value)}
             placeholder="Nome do exercício (ex: Crucifixo Máquina)"
             aria-label="Nome do novo exercício"
-            className="w-full px-3.5 py-2.5 rounded-xl bg-[#1A1D24] border border-white/10 text-[13px] text-[#F4F5F7] placeholder-[#6B7280] focus:outline-none focus:border-[#D4AF37]"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-raised border border-white/10 text-[13px] text-fg placeholder-subtle focus:outline-none focus:border-gold"
           />
           <button
             type="button"
@@ -1405,7 +1405,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
               setCustomExName('');
               setShowAddExerciseModal(false);
             }}
-            className="w-full h-11 rounded-xl bg-[#D4AF37] text-[#08090C] font-extrabold text-[13px]"
+            className="w-full h-11 rounded-xl bg-gold text-ink font-extrabold text-[13px]"
           >
             Confirmar Exercício
           </button>
@@ -1417,9 +1417,9 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
         <button
           type="button"
           onClick={() => setShowAddExerciseModal((prev) => !prev)}
-          className="w-full h-12 rounded-xl bg-[#13151A] border border-white/10 text-[#F4F5F7] font-semibold text-[14px] flex items-center justify-center gap-2 hover:bg-[#1A1D24] transition-all"
+          className="w-full h-12 rounded-xl bg-surface border border-white/10 text-fg font-semibold text-[14px] flex items-center justify-center gap-2 hover:bg-raised transition-all"
         >
-          <Plus className="w-4 h-4 text-[#D4AF37]" />
+          <Plus className="w-4 h-4 text-gold" />
           <span>Adicionar exercício</span>
         </button>
 
@@ -1427,7 +1427,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
           type="button"
           disabled={isSavingWorkout}
           onClick={handleFinishWithCelebration}
-          className="w-full h-12 rounded-xl bg-[#10B981]/15 border border-[#10B981]/35 text-[#10B981] font-extrabold text-[14px] flex items-center justify-center gap-2 hover:bg-[#10B981]/25 transition-all disabled:opacity-50"
+          className="w-full h-12 rounded-xl bg-ok/15 border border-ok/35 text-ok font-extrabold text-[14px] flex items-center justify-center gap-2 hover:bg-ok/25 transition-all disabled:opacity-50"
         >
           <CheckCircle2 className="w-5 h-5" />
           <span>
@@ -1441,7 +1441,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
           <button
             type="button"
             onClick={onRequestDiscardSession}
-            className="w-full h-11 rounded-xl bg-[#EF4444]/10 border border-[#EF4444]/25 text-[#EF4444] hover:bg-[#EF4444]/20 font-semibold text-[13px] flex items-center justify-center gap-2 transition-colors"
+            className="w-full h-11 rounded-xl bg-bad/10 border border-bad/25 text-bad hover:bg-bad/20 font-semibold text-[13px] flex items-center justify-center gap-2 transition-colors"
           >
             <Trash2 className="w-4 h-4" />
             <span>Descartar sessão de treino</span>

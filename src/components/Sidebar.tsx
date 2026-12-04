@@ -97,7 +97,7 @@ export function Sidebar({
 
       {/* Main Sidebar */}
       <aside
-        className={`fixed lg:static inset-y-0 left-0 z-50 w-72 bg-[#08090C] border-r border-white/[0.06] flex flex-col justify-between transition-transform duration-300 ease-in-out pt-safe ${
+        className={`fixed lg:static inset-y-0 left-0 z-50 w-72 bg-ink border-r border-white/[0.06] flex flex-col justify-between transition-transform duration-300 ease-in-out pt-safe ${
           mobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
@@ -107,10 +107,10 @@ export function Sidebar({
             <div className="flex items-center gap-3">
               <AurusLogo size="md" />
               <div>
-                <h1 className="text-base font-bold tracking-wider text-[#F4F5F7] leading-none">
-                  AURUS <span className="text-[#D4AF37]">GYM</span>
+                <h1 className="text-base font-bold tracking-wider text-fg leading-none">
+                  AURUS <span className="text-gold">GYM</span>
                 </h1>
-                <span className="text-[11px] text-[#9CA3AF] font-medium">
+                <span className="text-[11px] text-muted font-medium">
                   Musculação e Performance
                 </span>
               </div>
@@ -118,7 +118,7 @@ export function Sidebar({
             <button
               type="button"
               onClick={() => setMobileMenuOpen(false)}
-              className="lg:hidden min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl bg-[#13151A] card-border text-[#9CA3AF] hover:text-[#F4F5F7]"
+              className="lg:hidden min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl bg-surface card-border text-muted hover:text-fg"
               aria-label="Fechar menu"
             >
               <X className="w-5 h-5" />
@@ -126,18 +126,18 @@ export function Sidebar({
           </div>
 
           {/* Telemetry Card */}
-          <div className="bg-[#10131A] border border-zinc-800/90 rounded-2xl p-4 space-y-3">
+          <div className="bg-[#10131A] border border-stone-800/90 rounded-2xl p-4 space-y-3">
             <div className="flex items-center justify-between">
               <div className="truncate">
-                <div className="text-[10px] uppercase tracking-wider text-[#D4AF37] font-bold">
+                <div className="text-[10px] uppercase tracking-wider text-gold font-bold">
                   {profile.experiencia} • {profile.diasSemana}x/sem
                 </div>
-                <div className="text-sm font-extrabold text-zinc-100 truncate">{profile.nome}</div>
+                <div className="text-sm font-extrabold text-stone-100 truncate">{profile.nome}</div>
               </div>
               <button
                 type="button"
                 onClick={onOpenWizard}
-                className="min-w-[38px] min-h-[38px] flex items-center justify-center rounded-xl bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-[#D4AF37] hover:bg-[#D4AF37]/20 transition"
+                className="min-w-[38px] min-h-[38px] flex items-center justify-center rounded-xl bg-gold/10 border border-gold/30 text-gold hover:bg-gold/20 transition"
                 title="Reavaliar Medidas"
                 aria-label="Reavaliar Medidas"
               >
@@ -146,22 +146,22 @@ export function Sidebar({
             </div>
 
             <div className="grid grid-cols-2 gap-2 pt-1">
-              <div className="bg-[#07080A] p-2.5 rounded-xl border border-zinc-800/80">
-                <div className="text-[10px] text-zinc-400">Índice Adônis</div>
-                <div className="text-sm font-black text-[#D4AF37]">
+              <div className="bg-ink p-2.5 rounded-xl border border-stone-800/80">
+                <div className="text-[10px] text-stone-400">Índice Adônis</div>
+                <div className="text-sm font-black text-gold">
                   {goldenAnalysis.indiceAdonisAtual}{' '}
-                  <span className="text-[10px] text-zinc-500">/ 1.618</span>
+                  <span className="text-[10px] text-stone-500">/ 1.618</span>
                 </div>
               </div>
-              <div className="bg-[#07080A] p-2.5 rounded-xl border border-zinc-800/80">
-                <div className="text-[10px] text-zinc-400">Simetria Áurea</div>
+              <div className="bg-ink p-2.5 rounded-xl border border-stone-800/80">
+                <div className="text-[10px] text-stone-400">Simetria Áurea</div>
                 <div className="text-sm font-black text-emerald-400">
                   {goldenAnalysis.overallScore}%
                 </div>
               </div>
             </div>
 
-            <div className="flex items-center justify-between text-[11px] pt-2 border-t border-zinc-800/80">
+            <div className="flex items-center justify-between text-[11px] pt-2 border-t border-stone-800/80">
               <span className="text-rose-400 font-bold flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-rose-500" />
                 {goldenAnalysis.redZones.length} Prioridades
@@ -175,7 +175,7 @@ export function Sidebar({
 
           {/* Navigation Items */}
           <nav className="space-y-1.5">
-            <div className="px-2 pb-1 text-[10px] font-bold uppercase tracking-widest text-zinc-500">
+            <div className="px-2 pb-1 text-[10px] font-bold uppercase tracking-widest text-stone-500">
               Módulos do Sistema
             </div>
             {navItems.map((item) => {
@@ -191,14 +191,14 @@ export function Sidebar({
                   }}
                   className={`w-full min-h-[52px] flex items-center justify-between p-3 rounded-xl border text-left transition-all ${
                     isActive
-                      ? 'bg-[#141821] border-[#D4AF37]/60 text-zinc-100 shadow-sm'
-                      : 'bg-transparent border-transparent text-zinc-400 hover:bg-[#10131A] hover:text-zinc-200'
+                      ? 'bg-[#141821] border-gold/60 text-stone-100 shadow-sm'
+                      : 'bg-transparent border-transparent text-stone-400 hover:bg-[#10131A] hover:text-stone-200'
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <div
                       className={`p-2 rounded-lg ${
-                        isActive ? 'bg-[#D4AF37] text-zinc-950' : 'bg-[#12151E] text-zinc-400'
+                        isActive ? 'bg-gold text-stone-950' : 'bg-surface text-stone-400'
                       }`}
                     >
                       <Icon className="w-4 h-4" />
@@ -207,15 +207,15 @@ export function Sidebar({
                       <div className="text-xs font-extrabold leading-tight truncate">
                         {item.label}
                       </div>
-                      <div className="text-[10px] text-zinc-500 truncate">{item.sub}</div>
+                      <div className="text-[10px] text-stone-500 truncate">{item.sub}</div>
                     </div>
                   </div>
                   {item.badge && (
                     <span
                       className={`text-[9px] font-black px-2 py-0.5 rounded-full shrink-0 ${
                         isActive
-                          ? 'bg-[#D4AF37] text-zinc-950'
-                          : 'bg-[#12151E] text-[#D4AF37] border border-[#D4AF37]/25'
+                          ? 'bg-gold text-stone-950'
+                          : 'bg-surface text-gold border border-gold/25'
                       }`}
                     >
                       {item.badge}
@@ -228,12 +228,12 @@ export function Sidebar({
         </div>
 
         {/* Footer */}
-        <div className="p-4 border-t border-zinc-800/80 space-y-2.5 bg-[#07080A] pb-safe">
+        <div className="p-4 border-t border-stone-800/80 space-y-2.5 bg-ink pb-safe">
           <button
             type="button"
             onClick={onQuickReformulateWeek}
             disabled={isGeneratingAi}
-            className="w-full min-h-[44px] flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#D4AF37] to-amber-500 text-zinc-950 font-black text-xs shadow-md hover:brightness-110 transition disabled:opacity-50"
+            className="w-full min-h-[44px] flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-gradient-to-r from-gold to-amber-500 text-stone-950 font-black text-xs shadow-md hover:brightness-110 transition disabled:opacity-50"
           >
             <Wand2 className={`w-4 h-4 ${isGeneratingAi ? 'animate-spin' : ''}`} />
             {isGeneratingAi ? 'Recalibrando com IA...' : 'Reformular Semana (IA)'}
@@ -242,13 +242,13 @@ export function Sidebar({
           <button
             type="button"
             onClick={onOpenDailyGuide}
-            className="w-full min-h-[42px] flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-[#10131A] hover:bg-zinc-800 border border-zinc-800 text-zinc-200 font-bold text-[11px] transition"
+            className="w-full min-h-[42px] flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-[#10131A] hover:bg-stone-800 border border-stone-800 text-stone-200 font-bold text-[11px] transition"
           >
-            <Smartphone className="w-3.5 h-3.5 text-[#D4AF37]" />
+            <Smartphone className="w-3.5 h-3.5 text-gold" />
             Instalar no Celular & Backup
           </button>
 
-          <div className="flex items-center justify-between text-[10px] text-zinc-500 pt-1">
+          <div className="flex items-center justify-between text-[10px] text-stone-500 pt-1">
             <span className="flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" /> Sincronização Ativa
             </span>

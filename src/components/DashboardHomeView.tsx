@@ -39,6 +39,7 @@ import {
   resolveWorkoutSchedule,
   splitCheckinsByOrigin
 } from '../utils/dashboardLogic';
+import { HolographicBody3D } from './HolographicBody3D';
 
 interface DashboardHomeViewProps {
   profile: UserProfile;
@@ -82,7 +83,13 @@ export function DashboardHomeView({
     return 'Boa noite';
   }, []);
 
-  // Formata o nome para leitura natural ("JOÃO" -> "João"), preservando o estado original
+  const todayLabel = useMemo(
+    () =>
+      new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }),
+    []
+  );
+
+  // Formata o nome para leitura natural ("MARIA SILVA" -> "Maria Silva"), preservando o estado original
   const displayUserName = useMemo(() => {
     const raw = (profile.nome || 'Atleta').trim();
     if (raw === raw.toUpperCase() && raw.length > 1) {
@@ -228,23 +235,22 @@ export function DashboardHomeView({
   const remainingWeeklySessions = Math.max(0, stats.targetWeeklyDays - stats.trainedDaysCount);
 
   return (
-    <div className="flex flex-col w-full gap-6 text-[#F4F5F7]">
-      {/* 1. SAUDAÇÃO E RESUMO RÁPIDO (FIEL AO GOOGLE STITCH) */}
-      <section className="flex flex-col gap-3 pt-1">
-        <div className="flex items-center justify-between gap-3">
+    <div className="flex flex-col w-full gap-6 text-fg">
+      {/* 1. SAUDAÇÃO + VITRINE (ESTÁTUA ÁUREA) */}
+      <section className="flex flex-col gap-4 pt-1 animate-rise">
+        <div className="flex items-start justify-between gap-3">
           <div className="flex flex-col min-w-0">
-            <h1 className="text-[24px] sm:text-[26px] leading-[30px] sm:leading-[32px] font-bold text-[#F4F5F7] tracking-tight truncate">
-              {greeting}, {displayUserName}
+            <span className="eyebrow">{todayLabel}</span>
+            <h1 className="font-display text-[34px] leading-[38px] font-semibold text-fg tracking-tight mt-1 truncate">
+              {greeting},{' '}
+              <span className="text-gold-gradient">{displayUserName}</span>
             </h1>
-            <p className="text-[14px] leading-[20px] text-[#9CA3AF] font-medium mt-0.5">
-              Meta: {stats.targetWeeklyDays} treinos na semana
-            </p>
           </div>
 
           <button
             type="button"
             onClick={() => onNavigateTab('questionario')}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1A1D24] card-border shrink-0 hover:border-[#D4AF37]/40 transition cursor-pointer"
+            className="flex items-center gap-1.5 px-3 h-8 mt-1 rounded-full border border-gold/25 bg-ink/60 shrink-0 hover:border-gold/50 transition cursor-pointer"
             title={
               userConfirmedData
                 ? 'Perfil confirmado — Editar medidas'
@@ -252,56 +258,109 @@ export function DashboardHomeView({
             }
           >
             <span
-              className={`w-2 h-2 rounded-full ${
-                userConfirmedData ? 'bg-[#10B981]' : 'bg-[#F59E0B]'
-              }`}
+              className={`w-1.5 h-1.5 rounded-full ${userConfirmedData ? 'bg-ok' : 'bg-warn'}`}
             />
-            <span className="text-[12px] font-semibold text-[#F4F5F7]">
+            <span className="text-[11px] font-semibold tracking-wide text-fg">
               {userConfirmedData ? 'Ativo' : 'Perfil padrão'}
             </span>
           </button>
         </div>
 
+        {/* VITRINE: índice áureo + estátua proporcional às medidas */}
+        <button
+          type="button"
+          onClick={() => onNavigateTab('scanner')}
+          aria-label="Abrir scanner corporal"
+          className="lux-card-gold relative rounded-3xl overflow-hidden text-left cursor-pointer active:scale-[0.995] transition-transform"
+          style={{
+            background:
+              'radial-gradient(70% 80% at 78% 45%, rgba(201,169,97,0.16), transparent 70%), linear-gradient(160deg, #15130F 0%, #0A0908 100%)'
+          }}
+        >
+          <div className="grid grid-cols-[1fr_44%] min-h-[232px]">
+            <div className="flex flex-col justify-between p-5 pr-0 relative z-10">
+              <div>
+                <span className="eyebrow">Índice áureo</span>
+                <div className="flex items-baseline gap-1.5 mt-2">
+                  <span className="font-display text-[56px] leading-none font-semibold text-gold-gradient tabular-nums lining-nums">
+                    {goldenAnalysis.indiceAdonisAtual}
+                  </span>
+                </div>
+                <span className="text-[12px] text-muted">
+                  ombros ÷ cintura · meta <span className="font-mono text-gold">1.618</span>
+                </span>
+              </div>
+
+              <div className="flex flex-col gap-2 mt-4">
+                <div className="flex items-center justify-between text-[11px]">
+                  <span className="text-muted uppercase tracking-[0.14em] font-semibold">Simetria</span>
+                  <span className="font-mono font-semibold text-fg">{goldenAnalysis.overallScore}%</span>
+                </div>
+                <div className="h-[3px] rounded-full bg-raised overflow-hidden">
+                  <div
+                    className="h-full rounded-full"
+                    style={{
+                      width: `${Math.max(0, Math.min(100, goldenAnalysis.overallScore))}%`,
+                      background: 'linear-gradient(90deg, #8E7238, #E6CC8A)'
+                    }}
+                  />
+                </div>
+                <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-gold mt-1">
+                  Ver scanner corporal <ChevronRight className="w-3.5 h-3.5" />
+                </span>
+              </div>
+            </div>
+
+            <div className="relative">
+              <HolographicBody3D
+                variant="hero"
+                parts={goldenAnalysis.parts}
+                metrics={metrics}
+                className="absolute inset-0"
+              />
+            </div>
+          </div>
+        </button>
+
         {/* AVISO CLARO QUANDO OS DADOS AINDA SÃO VALORES PADRÃO DEMONSTRATIVOS */}
         {!userConfirmedData && (
-          <div className="bg-[#13151A] border border-[#D4AF37]/30 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+          <div className="lux-card rounded-2xl p-3.5 flex items-center justify-between gap-3">
             <div className="min-w-0">
-              <div className="text-[12px] font-semibold text-[#D4AF37]">
+              <div className="text-[12px] font-semibold text-gold">
                 Configuração inicial pendente
               </div>
-              <p className="text-[12px] text-[#9CA3AF] leading-snug mt-0.5">
-                Exibindo medidas demonstrativas ({metrics.peso} kg · Φ{' '}
-                {goldenAnalysis.indiceAdonisAtual}). Cadastre seus dados reais no Perfil.
+              <p className="text-[12px] text-muted leading-snug mt-0.5">
+                Exibindo medidas de exemplo. Cadastre suas medidas reais para o avatar e o índice
+                ficarem fiéis a você.
               </p>
             </div>
             <button
               type="button"
               onClick={() => onNavigateTab('questionario')}
-              className="shrink-0 min-h-[40px] px-3.5 py-2 rounded-xl bg-[#D4AF37] text-[#08090C] text-[12px] font-bold hover:bg-[#E5C158] transition cursor-pointer"
+              className="btn-gold shrink-0 min-h-[40px] px-3.5 rounded-xl text-[12px] font-bold cursor-pointer"
             >
               Configurar
             </button>
           </div>
         )}
 
-        {/* INDICADORES DIRETOS / REAIS (2 CARTÕES LADO A LADO — STITCH) */}
-        <div className="grid grid-cols-2 gap-3 pt-1">
-          {/* Card 1: Peso Atual */}
-          <div className="bg-[#13151A] card-border p-3.5 rounded-2xl flex flex-col justify-between">
-            <span className="text-[12px] font-semibold text-[#9CA3AF] uppercase tracking-wider">
-              {userConfirmedData ? 'Peso Atual' : 'Peso (Padrão)'}
+        {/* INDICADORES DIRETOS */}
+        <div className="grid grid-cols-2 gap-3">
+          <div className="lux-card p-4 rounded-2xl flex flex-col justify-between">
+            <span className="eyebrow !text-muted">
+              {userConfirmedData ? 'Peso atual' : 'Peso (exemplo)'}
             </span>
-            <div className="flex items-baseline gap-1.5 my-1">
-              <span className="font-mono text-[22px] font-bold text-[#F4F5F7] tabular-nums">
+            <div className="flex items-baseline gap-1.5 my-1.5">
+              <span className="font-display text-[30px] leading-none font-semibold text-fg tabular-nums lining-nums">
                 {Number(metrics.peso).toLocaleString('pt-BR', {
                   minimumFractionDigits: 1,
                   maximumFractionDigits: 1
                 })}
               </span>
-              <span className="text-[13px] font-medium text-[#9CA3AF]">kg</span>
+              <span className="text-[13px] font-medium text-muted">kg</span>
             </div>
             {realWeightDelta !== null ? (
-              <span className="text-[12px] font-medium text-[#10B981] flex items-center gap-1">
+              <span className="text-[12px] font-medium text-ok flex items-center gap-1">
                 {realWeightDelta <= 0 ? (
                   <TrendingDown className="w-3.5 h-3.5 shrink-0" />
                 ) : (
@@ -315,34 +374,27 @@ export function DashboardHomeView({
                 <span>registrado</span>
               </span>
             ) : (
-              <span className="text-[12px] font-medium text-[#10B981] flex items-center gap-1">
-                <span>Simetria</span>
-                <span className="font-mono font-semibold">{goldenAnalysis.overallScore}%</span>
-                <span className="text-[#9CA3AF]">· Φ</span>
-                <span className="font-mono font-semibold text-[#D4AF37]">
-                  {goldenAnalysis.indiceAdonisAtual}
-                </span>
-              </span>
+              <span className="text-[12px] text-muted">Registre no check-in</span>
             )}
           </div>
 
-          {/* Card 2: Frequência */}
-          <div className="bg-[#13151A] card-border p-3.5 rounded-2xl flex flex-col justify-between">
-            <span className="text-[12px] font-semibold text-[#9CA3AF] uppercase tracking-wider">
-              Frequência
-            </span>
-            <div className="flex items-baseline gap-1.5 my-1">
-              <span className="font-mono text-[22px] font-bold text-[#F4F5F7] tabular-nums">
+          <div className="lux-card p-4 rounded-2xl flex flex-col justify-between">
+            <span className="eyebrow !text-muted">Frequência</span>
+            <div className="flex items-baseline gap-1.5 my-1.5">
+              <span className="font-display text-[30px] leading-none font-semibold text-fg tabular-nums lining-nums">
                 {stats.trainedDaysCount}
               </span>
-              <span className="text-[13px] font-medium text-[#9CA3AF]">
+              <span className="text-[13px] font-medium text-muted">
                 de {stats.targetWeeklyDays} treinos
               </span>
             </div>
-            <div className="w-full bg-[#1A1D24] h-1.5 rounded-full overflow-hidden mt-1">
+            <div className="w-full bg-raised h-[3px] rounded-full overflow-hidden mt-1">
               <div
-                className="bg-[#D4AF37] h-full rounded-full transition-all duration-300"
-                style={{ width: `${stats.weeklyFrequencyPct}%` }}
+                className="h-full rounded-full transition-all duration-300"
+                style={{
+                  width: `${stats.weeklyFrequencyPct}%`,
+                  background: 'linear-gradient(90deg, #8E7238, #E6CC8A)'
+                }}
               />
             </div>
           </div>
@@ -357,48 +409,48 @@ export function DashboardHomeView({
         <button
           type="button"
           onClick={() => onNavigateTab('scanner')}
-          className="shrink-0 whitespace-nowrap min-h-[44px] flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#1A1D24] card-border text-[#F4F5F7] hover:text-[#D4AF37] transition-colors text-[13px] font-semibold cursor-pointer"
+          className="shrink-0 whitespace-nowrap min-h-[44px] flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-raised card-border text-fg hover:text-gold transition-colors text-[13px] font-semibold cursor-pointer"
         >
-          <Eye className="w-[18px] h-[18px] text-[#D4AF37] shrink-0" />
+          <Eye className="w-[18px] h-[18px] text-gold shrink-0" />
           <span>Scanner corporal</span>
         </button>
 
         <button
           type="button"
           onClick={() => onNavigateTab('ia')}
-          className="shrink-0 whitespace-nowrap min-h-[44px] flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#1A1D24] card-border text-[#F4F5F7] hover:text-[#D4AF37] transition-colors text-[13px] font-semibold cursor-pointer"
+          className="shrink-0 whitespace-nowrap min-h-[44px] flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-raised card-border text-fg hover:text-gold transition-colors text-[13px] font-semibold cursor-pointer"
         >
-          <Bot className="w-[18px] h-[18px] text-[#D4AF37] shrink-0" />
+          <Bot className="w-[18px] h-[18px] text-gold shrink-0" />
           <span>Assistente de treino</span>
         </button>
 
         <button
           type="button"
           onClick={() => onNavigateTab('questionario')}
-          className="shrink-0 whitespace-nowrap min-h-[44px] flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#1A1D24] card-border text-[#F4F5F7] hover:text-[#D4AF37] transition-colors text-[13px] font-semibold cursor-pointer"
+          className="shrink-0 whitespace-nowrap min-h-[44px] flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-raised card-border text-fg hover:text-gold transition-colors text-[13px] font-semibold cursor-pointer"
         >
-          <Sliders className="w-[18px] h-[18px] text-[#9CA3AF] shrink-0" />
+          <Sliders className="w-[18px] h-[18px] text-muted shrink-0" />
           <span>Minha rotina</span>
         </button>
       </section>
 
       {/* 3. CARTÃO TREINO DE HOJE (DESTAQUE HERO — STITCH) */}
-      <section className="bg-[#13151A] card-border rounded-2xl p-4 flex flex-col gap-4 relative overflow-hidden shadow-lg">
+      <section className="lux-card rounded-2xl p-4 flex flex-col gap-4 relative overflow-hidden shadow-lg">
         <div className="flex items-center justify-between gap-2">
-          <span className="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#1A1D24] text-[12px] font-semibold text-[#D4AF37] card-border">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
+          <span className="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-raised text-[12px] font-semibold text-gold card-border">
+            <span className="w-1.5 h-1.5 rounded-full bg-gold" />
             <span>{scheduleResolution.badgeLabel}</span>
           </span>
 
           <div className="flex items-center gap-2 min-w-0">
-            <span className="text-[13px] font-medium text-[#9CA3AF] truncate">
+            <span className="text-[13px] font-medium text-muted truncate">
               {scheduleResolution.helperText}
             </span>
             {scheduleResolution.isManualSelection && scheduleResolution.recommendedWorkout && (
               <button
                 type="button"
                 onClick={() => onSelectDayId(scheduleResolution.recommendedWorkout!.id)}
-                className="shrink-0 px-2 py-0.5 rounded-lg bg-[#1A1D24] border border-[#D4AF37]/40 text-[11px] font-semibold text-[#D4AF37] hover:bg-[#D4AF37]/15 transition cursor-pointer"
+                className="shrink-0 px-2 py-0.5 rounded-lg bg-raised border border-gold/40 text-[11px] font-semibold text-gold hover:bg-gold/15 transition cursor-pointer"
               >
                 Ir para {scheduleResolution.recommendedWorkout.shortDay}
               </button>
@@ -408,51 +460,51 @@ export function DashboardHomeView({
 
         {displayedWorkout ? (
           <div className="flex flex-col gap-1">
-            <h2 className="text-[18px] font-bold text-[#F4F5F7] leading-tight">
+            <h2 className="font-display text-[26px] font-semibold text-fg leading-tight">
               {cleanDisplayText(displayedWorkout.title)}
             </h2>
-            <p className="text-[14px] text-[#9CA3AF]">
-              <span className="font-mono font-semibold text-[#F4F5F7]">
+            <p className="text-[14px] text-muted">
+              <span className="font-mono font-semibold text-fg">
                 {displayedWorkout.exercises.length}
               </span>{' '}
               exercícios ·{' '}
-              <span className="font-mono font-semibold text-[#F4F5F7]">
+              <span className="font-mono font-semibold text-fg">
                 {displayedWorkout.totalDaySets || 0}
               </span>{' '}
               séries ·{' '}
-              <span className="font-mono font-semibold text-[#F4F5F7]">
+              <span className="font-mono font-semibold text-fg">
                 ~{estimatedDurationMin}
               </span>{' '}
               min
             </p>
           </div>
         ) : (
-          <div className="text-[14px] font-medium text-[#9CA3AF]">
+          <div className="text-[14px] font-medium text-muted">
             Nenhum treino programado para os dias selecionados.
           </div>
         )}
 
         {displayedWorkout && (
           <div className="grid grid-cols-2 gap-2.5 pt-0.5">
-            <div className="bg-[#1A1D24] card-border rounded-xl p-2.5 flex items-center gap-2.5 min-w-0">
-              <Dumbbell className="w-5 h-5 text-[#D4AF37] shrink-0" />
+            <div className="bg-raised card-border rounded-xl p-2.5 flex items-center gap-2.5 min-w-0">
+              <Dumbbell className="w-5 h-5 text-gold shrink-0" />
               <div className="flex flex-col min-w-0">
-                <span className="text-[11px] uppercase tracking-wider text-[#9CA3AF] font-semibold leading-tight">
+                <span className="text-[11px] uppercase tracking-wider text-muted font-semibold leading-tight">
                   Foco
                 </span>
-                <span className="text-[13px] font-semibold text-[#F4F5F7] leading-snug truncate mt-0.5">
+                <span className="text-[13px] font-semibold text-fg leading-snug truncate mt-0.5">
                   {heroFocusShort}
                 </span>
               </div>
             </div>
 
-            <div className="bg-[#1A1D24] card-border rounded-xl p-2.5 flex items-center gap-2.5 min-w-0">
-              <Timer className="w-5 h-5 text-[#D4AF37] shrink-0" />
+            <div className="bg-raised card-border rounded-xl p-2.5 flex items-center gap-2.5 min-w-0">
+              <Timer className="w-5 h-5 text-gold shrink-0" />
               <div className="flex flex-col min-w-0">
-                <span className="text-[11px] uppercase tracking-wider text-[#9CA3AF] font-semibold leading-tight">
+                <span className="text-[11px] uppercase tracking-wider text-muted font-semibold leading-tight">
                   {predictedLoad.predictedLoadKg > 0 ? 'Carga prevista' : 'Volume da ficha'}
                 </span>
-                <span className="text-[13px] font-semibold text-[#F4F5F7] font-mono leading-snug mt-0.5">
+                <span className="text-[13px] font-semibold text-fg font-mono leading-snug mt-0.5">
                   {predictedLoad.predictedLoadKg > 0
                     ? `${predictedLoad.predictedLoadKg.toLocaleString('pt-BR')} kg`
                     : `${displayedWorkout.totalDaySets || 0} séries`}
@@ -466,7 +518,7 @@ export function DashboardHomeView({
         <button
           type="button"
           onClick={() => handleStartWorkout(displayedWorkout?.id)}
-          className="w-full h-[52px] rounded-xl bg-[#D4AF37] hover:bg-[#E5C158] active:scale-[0.99] transition-all text-[#08090C] font-bold text-[15px] flex items-center justify-center gap-2 shadow-md cursor-pointer"
+          className="btn-gold w-full h-[52px] rounded-xl active:scale-[0.99] transition-all font-bold text-[15px] tracking-wide flex items-center justify-center gap-2 cursor-pointer"
         >
           <Play className="w-5 h-5 fill-current" />
           <span>
@@ -480,15 +532,15 @@ export function DashboardHomeView({
       {/* 4. SEMANA ATUAL / PROGRAMAÇÃO SEMANAL (STITCH) */}
       <section className="flex flex-col gap-3">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-[20px] font-bold text-[#F4F5F7] shrink-0 whitespace-nowrap">
+          <h3 className="font-display text-[24px] font-semibold text-fg shrink-0 whitespace-nowrap">
             Semana atual
           </h3>
-          <span className="text-[13px] font-medium text-[#9CA3AF] font-mono">
+          <span className="text-[13px] font-medium text-muted font-mono">
             {stats.weekLabel}
           </span>
         </div>
 
-        <div className="grid grid-cols-7 gap-1.5 bg-[#13151A] card-border p-2 rounded-2xl">
+        <div className="grid grid-cols-7 gap-1.5 lux-card p-2 rounded-2xl">
           {ALL_WEEK_DAYS.map((day) => {
             const workoutForDay = dynamicWorkouts.find((w) => w.id === day.id) || null;
             const isPlanned = Boolean(workoutForDay);
@@ -506,15 +558,15 @@ export function DashboardHomeView({
                   type="button"
                   onClick={() => isPlanned && onSelectDayId(day.id)}
                   aria-label={`${day.full} - Feito`}
-                  className={`flex flex-col items-center py-2 px-1 rounded-xl bg-[#1A1D24] text-center gap-1.5 transition cursor-pointer ${
-                    isSelected ? 'ring-1 ring-[#D4AF37]/60' : ''
+                  className={`flex flex-col items-center py-2 px-1 rounded-xl bg-raised text-center gap-1.5 transition cursor-pointer ${
+                    isSelected ? 'ring-1 ring-gold/60' : ''
                   }`}
                 >
-                  <span className="text-[11px] font-semibold text-[#9CA3AF]">{day.short}</span>
-                  <div className="w-7 h-7 rounded-full bg-[#10B981]/15 text-[#10B981] flex items-center justify-center">
+                  <span className="text-[11px] font-semibold text-muted">{day.short}</span>
+                  <div className="w-7 h-7 rounded-full bg-ok/15 text-ok flex items-center justify-center">
                     <Check className="w-4 h-4 stroke-[2.5]" />
                   </div>
-                  <span className="text-[10px] font-semibold text-[#10B981]">
+                  <span className="text-[10px] font-semibold text-ok">
                     {sessionsOnDay > 1 ? `${sessionsOnDay}x` : 'Feito'}
                   </span>
                 </button>
@@ -528,13 +580,13 @@ export function DashboardHomeView({
                   type="button"
                   onClick={() => isPlanned && onSelectDayId(day.id)}
                   aria-label={`${day.full} - ${isToday ? 'Hoje' : shortMuscle}`}
-                  className="flex flex-col items-center py-2 px-1 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-center gap-1.5 transition cursor-pointer"
+                  className="flex flex-col items-center py-2 px-1 rounded-xl bg-gold/15 border border-gold/40 text-center gap-1.5 transition cursor-pointer"
                 >
-                  <span className="text-[11px] font-bold text-[#D4AF37]">{day.short}</span>
-                  <div className="w-7 h-7 rounded-full bg-[#D4AF37] text-[#08090C] flex items-center justify-center">
+                  <span className="text-[11px] font-bold text-gold">{day.short}</span>
+                  <div className="w-7 h-7 rounded-full bg-gold text-ink flex items-center justify-center">
                     <Dumbbell className="w-4 h-4 stroke-[2.3]" />
                   </div>
-                  <span className="text-[10px] font-bold text-[#D4AF37] truncate max-w-full">
+                  <span className="text-[10px] font-bold text-gold truncate max-w-full">
                     {isToday ? 'Hoje' : shortMuscle}
                   </span>
                 </button>
@@ -548,13 +600,13 @@ export function DashboardHomeView({
                   type="button"
                   onClick={() => onSelectDayId(day.id)}
                   aria-label={`${day.full} - Treino ${routineCode} (${shortMuscle})`}
-                  className="flex flex-col items-center py-2 px-1 rounded-xl bg-transparent hover:bg-[#1A1D24]/60 text-center gap-1.5 transition cursor-pointer"
+                  className="flex flex-col items-center py-2 px-1 rounded-xl bg-transparent hover:bg-raised/60 text-center gap-1.5 transition cursor-pointer"
                 >
-                  <span className="text-[11px] font-medium text-[#9CA3AF]">{day.short}</span>
-                  <div className="w-7 h-7 rounded-full bg-[#1A1D24] text-[#9CA3AF] flex items-center justify-center">
+                  <span className="text-[11px] font-medium text-muted">{day.short}</span>
+                  <div className="w-7 h-7 rounded-full bg-raised text-muted flex items-center justify-center">
                     <span className="text-[12px] font-mono font-medium">{routineCode}</span>
                   </div>
-                  <span className="text-[10px] font-medium text-[#9CA3AF] truncate max-w-full">
+                  <span className="text-[10px] font-medium text-muted truncate max-w-full">
                     {isToday ? 'Hoje' : shortMuscle}
                   </span>
                 </button>
@@ -567,11 +619,11 @@ export function DashboardHomeView({
                 aria-label={`${day.full} - Descanso`}
                 className="flex flex-col items-center py-2 px-1 rounded-xl bg-transparent text-center gap-1.5 opacity-60"
               >
-                <span className="text-[11px] font-medium text-[#9CA3AF]">{day.short}</span>
-                <div className="w-7 h-7 rounded-full bg-[#1A1D24] text-[#9CA3AF] flex items-center justify-center">
+                <span className="text-[11px] font-medium text-muted">{day.short}</span>
+                <div className="w-7 h-7 rounded-full bg-raised text-muted flex items-center justify-center">
                   <Bed className="w-3.5 h-3.5" />
                 </div>
-                <span className="text-[10px] font-medium text-[#9CA3AF]">Off</span>
+                <span className="text-[10px] font-medium text-muted">Off</span>
               </div>
             );
           })}
@@ -581,10 +633,10 @@ export function DashboardHomeView({
       {/* 5. RESUMO DA SEMANA (4 CARTÕES EM GRADE 2x2 — STITCH) */}
       <section className="flex flex-col gap-3">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-[20px] font-bold text-[#F4F5F7] shrink-0 whitespace-nowrap">
+          <h3 className="font-display text-[24px] font-semibold text-fg shrink-0 whitespace-nowrap">
             Resumo da semana
           </h3>
-          <span className="text-[12px] font-medium text-[#9CA3AF] truncate">
+          <span className="text-[12px] font-medium text-muted truncate">
             {stats.lastWorkout
               ? `${stats.weeklySessionsCount} ${
                   stats.weeklySessionsCount === 1 ? 'treino na semana' : 'treinos na semana'
@@ -595,22 +647,22 @@ export function DashboardHomeView({
 
         <div className="grid grid-cols-2 gap-3">
           {/* CARD 1: Treinos feitos */}
-          <div className="bg-[#13151A] card-border p-3.5 rounded-2xl flex flex-col justify-between">
-            <div className="flex items-center justify-between text-[#9CA3AF]">
+          <div className="lux-card p-3.5 rounded-2xl flex flex-col justify-between">
+            <div className="flex items-center justify-between text-muted">
               <span className="text-[12px] font-semibold uppercase tracking-wider">
                 Treinos feitos
               </span>
-              <CalendarCheck className="w-[18px] h-[18px] text-[#D4AF37] shrink-0" />
+              <CalendarCheck className="w-[18px] h-[18px] text-gold shrink-0" />
             </div>
             <div className="my-2">
               <div className="flex items-baseline gap-1">
-                <span className="font-mono text-[24px] font-bold text-[#F4F5F7] tabular-nums">
+                <span className="font-display text-[30px] leading-none font-semibold text-fg tabular-nums lining-nums">
                   {stats.trainedDaysCount}
                 </span>
-                <span className="text-[13px] text-[#9CA3AF]">de {stats.targetWeeklyDays}</span>
+                <span className="text-[13px] text-muted">de {stats.targetWeeklyDays}</span>
               </div>
             </div>
-            <span className="text-[12px] text-[#9CA3AF]">
+            <span className="text-[12px] text-muted">
               {remainingWeeklySessions === 0
                 ? 'Meta semanal atingida'
                 : `Faltam ${remainingWeeklySessions} ${
@@ -620,24 +672,24 @@ export function DashboardHomeView({
           </div>
 
           {/* CARD 2: Tempo total */}
-          <div className="bg-[#13151A] card-border p-3.5 rounded-2xl flex flex-col justify-between">
-            <div className="flex items-center justify-between text-[#9CA3AF]">
+          <div className="lux-card p-3.5 rounded-2xl flex flex-col justify-between">
+            <div className="flex items-center justify-between text-muted">
               <span className="text-[12px] font-semibold uppercase tracking-wider">
                 Tempo total
               </span>
-              <Clock className="w-[18px] h-[18px] text-[#D4AF37] shrink-0" />
+              <Clock className="w-[18px] h-[18px] text-gold shrink-0" />
             </div>
             <div className="my-2">
               <div className="flex items-baseline gap-1">
-                <span className="font-mono text-[24px] font-bold text-[#F4F5F7] tabular-nums">
+                <span className="font-display text-[30px] leading-none font-semibold text-fg tabular-nums lining-nums">
                   {weeklyTimeDisplay.value}
                 </span>
                 {weeklyTimeDisplay.unit && (
-                  <span className="text-[13px] text-[#9CA3AF]">{weeklyTimeDisplay.unit}</span>
+                  <span className="text-[13px] text-muted">{weeklyTimeDisplay.unit}</span>
                 )}
               </div>
             </div>
-            <span className="text-[12px] text-[#9CA3AF]">
+            <span className="text-[12px] text-muted">
               {averageSessionMin > 0
                 ? `Média: ${averageSessionMin} min / treino`
                 : 'Nenhuma sessão na semana'}
@@ -645,24 +697,24 @@ export function DashboardHomeView({
           </div>
 
           {/* CARD 3: Volume total */}
-          <div className="bg-[#13151A] card-border p-3.5 rounded-2xl flex flex-col justify-between">
-            <div className="flex items-center justify-between text-[#9CA3AF]">
+          <div className="lux-card p-3.5 rounded-2xl flex flex-col justify-between">
+            <div className="flex items-center justify-between text-muted">
               <span className="text-[12px] font-semibold uppercase tracking-wider">
                 Volume total
               </span>
-              <Dumbbell className="w-[18px] h-[18px] text-[#10B981] shrink-0" />
+              <Dumbbell className="w-[18px] h-[18px] text-ok shrink-0" />
             </div>
             <div className="my-2">
               <div className="flex items-baseline gap-1">
-                <span className="font-mono text-[24px] font-bold text-[#F4F5F7] tabular-nums">
+                <span className="font-display text-[30px] leading-none font-semibold text-fg tabular-nums lining-nums">
                   {stats.weeklyTonnage.toLocaleString('pt-BR')}
                 </span>
-                <span className="text-[13px] text-[#9CA3AF]">kg</span>
+                <span className="text-[13px] text-muted">kg</span>
               </div>
             </div>
             <span
               className={`text-[12px] font-medium ${
-                stats.weeklyTonnage > 0 ? 'text-[#10B981]' : 'text-[#9CA3AF]'
+                stats.weeklyTonnage > 0 ? 'text-ok' : 'text-muted'
               }`}
             >
               {stats.weeklySessionsCount > 0
@@ -674,22 +726,22 @@ export function DashboardHomeView({
           </div>
 
           {/* CARD 4: Séries feitas */}
-          <div className="bg-[#13151A] card-border p-3.5 rounded-2xl flex flex-col justify-between">
-            <div className="flex items-center justify-between text-[#9CA3AF]">
+          <div className="lux-card p-3.5 rounded-2xl flex flex-col justify-between">
+            <div className="flex items-center justify-between text-muted">
               <span className="text-[12px] font-semibold uppercase tracking-wider">
                 Séries feitas
               </span>
-              <ListChecks className="w-[18px] h-[18px] text-[#D4AF37] shrink-0" />
+              <ListChecks className="w-[18px] h-[18px] text-gold shrink-0" />
             </div>
             <div className="my-2">
               <div className="flex items-baseline gap-1">
-                <span className="font-mono text-[24px] font-bold text-[#F4F5F7] tabular-nums">
+                <span className="font-display text-[30px] leading-none font-semibold text-fg tabular-nums lining-nums">
                   {stats.weeklyCompletedSets}
                 </span>
-                <span className="text-[13px] text-[#9CA3AF]">séries</span>
+                <span className="text-[13px] text-muted">séries</span>
               </div>
             </div>
-            <span className="text-[12px] text-[#9CA3AF]">
+            <span className="text-[12px] text-muted">
               {stats.weeklyCompletedSets > 0
                 ? `Histórico: ${stats.totalSessionsAllTime} ${
                     stats.totalSessionsAllTime === 1 ? 'treino' : 'treinos'
@@ -701,22 +753,22 @@ export function DashboardHomeView({
       </section>
 
       {/* 6. ÚLTIMO TREINO CONCLUÍDO & CARGAS REGISTRADAS (STITCH) */}
-      <section className="bg-[#13151A] card-border rounded-2xl p-4 flex flex-col gap-3">
+      <section className="lux-card rounded-2xl p-4 flex flex-col gap-3">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-xl bg-[#1A1D24] card-border flex items-center justify-center text-[#10B981] shrink-0">
+            <div className="w-8 h-8 rounded-xl bg-raised card-border flex items-center justify-center text-ok shrink-0">
               <CheckCheck className="w-[18px] h-[18px]" />
             </div>
             <div className="flex flex-col min-w-0">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#9CA3AF]">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-muted">
                 Último treino
               </span>
               {stats.lastWorkout ? (
-                <span className="text-[14px] font-semibold text-[#F4F5F7] truncate">
+                <span className="text-[14px] font-semibold text-fg truncate">
                   {cleanDisplayText(stats.lastWorkout.title)} · {stats.lastWorkout.dateFormatted}
                 </span>
               ) : (
-                <span className="text-[14px] font-semibold text-[#9CA3AF]">
+                <span className="text-[14px] font-semibold text-muted">
                   Nenhum treino registrado ainda
                 </span>
               )}
@@ -727,31 +779,31 @@ export function DashboardHomeView({
             type="button"
             onClick={() => onNavigateTab('evolucao')}
             aria-label="Ver histórico de evolução"
-            className="text-[#9CA3AF] hover:text-[#D4AF37] transition-colors p-1.5 rounded-lg cursor-pointer shrink-0"
+            className="text-muted hover:text-gold transition-colors p-1.5 rounded-lg cursor-pointer shrink-0"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
         </div>
 
         {stats.lastWorkout && (
-          <div className="flex flex-wrap items-center gap-2 text-[12px] text-[#9CA3AF] px-1">
+          <div className="flex flex-wrap items-center gap-2 text-[12px] text-muted px-1">
             <span>
               Volume:{' '}
-              <strong className="font-mono text-[#10B981]">
+              <strong className="font-mono text-ok">
                 {stats.lastWorkout.tonnage.toLocaleString('pt-BR')} kg
               </strong>
             </span>
             <span>·</span>
             <span>
               Séries:{' '}
-              <strong className="font-mono text-[#F4F5F7]">
+              <strong className="font-mono text-fg">
                 {stats.lastWorkout.completedSets}/{stats.lastWorkout.totalSets}
               </strong>
             </span>
             <span>·</span>
             <span>
               Duração:{' '}
-              <strong className="font-mono text-[#F4F5F7]">
+              <strong className="font-mono text-fg">
                 {formatDurationInline(stats.lastWorkout.durationSec)}
               </strong>
             </span>
@@ -764,38 +816,38 @@ export function DashboardHomeView({
             {recordedLoads.slice(0, 3).map((item) => (
               <div
                 key={item.id}
-                className="flex items-center justify-between p-3 rounded-xl bg-[#1A1D24] card-border gap-2"
+                className="flex items-center justify-between p-3 rounded-xl bg-raised card-border gap-2"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-8 h-8 rounded-full bg-[#D4AF37]/15 flex items-center justify-center text-[#D4AF37] shrink-0">
+                  <div className="w-8 h-8 rounded-full bg-gold/15 flex items-center justify-center text-gold shrink-0">
                     <Trophy className="w-4 h-4" />
                   </div>
                   <div className="flex flex-col min-w-0">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#D4AF37]">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-gold">
                       {item.hasProgressionHistory ? 'Recorde registrado' : 'Carga registrada'}
                     </span>
-                    <span className="text-[13px] font-semibold text-[#F4F5F7] truncate">
+                    <span className="text-[13px] font-semibold text-fg truncate">
                       {item.name}
                     </span>
                   </div>
                 </div>
-                <span className="px-2.5 py-1 rounded-md bg-[#D4AF37]/20 text-[#D4AF37] text-[12px] font-mono font-bold shrink-0">
+                <span className="px-2.5 py-1 rounded-md bg-gold/20 text-gold text-[12px] font-mono font-bold shrink-0">
                   {item.lastWeight} kg
                 </span>
               </div>
             ))}
           </div>
         ) : (
-          <div className="flex items-center justify-between p-3 rounded-xl bg-[#1A1D24] card-border gap-3">
+          <div className="flex items-center justify-between p-3 rounded-xl bg-raised card-border gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-8 h-8 rounded-full bg-[#D4AF37]/15 flex items-center justify-center text-[#D4AF37] shrink-0">
+              <div className="w-8 h-8 rounded-full bg-gold/15 flex items-center justify-center text-gold shrink-0">
                 <Trophy className="w-4 h-4" />
               </div>
               <div className="flex flex-col min-w-0">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#D4AF37]">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-gold">
                   Cargas e recordes
                 </span>
-                <span className="text-[12px] text-[#9CA3AF] leading-snug">
+                <span className="text-[12px] text-muted leading-snug">
                   Conclua séries na aba Treinar para registrar suas cargas reais.
                 </span>
               </div>
@@ -805,9 +857,9 @@ export function DashboardHomeView({
 
         {/* SEPARAÇÃO TRANSPARENTE DE SIMULAÇÕES DEMONSTRATIVAS SE EXISTIREM */}
         {demoCheckins.length > 0 && (
-          <div className="bg-[#D4AF37]/10 border border-[#D4AF37]/30 rounded-xl p-3 flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 text-[12px] text-[#F4F5F7]">
-              <AlertTriangle className="w-4 h-4 text-[#D4AF37] shrink-0" />
+          <div className="bg-gold/10 border border-gold/30 rounded-xl p-3 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-[12px] text-fg">
+              <AlertTriangle className="w-4 h-4 text-gold shrink-0" />
               <span>
                 Simulação ativa (<strong className="font-mono">{demoCheckins.length}</strong>{' '}
                 registros demo separados dos dados reais).
@@ -817,7 +869,7 @@ export function DashboardHomeView({
               <button
                 type="button"
                 onClick={onClearDemoCheckins}
-                className="text-[12px] font-bold text-[#D4AF37] underline shrink-0 hover:text-[#E5C158] cursor-pointer"
+                className="text-[12px] font-bold text-gold underline shrink-0 hover:text-gold-bright cursor-pointer"
               >
                 Limpar
               </button>

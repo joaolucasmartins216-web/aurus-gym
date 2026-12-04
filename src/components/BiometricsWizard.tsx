@@ -49,7 +49,7 @@ export function BiometricsWizard({
   return (
     <div className="max-w-4xl mx-auto space-y-6">
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-[#131B2E] via-[#18223A] to-[#131B2E] border border-amber-500/40 rounded-2xl p-6 shadow-2xl">
+      <div className="bg-gradient-to-r from-surface via-[#18223A] to-surface border border-amber-500/40 rounded-2xl p-6 shadow-2xl">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-2 text-amber-400 text-xs font-black uppercase tracking-widest">
@@ -58,7 +58,7 @@ export function BiometricsWizard({
             <h2 className="text-xl sm:text-2xl font-black text-white">
               Mapeamento Biométrico & Estrutura Óssea
             </h2>
-            <p className="text-xs sm:text-sm text-slate-300">
+            <p className="text-xs sm:text-sm text-stone-300">
               Insira suas medidas reais para pintarmos seu <strong>Avatar 3D Holográfico</strong> e
               permitir que a <strong>Inteligência Artificial</strong> construa seu treino híbrido.
             </p>
@@ -67,7 +67,7 @@ export function BiometricsWizard({
           {onboardingCompleted && (
             <button
               onClick={() => onSaveAndFinish('scanner')}
-              className="self-start sm:self-auto px-4 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-xs font-bold text-slate-200 transition shrink-0"
+              className="self-start sm:self-auto px-4 py-2 rounded-xl bg-stone-800/90 hover:bg-stone-700 text-xs font-bold text-stone-200 transition shrink-0"
             >
               Ir direto ao Scanner 3D →
             </button>
@@ -89,7 +89,7 @@ export function BiometricsWizard({
                   ? 'bg-amber-500/20 border-amber-400 text-white'
                   : wizardStep > s.step
                   ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-300'
-                  : 'bg-[#0B0F17]/60 border-slate-800 text-slate-500'
+                  : 'bg-ink-2/60 border-stone-800 text-stone-500'
               }`}
             >
               <div className="text-xs font-black truncate">{s.title}</div>
@@ -100,44 +100,44 @@ export function BiometricsWizard({
 
       {/* STEP 1 */}
       {wizardStep === 1 && (
-        <div className="bg-[#111726] border border-slate-800 rounded-2xl p-6 space-y-6">
-          <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+        <div className="bg-surface-2 border border-stone-800 rounded-2xl p-6 space-y-6">
+          <div className="flex items-center justify-between border-b border-stone-800 pb-4">
             <div className="flex items-center gap-2.5">
               <UserCheck className="w-5 h-5 text-amber-400" />
               <h3 className="text-lg font-bold text-white">
                 Etapa 1: Dados Base, Rotina & Modalidade Esportiva
               </h3>
             </div>
-            <span className="text-xs text-slate-400">Proporção de Adônis</span>
+            <span className="text-xs text-stone-400">Proporção de Adônis</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs text-slate-300 font-bold mb-1.5">
+              <label className="block text-xs text-stone-300 font-bold mb-1.5">
                 Seu Nome / Apelido
               </label>
               <input
                 type="text"
                 value={profile.nome}
                 onChange={(e) => onProfileChange('nome', e.target.value)}
-                className="w-full bg-[#0B0F17] border border-slate-700 rounded-xl px-3.5 py-2.5 text-white font-bold focus:outline-none focus:border-amber-500"
+                className="w-full bg-ink-2 border border-stone-700 rounded-xl px-3.5 py-2.5 text-white font-bold focus:outline-none focus:border-amber-500"
               />
             </div>
 
             <div>
-              <label className="block text-xs text-slate-300 font-bold mb-1.5">
+              <label className="block text-xs text-stone-300 font-bold mb-1.5">
                 Idade (anos)
               </label>
               <input
                 type="number"
                 value={metrics.idade}
                 onChange={(e) => onMetricChange('idade', e.target.value)}
-                className="w-full bg-[#0B0F17] border border-slate-700 rounded-xl px-3.5 py-2.5 text-white font-bold focus:outline-none focus:border-amber-500"
+                className="w-full bg-ink-2 border border-stone-700 rounded-xl px-3.5 py-2.5 text-white font-bold focus:outline-none focus:border-amber-500"
               />
             </div>
 
             <div>
-              <label className="block text-xs text-slate-300 font-bold mb-1.5">
+              <label className="block text-xs text-stone-300 font-bold mb-1.5">
                 Peso Corporal Atual (kg)
               </label>
               <input
@@ -145,7 +145,7 @@ export function BiometricsWizard({
                 step="0.1"
                 value={metrics.peso}
                 onChange={(e) => onMetricChange('peso', e.target.value)}
-                className="w-full bg-[#0B0F17] border border-slate-700 rounded-xl px-3.5 py-2.5 text-white font-bold focus:outline-none focus:border-amber-500"
+                className="w-full bg-ink-2 border border-stone-700 rounded-xl px-3.5 py-2.5 text-white font-bold focus:outline-none focus:border-amber-500"
               />
             </div>
 
@@ -158,18 +158,18 @@ export function BiometricsWizard({
                 step="0.5"
                 value={metrics.altura}
                 onChange={(e) => onMetricChange('altura', e.target.value)}
-                className="w-full bg-[#0B0F17] border border-amber-500/50 rounded-xl px-3.5 py-2.5 text-amber-300 font-bold focus:outline-none focus:border-amber-400"
+                className="w-full bg-ink-2 border border-amber-500/50 rounded-xl px-3.5 py-2.5 text-amber-300 font-bold focus:outline-none focus:border-amber-400"
               />
             </div>
 
             <div>
-              <label className="block text-xs text-slate-300 font-bold mb-1.5">
+              <label className="block text-xs text-stone-300 font-bold mb-1.5">
                 Nível de Experiência
               </label>
               <select
                 value={profile.experiencia}
                 onChange={(e) => onProfileChange('experiencia', e.target.value)}
-                className="w-full bg-[#0B0F17] border border-slate-700 rounded-xl px-3.5 py-2.5 text-white font-bold focus:outline-none focus:border-amber-500"
+                className="w-full bg-ink-2 border border-stone-700 rounded-xl px-3.5 py-2.5 text-white font-bold focus:outline-none focus:border-amber-500"
               >
                 <option value="Iniciante">Iniciante (0 a 1 ano)</option>
                 <option value="Intermediário">Intermediário (1 a 3 anos)</option>
@@ -178,13 +178,13 @@ export function BiometricsWizard({
             </div>
 
             <div>
-              <label className="block text-xs text-slate-300 font-bold mb-1.5">
+              <label className="block text-xs text-stone-300 font-bold mb-1.5">
                 Esporte Complementar (Híbrido)
               </label>
               <select
                 value={profile.esporteComplementar}
                 onChange={(e) => onProfileChange('esporteComplementar', e.target.value)}
-                className="w-full bg-[#0B0F17] border border-slate-700 rounded-xl px-3.5 py-2.5 text-white font-bold focus:outline-none focus:border-amber-500"
+                className="w-full bg-ink-2 border border-stone-700 rounded-xl px-3.5 py-2.5 text-white font-bold focus:outline-none focus:border-amber-500"
               >
                 <option value="Futsal / Futebol & Vôlei">Futsal / Futebol & Vôlei</option>
                 <option value="Futevôlei & Beach Sports">Futevôlei & Beach Sports</option>
@@ -196,13 +196,13 @@ export function BiometricsWizard({
           </div>
 
           {/* Interactive Day of Week Selector */}
-          <div className="bg-[#0B0F17] border border-amber-500/30 rounded-2xl p-4 sm:p-5 space-y-3">
+          <div className="bg-ink-2 border border-amber-500/30 rounded-2xl p-4 sm:p-5 space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <label className="text-xs font-black uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
                   <Calendar className="w-4 h-4" /> Marque os Dias da Semana que Você Vai Treinar
                 </label>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <p className="text-xs text-stone-400 mt-0.5">
                   A Inteligência Artificial vai distribuir seus blocos de hipertrofia, mobilidade e cardio exatamente nos dias marcados abaixo:
                 </p>
               </div>
@@ -222,14 +222,14 @@ export function BiometricsWizard({
                     className={`p-3 rounded-xl border text-center transition flex flex-col items-center justify-center gap-1 ${
                       isSelected
                         ? 'bg-gradient-to-b from-amber-500/25 to-amber-500/10 border-amber-400 text-white shadow-md shadow-amber-500/10'
-                        : 'bg-[#111726] border-slate-800 text-slate-500 hover:text-slate-300 hover:border-slate-700'
+                        : 'bg-surface-2 border-stone-800 text-stone-500 hover:text-stone-300 hover:border-stone-700'
                     }`}
                   >
                     <span className="text-xs font-black tracking-wider">{d.short}</span>
                     <span className="text-[10px] font-medium truncate">{d.label}</span>
                     <span
                       className={`mt-1 w-4 h-4 rounded-full flex items-center justify-center text-[10px] ${
-                        isSelected ? 'bg-amber-400 text-slate-950 font-black' : 'bg-slate-800 text-slate-600'
+                        isSelected ? 'bg-amber-400 text-stone-950 font-black' : 'bg-stone-800 text-stone-600'
                       }`}
                     >
                       {isSelected ? '✓' : '+'}
@@ -240,10 +240,10 @@ export function BiometricsWizard({
             </div>
           </div>
 
-          <div className="flex justify-end pt-4 border-t border-slate-800">
+          <div className="flex justify-end pt-4 border-t border-stone-800">
             <button
               onClick={() => setWizardStep(2)}
-              className="flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#D4AF37] to-amber-500 text-slate-950 font-black text-sm shadow-lg hover:brightness-110 transition"
+              className="flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-gold to-amber-500 text-stone-950 font-black text-sm shadow-lg hover:brightness-110 transition"
             >
               Próxima Etapa: Âncora Óssea & Tronco <ChevronRight className="w-4 h-4" />
             </button>
@@ -253,8 +253,8 @@ export function BiometricsWizard({
 
       {/* STEP 2 */}
       {wizardStep === 2 && (
-        <div className="bg-[#111726] border border-slate-800 rounded-2xl p-6 space-y-6">
-          <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+        <div className="bg-surface-2 border border-stone-800 rounded-2xl p-6 space-y-6">
+          <div className="flex items-center justify-between border-b border-stone-800 pb-4">
             <div className="flex items-center gap-2.5">
               <Compass className="w-5 h-5 text-amber-400" />
               <h3 className="text-lg font-bold text-white">
@@ -267,11 +267,11 @@ export function BiometricsWizard({
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-            <div className="bg-[#0B0F17] p-4 rounded-xl border border-amber-500/50">
+            <div className="bg-ink-2 p-4 rounded-xl border border-amber-500/50">
               <label className="block text-xs text-amber-300 font-black mb-1">
                 Pulso (cm) • Âncora Óssea
               </label>
-              <p className="text-[11px] text-slate-400 mb-2">
+              <p className="text-[11px] text-stone-400 mb-2">
                 Meça logo acima do osso do punho. Base de cálculo da Fórmula de McCallum.
               </p>
               <input
@@ -279,7 +279,7 @@ export function BiometricsWizard({
                 step="0.1"
                 value={metrics.pulso}
                 onChange={(e) => onMetricChange('pulso', e.target.value)}
-                className="w-full bg-[#131B2E] border border-amber-500/40 rounded-lg px-3 py-2 text-white font-black text-base focus:outline-none focus:border-amber-400"
+                className="w-full bg-surface border border-amber-500/40 rounded-lg px-3 py-2 text-white font-black text-base focus:outline-none focus:border-amber-400"
               />
             </div>
 
@@ -290,7 +290,7 @@ export function BiometricsWizard({
               { key: 'quadril' as const, label: 'Quadril / Glúteo (cm)', desc: `Meta McCallum: ${goldenAnalysis.quadrilIdeal} cm` },
               { key: 'pescoco' as const, label: 'Pescoço (cm)', desc: `Meta McCallum: ${goldenAnalysis.pescocoIdeal} cm` }
             ].map((item) => (
-              <div key={item.key} className="bg-[#0B0F17] p-4 rounded-xl border border-slate-800">
+              <div key={item.key} className="bg-ink-2 p-4 rounded-xl border border-stone-800">
                 <label className="block text-xs text-white font-bold mb-1">{item.label}</label>
                 <p className="text-[11px] text-amber-400/90 mb-2">{item.desc}</p>
                 <input
@@ -298,22 +298,22 @@ export function BiometricsWizard({
                   step="0.1"
                   value={metrics[item.key]}
                   onChange={(e) => onMetricChange(item.key, e.target.value)}
-                  className="w-full bg-[#131B2E] border border-slate-700 rounded-lg px-3 py-2 text-white font-bold text-base focus:outline-none focus:border-amber-500"
+                  className="w-full bg-surface border border-stone-700 rounded-lg px-3 py-2 text-white font-bold text-base focus:outline-none focus:border-amber-500"
                 />
               </div>
             ))}
           </div>
 
-          <div className="flex items-center justify-between pt-4 border-t border-slate-800">
+          <div className="flex items-center justify-between pt-4 border-t border-stone-800">
             <button
               onClick={() => setWizardStep(1)}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs hover:bg-slate-700 transition"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-stone-800 text-stone-300 font-bold text-xs hover:bg-stone-700 transition"
             >
               <ChevronLeft className="w-4 h-4" /> Voltar
             </button>
             <button
               onClick={() => setWizardStep(3)}
-              className="flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#D4AF37] to-amber-500 text-slate-950 font-black text-sm shadow-lg hover:brightness-110 transition"
+              className="flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-gold to-amber-500 text-stone-950 font-black text-sm shadow-lg hover:brightness-110 transition"
             >
               Próxima Etapa: Braços & Pernas <ChevronRight className="w-4 h-4" />
             </button>
@@ -323,8 +323,8 @@ export function BiometricsWizard({
 
       {/* STEP 3 */}
       {wizardStep === 3 && (
-        <div className="bg-[#111726] border border-slate-800 rounded-2xl p-6 space-y-6">
-          <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+        <div className="bg-surface-2 border border-stone-800 rounded-2xl p-6 space-y-6">
+          <div className="flex items-center justify-between border-b border-stone-800 pb-4">
             <div className="flex items-center gap-2.5">
               <Ruler className="w-5 h-5 text-amber-400" />
               <h3 className="text-lg font-bold text-white">
@@ -342,7 +342,7 @@ export function BiometricsWizard({
               { key: 'coxa' as const, label: 'Coxa Média (cm)', desc: `Meta: ${goldenAnalysis.coxaIdeal} cm` },
               { key: 'panturrilha' as const, label: 'Panturrilha (cm)', desc: `Meta: ${goldenAnalysis.panturrilhaIdeal} cm` }
             ].map((item) => (
-              <div key={item.key} className="bg-[#0B0F17] p-4 rounded-xl border border-slate-800">
+              <div key={item.key} className="bg-ink-2 p-4 rounded-xl border border-stone-800">
                 <label className="block text-xs text-white font-bold mb-1">{item.label}</label>
                 <p className="text-[11px] text-amber-400 mb-2">{item.desc}</p>
                 <input
@@ -350,31 +350,31 @@ export function BiometricsWizard({
                   step="0.1"
                   value={metrics[item.key]}
                   onChange={(e) => onMetricChange(item.key, e.target.value)}
-                  className="w-full bg-[#131B2E] border border-slate-700 rounded-lg px-3 py-2 text-white font-bold text-base focus:outline-none focus:border-amber-500"
+                  className="w-full bg-surface border border-stone-700 rounded-lg px-3 py-2 text-white font-bold text-base focus:outline-none focus:border-amber-500"
                 />
               </div>
             ))}
           </div>
 
           <div>
-            <label className="block text-xs text-slate-300 font-bold mb-1.5">
+            <label className="block text-xs text-stone-300 font-bold mb-1.5">
               Foco Principal de Mobilidade e Prevenção de Lesões
             </label>
             <input
               type="text"
               value={profile.focoMobilidade}
               onChange={(e) => onProfileChange('focoMobilidade', e.target.value)}
-              className="w-full bg-[#0B0F17] border border-slate-700 rounded-xl px-4 py-2.5 text-white font-medium text-sm focus:outline-none focus:border-amber-500"
+              className="w-full bg-ink-2 border border-stone-700 rounded-xl px-4 py-2.5 text-white font-medium text-sm focus:outline-none focus:border-amber-500"
             />
           </div>
 
           {/* Diagnostic preview */}
-          <div className="bg-[#0B0F17] border border-slate-800 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="bg-ink-2 border border-stone-800 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
               <div className="text-xs font-bold text-white">
                 Prévia do seu Scanner 3D:
               </div>
-              <div className="text-xs text-slate-400">
+              <div className="text-xs text-stone-400">
                 <strong className="text-rose-400">
                   {goldenAnalysis.redZones.length} regiões em Vermelho
                 </strong>{' '}
@@ -387,10 +387,10 @@ export function BiometricsWizard({
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4 border-t border-slate-800">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4 border-t border-stone-800">
             <button
               onClick={() => setWizardStep(2)}
-              className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs hover:bg-slate-700 transition"
+              className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-stone-800 text-stone-300 font-bold text-xs hover:bg-stone-700 transition"
             >
               <ChevronLeft className="w-4 h-4" /> Voltar
             </button>
@@ -399,7 +399,7 @@ export function BiometricsWizard({
               <button
                 onClick={() => onSaveAndFinish('scanner')}
                 disabled={isSaving}
-                className="flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 text-slate-950 font-black text-xs sm:text-sm shadow-lg hover:brightness-110 transition"
+                className="flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 text-stone-950 font-black text-xs sm:text-sm shadow-lg hover:brightness-110 transition"
               >
                 <Eye className="w-4 h-4" />
                 Concluir e Abrir Scanner 3D
@@ -408,7 +408,7 @@ export function BiometricsWizard({
               <button
                 onClick={onSaveAndGenerateAi}
                 disabled={isGeneratingAi}
-                className="flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#D4AF37] to-amber-500 text-slate-950 font-black text-xs sm:text-sm shadow-lg hover:brightness-110 transition"
+                className="flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-gold to-amber-500 text-stone-950 font-black text-xs sm:text-sm shadow-lg hover:brightness-110 transition"
               >
                 <Wand2 className="w-4 h-4" />
                 {isGeneratingAi ? 'Gerando...' : 'Salvar + Gerar Treino com IA'}

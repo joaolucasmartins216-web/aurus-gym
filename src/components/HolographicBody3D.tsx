@@ -1,469 +1,588 @@
-import React, { useEffect, useRef, useState, useCallback } from 'react';
+/**
+ * Avatar 3D do AURUS: estátua em ouro com a silhueta proporcional às medidas do usuário.
+ * - Variante `full` (Scanner): controles de vista, toque para selecionar região, legenda.
+ * - Variante `hero` (tela inicial): só a estátua girando devagar, sem controles.
+ */
+import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
-import { BodyPartAnalysis, BodyPartKey } from '../types';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { BiometricMetrics, BodyPartAnalysis, BodyPartKey } from '../types';
+import {
+  computeBodyDimensions,
+  TORSO_DEPTH_RATIO,
+  TORSO_REGIONS,
+  torsoProfile,
+  ZONE_TINT_STRENGTH,
+  ZONE_TINTS,
+  type BodyDimensions
+} from './avatar/bodyModel';
 
 interface HolographicBody3DProps {
   parts: Record<BodyPartKey, BodyPartAnalysis>;
-  selectedPartKey: BodyPartKey;
-  onSelectPart: (key: BodyPartKey) => void;
+  selectedPartKey?: BodyPartKey | null;
+  onSelectPart?: (key: BodyPartKey) => void;
+  metrics?: Partial<BiometricMetrics>;
+  variant?: 'full' | 'hero';
+  className?: string;
 }
+
+type ViewPreset = 'front' | 'profile' | 'back';
+
+const GOLD_BASE = 0xd8b56a;
+
+// ---------------------------------------------------------------------------
+// Construção da figura
+// ---------------------------------------------------------------------------
+
+function sampleProfile(points: Array<[number, number]>, d: BodyDimensions, samples = 64) {
+  const curve = new THREE.CatmullRomCurve3(
+    points.map(([r, f]) => new THREE.Vector3(r, d.y(f), 0)),
+    false,
+    'centripetal'
+  );
+  return curve.getPoints(samples).map((p) => new THREE.Vector2(Math.max(0.0005, p.x), p.y));
+}
+
+/** Recorta o perfil entre duas alturas (y de cena), interpolando as bordas para encaixe perfeito. */
+function sliceProfile(profile: THREE.Vector2[], yFrom: number, yTo: number) {
+  const radiusAt = (y: number) => {
+    for (let i = 0; i < profile.length - 1; i++) {
+      const a = profile[i];
+      const b = profile[i + 1];
+      if ((y >= a.y && y <= b.y) || (y <= a.y && y >= b.y)) {
+        const t = b.y === a.y ? 0 : (y - a.y) / (b.y - a.y);
+        return a.x + (b.x - a.x) * t;
+      }
+    }
+    return profile[profile.length - 1].x;
+  };
+  const inner = profile.filter((p) => p.y > yFrom && p.y < yTo);
+  return [new THREE.Vector2(radiusAt(yFrom), yFrom), ...inner, new THREE.Vector2(radiusAt(yTo), yTo)];
+}
+
+/** Membro arredondado: perfil (raio, fração do comprimento 0=topo..1=ponta) girado em torno do eixo. */
+function limbGeometry(length: number, radii: Array<[number, number]>) {
+  const pts = radii
+    .slice()
+    .reverse()
+    .map(([r, t]) => new THREE.Vector3(r, -t * length, 0));
+  const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+  const profile = curve.getPoints(40).map((p) => new THREE.Vector2(Math.max(0.0005, p.x), p.y));
+  return new THREE.LatheGeometry(profile, 40);
+}
+
+interface FigureParts {
+  group: THREE.Group;
+  selectable: THREE.Mesh[];
+  materials: Map<BodyPartKey | 'neutral', THREE.MeshPhysicalMaterial>;
+}
+
+function buildFigure(d: BodyDimensions): FigureParts {
+  const group = new THREE.Group();
+  const selectable: THREE.Mesh[] = [];
+  const materials = new Map<BodyPartKey | 'neutral', THREE.MeshPhysicalMaterial>();
+
+  const materialFor = (key: BodyPartKey | null) => {
+    const id = key ?? 'neutral';
+    let mat = materials.get(id);
+    if (!mat) {
+      mat = new THREE.MeshPhysicalMaterial({
+        color: GOLD_BASE,
+        metalness: 1,
+        roughness: 0.3,
+        clearcoat: 0.35,
+        clearcoatRoughness: 0.25,
+        emissive: 0x000000
+      });
+      materials.set(id, mat);
+    }
+    return mat;
+  };
+
+  const add = (geo: THREE.BufferGeometry, key: BodyPartKey | null, setup?: (m: THREE.Mesh) => void) => {
+    const mesh = new THREE.Mesh(geo, materialFor(key));
+    mesh.userData.partKey = key;
+    setup?.(mesh);
+    group.add(mesh);
+    if (key) selectable.push(mesh);
+    return mesh;
+  };
+
+  // Tronco: um perfil contínuo recortado em quadril / cintura / peito (sem emendas visíveis)
+  const profile = sampleProfile(torsoProfile(d), d, 96);
+  for (const region of TORSO_REGIONS) {
+    const slice = sliceProfile(profile, d.y(region.from), d.y(region.to));
+    add(new THREE.LatheGeometry(slice, 56), region.key, (m) => {
+      m.scale.z = TORSO_DEPTH_RATIO;
+    });
+  }
+
+  // Pescoço e cabeça
+  add(limbGeometry(d.height * 0.06, [[d.neckRadius * 1.05, 0], [d.neckRadius, 0.5], [d.neckRadius * 0.92, 1]]), 'pescoco', (m) => {
+    m.position.y = d.y(0.885);
+  });
+  add(new THREE.SphereGeometry(d.headRadius, 40, 32), null, (m) => {
+    m.position.y = d.y(0.935);
+    m.scale.set(0.86, 1.1, 0.98);
+  });
+
+  // Ombros (deltoides) e braços
+  const shoulderY = d.y(0.79);
+  for (const side of [-1, 1]) {
+    const shoulderX = side * Math.max(d.chestHalfWidth * 0.95, d.shoulderHalfWidth - d.deltoidRadius * 0.55);
+
+    add(new THREE.SphereGeometry(d.deltoidRadius, 32, 24), 'ombros', (m) => {
+      m.position.set(shoulderX, shoulderY, 0);
+      m.scale.set(1, 0.92, 0.9);
+    });
+
+    const arm = new THREE.Group();
+    arm.position.set(shoulderX + side * d.deltoidRadius * 0.15, shoulderY - d.deltoidRadius * 0.2, 0);
+    arm.rotation.z = side * 0.14;
+    group.add(arm);
+
+    const upperLen = d.height * 0.19;
+    const upper = new THREE.Mesh(
+      limbGeometry(upperLen, [
+        [d.armRadius * 0.92, 0],
+        [d.armRadius * 1.02, 0.45],
+        [d.armRadius * 0.85, 0.75],
+        [d.armRadius * 0.62, 1]
+      ]),
+      materialFor('braco')
+    );
+    upper.userData.partKey = 'braco';
+    arm.add(upper);
+    selectable.push(upper);
+
+    // Cotovelo: esfera que fecha a junta quando o antebraço dobra
+    const elbow = new THREE.Mesh(new THREE.SphereGeometry(d.armRadius * 0.63, 24, 16), materialFor(null));
+    elbow.position.y = -upperLen;
+    arm.add(elbow);
+
+    const fore = new THREE.Group();
+    fore.position.y = -upperLen;
+    fore.rotation.z = -side * 0.06;
+    fore.rotation.x = -0.12;
+    arm.add(fore);
+
+    const foreLen = d.height * 0.155;
+    fore.add(
+      new THREE.Mesh(
+        limbGeometry(foreLen, [
+          [d.armRadius * 0.62, 0],
+          [d.armRadius * 0.8, 0.25],
+          [d.armRadius * 0.6, 0.7],
+          [d.armRadius * 0.45, 1]
+        ]),
+        materialFor(null)
+      )
+    );
+
+    const hand = new THREE.Mesh(new THREE.CapsuleGeometry(d.armRadius * 0.42, d.height * 0.05, 8, 16), materialFor(null));
+    hand.position.y = -foreLen - d.height * 0.028;
+    hand.scale.z = 0.6;
+    fore.add(hand);
+  }
+
+  // Pernas
+  for (const side of [-1, 1]) {
+    const hipX = side * d.hipHalfWidth * 0.5;
+    const thighLen = d.y(0.5) - d.y(0.285);
+    add(
+      limbGeometry(thighLen, [
+        [d.thighRadius * 1.0, 0],
+        [d.thighRadius * 1.02, 0.3],
+        [d.thighRadius * 0.82, 0.7],
+        [d.thighRadius * 0.58, 1]
+      ]),
+      'coxa',
+      (m) => {
+        m.position.set(hipX, d.y(0.5), 0);
+        m.rotation.z = -side * 0.035;
+      }
+    );
+
+    const calfTop = d.y(0.285);
+    const calfLen = calfTop - d.y(0.045);
+    add(
+      limbGeometry(calfLen, [
+        [d.thighRadius * 0.58, 0],
+        [d.calfRadius * 1.0, 0.28],
+        [d.calfRadius * 0.7, 0.65],
+        [d.calfRadius * 0.45, 1]
+      ]),
+      'panturrilha',
+      (m) => {
+        m.position.set(hipX * 0.93, calfTop, -d.calfRadius * 0.1);
+      }
+    );
+
+    // Joelho e tornozelo fecham as juntas
+    add(new THREE.SphereGeometry(d.thighRadius * 0.6, 24, 16), null, (m) => {
+      m.position.set(hipX * 0.965, calfTop, -d.calfRadius * 0.05);
+    });
+    add(new THREE.SphereGeometry(d.calfRadius * 0.46, 20, 14), null, (m) => {
+      m.position.set(hipX * 0.93, d.y(0.045), -d.calfRadius * 0.1);
+    });
+
+    add(new THREE.CapsuleGeometry(d.calfRadius * 0.42, d.height * 0.06, 8, 16), null, (m) => {
+      m.position.set(hipX * 0.93, d.y(0.03), d.height * 0.03);
+      m.rotation.x = Math.PI / 2;
+      m.scale.x = 1.15;
+    });
+  }
+
+  return { group, selectable, materials };
+}
+
+function buildPedestal(d: BodyDimensions) {
+  const group = new THREE.Group();
+  const topY = d.y(0) - 0.01;
+
+  const base = new THREE.Mesh(
+    new THREE.CylinderGeometry(1.05, 1.12, 0.16, 96),
+    // Ônix fosco: absorve a luz para a estátua dourada se destacar
+    new THREE.MeshStandardMaterial({ color: 0x0b0a09, roughness: 0.7, metalness: 0.15, envMapIntensity: 0.25 })
+  );
+  base.position.y = topY - 0.08;
+  group.add(base);
+
+  const ring = new THREE.Mesh(
+    new THREE.TorusGeometry(1.055, 0.012, 12, 128),
+    new THREE.MeshPhysicalMaterial({ color: GOLD_BASE, metalness: 1, roughness: 0.25 })
+  );
+  ring.rotation.x = Math.PI / 2;
+  ring.position.y = topY;
+  group.add(ring);
+
+  // Sombra de contato suave
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 128;
+  const ctx = canvas.getContext('2d');
+  if (ctx) {
+    const g = ctx.createRadialGradient(64, 64, 4, 64, 64, 64);
+    g.addColorStop(0, 'rgba(0,0,0,0.75)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 128, 128);
+  }
+  const shadow = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.3, 1.3),
+    new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(canvas), transparent: true, depthWrite: false })
+  );
+  shadow.rotation.x = -Math.PI / 2;
+  shadow.position.y = topY + 0.002;
+  group.add(shadow);
+
+  return group;
+}
+
+// ---------------------------------------------------------------------------
+// Componente
+// ---------------------------------------------------------------------------
 
 export function HolographicBody3D({
   parts,
-  selectedPartKey,
-  onSelectPart
+  selectedPartKey = null,
+  onSelectPart,
+  metrics = {},
+  variant = 'full',
+  className = ''
 }: HolographicBody3DProps) {
+  const isHero = variant === 'hero';
   const mountRef = useRef<HTMLDivElement>(null);
-  const [autoRotate, setAutoRotate] = useState(true);
-  const [wireframeOnly, setWireframeOnly] = useState(false);
-  const [cameraPreset, setCameraPreset] = useState<'front' | 'profile' | 'back'>('front');
+  const [autoRotate, setAutoRotate] = useState(isHero);
+  const [showStatus, setShowStatus] = useState(true);
+  const [view, setView] = useState<ViewPreset>('front');
+  const [webglFailed, setWebglFailed] = useState(false);
 
-  const partMeshesRef = useRef<THREE.Mesh[]>([]);
-  const avatarGroupRef = useRef<THREE.Group | null>(null);
-  const rotationRef = useRef({ y: 0.25, x: 0.05 });
+  // Scanner abre de frente (parado); a versão da tela inicial gira devagar
+  const rotationRef = useRef({ y: isHero ? 0.5 : 0, x: 0.03, targetY: isHero ? 0.5 : 0 });
   const autoRotateRef = useRef(autoRotate);
-  const selectedKeyRef = useRef(selectedPartKey);
+  const selectedRef = useRef(selectedPartKey);
+  const onSelectRef = useRef(onSelectPart);
+  const materialsRef = useRef<FigureParts['materials'] | null>(null);
 
-  useEffect(() => {
-    autoRotateRef.current = autoRotate;
-  }, [autoRotate]);
+  useEffect(() => void (autoRotateRef.current = autoRotate), [autoRotate]);
+  useEffect(() => void (selectedRef.current = selectedPartKey), [selectedPartKey]);
+  useEffect(() => void (onSelectRef.current = onSelectPart), [onSelectPart]);
 
-  useEffect(() => {
-    selectedKeyRef.current = selectedPartKey;
-  }, [selectedPartKey]);
-
-  const getPartHexColor = useCallback((partData?: BodyPartAnalysis) => {
-    if (!partData) return 0x38bdf8;
-    if (partData.colorZone === 'red') return 0xef4444; // Red: Needs improvement / Priority
-    if (partData.colorZone === 'amber') return 0xf59e0b; // Amber: Close to target
-    return 0x10b981; // Green: Target reached / Maintenance
-  }, []);
+  // Dimensões só mudam quando as medidas relevantes mudam
+  const dimsKey = [
+    metrics.altura,
+    metrics.ombros,
+    metrics.peito,
+    metrics.cintura,
+    metrics.quadril,
+    metrics.braco,
+    metrics.coxa,
+    metrics.panturrilha,
+    metrics.pescoco
+  ].join('|');
 
   useEffect(() => {
     const container = mountRef.current;
     if (!container) return;
 
-    const width = container.clientWidth || 420;
-    const height = container.clientHeight || 520;
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
-    camera.position.set(0, 0.3, 6.2);
-
     let renderer: THREE.WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'default' });
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
     } catch {
-      // Fallback
-      renderer = new THREE.WebGLRenderer({ alpha: true });
+      setWebglFailed(true);
+      return;
     }
 
-    renderer.setSize(width, height);
+    const width = container.clientWidth || 360;
+    const height = container.clientHeight || 460;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(width, height);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
     container.innerHTML = '';
     container.appendChild(renderer.domElement);
 
-    // Holographic Ambient & Directional Lighting
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
-    scene.add(ambientLight);
+    const scene = new THREE.Scene();
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const envTexture = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environment = envTexture;
 
-    const dirLightFront = new THREE.DirectionalLight(0xffffff, 0.9);
-    dirLightFront.position.set(3, 5, 5);
-    scene.add(dirLightFront);
+    const camera = new THREE.PerspectiveCamera(isHero ? 30 : 32, width / height, 0.1, 100);
+    camera.position.set(0, 0.25, isHero ? 9.2 : 9.6);
+    camera.lookAt(0, -0.05, 0);
 
-    const dirLightBack = new THREE.DirectionalLight(0xd4af37, 0.65);
-    dirLightBack.position.set(-4, -2, -4);
-    scene.add(dirLightBack);
+    // Luz de vitrine: principal quente, contraluz dourado e preenchimento frio bem leve
+    scene.add(new THREE.AmbientLight(0xffffff, 0.15));
+    const key = new THREE.DirectionalLight(0xfff1d6, 2.2);
+    key.position.set(3, 5, 4);
+    scene.add(key);
+    const rim = new THREE.DirectionalLight(0xe6cc8a, 2.6);
+    rim.position.set(-4, 3, -5);
+    scene.add(rim);
+    const fill = new THREE.DirectionalLight(0x9fb4d0, 0.35);
+    fill.position.set(-3, -1, 4);
+    scene.add(fill);
 
-    const avatarGroup = new THREE.Group();
-    avatarGroupRef.current = avatarGroup;
-    scene.add(avatarGroup);
+    const dims = computeBodyDimensions(metrics);
+    const figure = buildFigure(dims);
+    materialsRef.current = figure.materials;
+    const stage = new THREE.Group();
+    stage.add(figure.group);
+    stage.add(buildPedestal(dims));
+    scene.add(stage);
 
-    // Phi Holographic Scanner Platform Base
-    const baseRingGeo = new THREE.RingGeometry(1.15, 1.22, 64);
-    const baseRingMat = new THREE.MeshBasicMaterial({
-      color: 0xd4af37,
-      side: THREE.DoubleSide,
-      transparent: true,
-      opacity: 0.55
-    });
-    const baseRing = new THREE.Mesh(baseRingGeo, baseRingMat);
-    baseRing.rotation.x = Math.PI / 2;
-    baseRing.position.y = -2.05;
-    avatarGroup.add(baseRing);
-
-    const innerGridGeo = new THREE.CircleGeometry(1.12, 32);
-    const innerGridMat = new THREE.MeshBasicMaterial({
-      color: 0x0ea5e9,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.18
-    });
-    const innerGrid = new THREE.Mesh(innerGridGeo, innerGridMat);
-    innerGrid.rotation.x = Math.PI / 2;
-    innerGrid.position.y = -2.06;
-    avatarGroup.add(innerGrid);
-
-    const meshesList: THREE.Mesh[] = [];
-
-    const createAnatomicalPart = (
-      geometry: THREE.BufferGeometry,
-      partKey: BodyPartKey | null,
-      position: [number, number, number],
-      scale: [number, number, number] = [1, 1, 1],
-      rotation: [number, number, number] = [0, 0, 0]
-    ) => {
-      const isNeutral = !partKey;
-      const baseColor = isNeutral ? 0x38bdf8 : getPartHexColor(parts[partKey]);
-
-      const solidMat = new THREE.MeshPhongMaterial({
-        color: baseColor,
-        emissive: baseColor,
-        emissiveIntensity: isNeutral ? 0.15 : 0.35,
-        transparent: true,
-        opacity: isNeutral ? 0.25 : 0.62,
-        shininess: 90,
-        depthWrite: false
-      });
-
-      const wireMat = new THREE.MeshBasicMaterial({
-        color: baseColor,
-        wireframe: true,
-        transparent: true,
-        opacity: isNeutral ? 0.2 : 0.55
-      });
-
-      const mesh = new THREE.Mesh(geometry, solidMat);
-      mesh.position.set(...position);
-      mesh.scale.set(...scale);
-      mesh.rotation.set(...rotation);
-      mesh.userData = { partKey, isSolid: true, wireMat, solidMat };
-
-      const wireMesh = new THREE.Mesh(geometry, wireMat);
-      mesh.add(wireMesh);
-
-      avatarGroup.add(mesh);
-      if (partKey) {
-        meshesList.push(mesh);
-      }
-      return mesh;
-    };
-
-    // 1. Head (Holographic Neutral)
-    createAnatomicalPart(new THREE.SphereGeometry(0.24, 20, 20), null, [0, 1.72, 0], [0.88, 1.12, 0.95]);
-
-    // 2. Neck ('pescoco')
-    createAnatomicalPart(new THREE.CylinderGeometry(0.11, 0.13, 0.22, 18), 'pescoco', [0, 1.43, 0]);
-
-    // 3. Shoulders / Deltoids & Traps ('ombros')
-    createAnatomicalPart(new THREE.SphereGeometry(0.21, 18, 18), 'ombros', [-0.52, 1.18, 0], [1.05, 0.95, 0.95]);
-    createAnatomicalPart(new THREE.SphereGeometry(0.21, 18, 18), 'ombros', [0.52, 1.18, 0], [1.05, 0.95, 0.95]);
-    createAnatomicalPart(new THREE.CylinderGeometry(0.11, 0.11, 0.96, 16), 'ombros', [0, 1.24, -0.03], [1, 1, 0.65], [0, 0, Math.PI / 2]);
-
-    // 4. Chest / Torax ('peito')
-    createAnatomicalPart(new THREE.CylinderGeometry(0.42, 0.33, 0.56, 24), 'peito', [0, 0.92, 0], [1.08, 1, 0.68]);
-
-    // 5. Waist / Core ('cintura')
-    createAnatomicalPart(new THREE.CylinderGeometry(0.31, 0.29, 0.42, 24), 'cintura', [0, 0.44, 0], [1.0, 1, 0.66]);
-
-    // 6. Hips / Pelvis ('quadril')
-    createAnatomicalPart(new THREE.CylinderGeometry(0.32, 0.34, 0.28, 24), 'quadril', [0, 0.08, 0], [1.04, 1, 0.72]);
-
-    // 7. Arms - Biceps & Triceps ('braco')
-    createAnatomicalPart(new THREE.CylinderGeometry(0.125, 0.105, 0.48, 18), 'braco', [-0.6, 0.84, 0], [1, 1, 1], [0, 0, 0.12]);
-    createAnatomicalPart(new THREE.CylinderGeometry(0.125, 0.105, 0.48, 18), 'braco', [0.6, 0.84, 0], [1, 1, 1], [0, 0, -0.12]);
-
-    // Forearms and Hands (Neutral)
-    createAnatomicalPart(new THREE.CylinderGeometry(0.095, 0.07, 0.46, 16), null, [-0.68, 0.36, 0.04], [1, 1, 1], [-0.1, 0, 0.1]);
-    createAnatomicalPart(new THREE.CylinderGeometry(0.095, 0.07, 0.46, 16), null, [0.68, 0.36, 0.04], [1, 1, 1], [-0.1, 0, -0.1]);
-
-    // 8. Thighs - Quads & Hamstrings ('coxa')
-    createAnatomicalPart(new THREE.CylinderGeometry(0.195, 0.145, 0.78, 22), 'coxa', [-0.22, -0.48, 0], [1.02, 1, 1.05], [0, 0, -0.03]);
-    createAnatomicalPart(new THREE.CylinderGeometry(0.195, 0.145, 0.78, 22), 'coxa', [0.22, -0.48, 0], [1.02, 1, 1.05], [0, 0, 0.03]);
-
-    // Knees (Neutral)
-    createAnatomicalPart(new THREE.SphereGeometry(0.135, 16, 16), null, [-0.23, -0.92, 0.02], [1, 0.85, 0.9]);
-    createAnatomicalPart(new THREE.SphereGeometry(0.135, 16, 16), null, [0.23, -0.92, 0.02], [1, 0.85, 0.9]);
-
-    // 9. Calves ('panturrilha')
-    createAnatomicalPart(new THREE.CylinderGeometry(0.135, 0.085, 0.76, 20), 'panturrilha', [-0.23, -1.38, -0.02]);
-    createAnatomicalPart(new THREE.CylinderGeometry(0.135, 0.085, 0.76, 20), 'panturrilha', [0.23, -1.38, -0.02]);
-
-    // Feet (Neutral)
-    createAnatomicalPart(new THREE.BoxGeometry(0.16, 0.1, 0.32), null, [-0.23, -1.85, 0.06]);
-    createAnatomicalPart(new THREE.BoxGeometry(0.16, 0.1, 0.32), null, [0.23, -1.85, 0.06]);
-
-    partMeshesRef.current = meshesList;
-
-    // Mouse / Touch Dragging and Raycaster Click Selection
-    let isDragging = false;
-    let startX = 0;
-    let startY = 0;
-    let movedDistance = 0;
-
+    // --- Interação (ponteiro unificado: mouse e toque) ---
     const raycaster = new THREE.Raycaster();
-    const mouse = new THREE.Vector2();
+    const pointer = new THREE.Vector2();
+    let dragging = false;
+    let moved = 0;
+    let lastX = 0;
+    let lastY = 0;
+    const el = renderer.domElement;
+    el.style.touchAction = 'pan-y';
 
-    const handlePointerDown = (e: MouseEvent | TouchEvent) => {
-      isDragging = true;
-      movedDistance = 0;
-      const clientX = 'touches' in e ? e.touches[0].clientX : e.clientX;
-      const clientY = 'touches' in e ? e.touches[0].clientY : e.clientY;
-      startX = clientX;
-      startY = clientY;
+    const onDown = (e: PointerEvent) => {
+      dragging = true;
+      moved = 0;
+      lastX = e.clientX;
+      lastY = e.clientY;
     };
-
-    const handlePointerMove = (e: MouseEvent | TouchEvent) => {
-      if (!isDragging) return;
-      const clientX = 'touches' in e ? e.touches[0].clientX : e.clientX;
-      const clientY = 'touches' in e ? e.touches[0].clientY : e.clientY;
-      const deltaX = clientX - startX;
-      const deltaY = clientY - startY;
-      movedDistance += Math.abs(deltaX) + Math.abs(deltaY);
-
-      rotationRef.current.y += deltaX * 0.01;
-      rotationRef.current.x = Math.max(-0.4, Math.min(0.4, rotationRef.current.x + deltaY * 0.006));
-      startX = clientX;
-      startY = clientY;
-    };
-
-    const handlePointerUp = (e: MouseEvent | TouchEvent) => {
-      if (!isDragging) return;
-      isDragging = false;
-
-      // Click hit detection
-      if (movedDistance < 8 && !('touches' in e)) {
-        const rect = renderer.domElement.getBoundingClientRect();
-        mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-        mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-        raycaster.setFromCamera(mouse, camera);
-        const intersects = raycaster.intersectObjects(partMeshesRef.current, false);
-        if (intersects.length > 0) {
-          const hitKey = intersects[0].object.userData?.partKey as BodyPartKey;
-          if (hitKey && onSelectPart) {
-            onSelectPart(hitKey);
-          }
-        }
+    const onMove = (e: PointerEvent) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      moved += Math.abs(dx) + Math.abs(dy);
+      if (Math.abs(dx) > Math.abs(dy)) {
+        rotationRef.current.targetY += dx * 0.012;
+        if (moved > 6) setAutoRotate(false);
       }
+      rotationRef.current.x = Math.max(-0.25, Math.min(0.3, rotationRef.current.x + dy * 0.002));
+      lastX = e.clientX;
+      lastY = e.clientY;
     };
+    const onUp = (e: PointerEvent) => {
+      if (!dragging) return;
+      dragging = false;
+      if (moved > 8 || !onSelectRef.current) return;
+      const rect = el.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const hit = raycaster.intersectObjects(figure.selectable, false)[0];
+      const keyHit = hit?.object.userData.partKey as BodyPartKey | undefined;
+      if (keyHit) onSelectRef.current(keyHit);
+    };
+    if (!isHero) {
+      el.addEventListener('pointerdown', onDown);
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+    }
 
-    const domElem = renderer.domElement;
-    domElem.addEventListener('mousedown', handlePointerDown);
-    window.addEventListener('mousemove', handlePointerMove);
-    window.addEventListener('mouseup', handlePointerUp);
-    domElem.addEventListener('touchstart', handlePointerDown, { passive: true });
-    window.addEventListener('touchmove', handlePointerMove, { passive: true });
-    window.addEventListener('touchend', handlePointerUp);
-
-    // Animation Loop
-    let animFrameId: number;
+    // --- Loop com pausa quando fora da tela ou com o app em segundo plano (economia de bateria) ---
+    let frame = 0;
+    let visible = true;
     const clock = new THREE.Clock();
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible && !frame) loop();
+    });
+    observer.observe(container);
 
-    const animate = () => {
-      animFrameId = requestAnimationFrame(animate);
-      const elapsed = clock.getElapsedTime();
-
-      if (autoRotateRef.current && !isDragging) {
-        rotationRef.current.y += 0.0055;
+    const loop = () => {
+      if (!visible || document.hidden) {
+        frame = 0;
+        return;
       }
+      frame = requestAnimationFrame(loop);
+      const t = clock.getElapsedTime();
+      const rot = rotationRef.current;
+      if (autoRotateRef.current && !dragging) rot.targetY += isHero ? 0.0035 : 0.005;
+      rot.y += (rot.targetY - rot.y) * 0.12;
+      stage.rotation.y = rot.y;
+      stage.rotation.x = rot.x;
+      figure.group.position.y = Math.sin(t * 1.2) * 0.012; // "respiração" sutil
 
-      if (avatarGroupRef.current) {
-        avatarGroupRef.current.rotation.y = rotationRef.current.y;
-        avatarGroupRef.current.rotation.x = rotationRef.current.x;
-      }
-
-      partMeshesRef.current.forEach((mesh) => {
-        const pKey = mesh.userData.partKey;
-        const isSelected = pKey === selectedKeyRef.current;
-        const pulse = 0.35 + Math.sin(elapsed * 4.0) * 0.18;
-
-        if (isSelected) {
-          mesh.userData.solidMat.emissiveIntensity = 0.8;
-        } else if (mesh.userData.isRedZone) {
-          mesh.userData.solidMat.emissiveIntensity = pulse;
-        } else {
-          mesh.userData.solidMat.emissiveIntensity = 0.28;
-        }
+      const pulse = 0.22 + Math.sin(t * 3) * 0.12;
+      figure.materials.forEach((mat, id) => {
+        const selected = id !== 'neutral' && id === selectedRef.current;
+        mat.emissive.setHex(selected ? 0x6b5320 : 0x000000);
+        mat.emissiveIntensity = selected ? 0.6 + pulse : 0;
       });
-
       renderer.render(scene, camera);
     };
+    const onVisibility = () => {
+      if (!document.hidden && !frame) loop();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    loop();
 
-    animate();
-
-    const handleResize = () => {
-      if (!container) return;
-      const w = container.clientWidth || 420;
-      const h = container.clientHeight || 520;
+    const resizeObserver = new ResizeObserver(() => {
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      if (!w || !h) return;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
-    };
-    window.addEventListener('resize', handleResize);
+    });
+    resizeObserver.observe(container);
 
     return () => {
-      cancelAnimationFrame(animFrameId);
-      window.removeEventListener('resize', handleResize);
-      domElem.removeEventListener('mousedown', handlePointerDown);
-      window.removeEventListener('mousemove', handlePointerMove);
-      window.removeEventListener('mouseup', handlePointerUp);
-      domElem.removeEventListener('touchstart', handlePointerDown);
-      window.removeEventListener('touchmove', handlePointerMove);
-      window.removeEventListener('touchend', handlePointerUp);
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      resizeObserver.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
+      el.removeEventListener('pointerdown', onDown);
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      scene.traverse((obj) => {
+        if (obj instanceof THREE.Mesh) {
+          obj.geometry.dispose();
+          const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+          mats.forEach((m) => {
+            (m as THREE.MeshBasicMaterial).map?.dispose();
+            m.dispose();
+          });
+        }
+      });
+      envTexture.dispose();
+      pmrem.dispose();
       renderer.dispose();
+      materialsRef.current = null;
     };
-  }, [getPartHexColor, onSelectPart, parts]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dimsKey, isHero]);
 
-  // Dynamically update colors when metric values or targets change
+  // Cores de status: ouro (na proporção), âmbar (perto), cobre (prioridade)
   useEffect(() => {
-    if (!partMeshesRef.current.length) return;
-    partMeshesRef.current.forEach((mesh) => {
-      const pKey = mesh.userData.partKey as BodyPartKey;
-      const partData = parts[pKey];
-      if (!partData) return;
-      const hex = getPartHexColor(partData);
-      mesh.userData.solidMat.color.setHex(hex);
-      mesh.userData.solidMat.emissive.setHex(hex);
-      mesh.userData.wireMat.color.setHex(hex);
-      mesh.userData.isRedZone = partData.colorZone === 'red';
-      mesh.userData.solidMat.opacity = wireframeOnly ? 0.12 : 0.64;
-      mesh.userData.wireMat.opacity = wireframeOnly ? 0.85 : 0.5;
+    const mats = materialsRef.current;
+    if (!mats) return;
+    mats.forEach((mat, id) => {
+      if (id === 'neutral' || !showStatus) {
+        mat.color.setHex(GOLD_BASE);
+        return;
+      }
+      const zone = parts[id]?.colorZone ?? 'green';
+      mat.color.setHex(GOLD_BASE).lerp(new THREE.Color(ZONE_TINTS[zone]), ZONE_TINT_STRENGTH);
     });
-  }, [parts, wireframeOnly, getPartHexColor]);
+  }, [parts, showStatus, dimsKey, isHero]);
 
-  const applyCameraPreset = (preset: 'front' | 'profile' | 'back') => {
-    setCameraPreset(preset);
+  const applyView = (preset: ViewPreset) => {
+    setView(preset);
     setAutoRotate(false);
-    if (preset === 'front') rotationRef.current = { y: 0, x: 0.04 };
-    if (preset === 'back') rotationRef.current = { y: Math.PI, x: 0.04 };
-    if (preset === 'profile') rotationRef.current = { y: -Math.PI / 4, x: 0.06 };
+    const r = rotationRef.current;
+    const base = Math.round(r.y / (Math.PI * 2)) * Math.PI * 2;
+    r.targetY = base + (preset === 'front' ? 0 : preset === 'back' ? Math.PI : -Math.PI / 2);
   };
+
+  if (webglFailed) {
+    return (
+      <div className={`lux-card rounded-2xl flex items-center justify-center text-center p-6 ${className}`}>
+        <p className="text-sm text-muted">
+          Este aparelho não conseguiu abrir a visualização 3D. Seus dados e análises continuam disponíveis abaixo.
+        </p>
+      </div>
+    );
+  }
+
+  if (isHero) {
+    return <div ref={mountRef} className={`w-full h-full ${className}`} aria-hidden="true" />;
+  }
+
+  const chip = (active: boolean) =>
+    `px-3 h-8 rounded-full text-[11px] font-semibold tracking-wide transition-colors ${
+      active ? 'bg-gold/15 text-gold-bright border border-gold/40' : 'text-muted border border-transparent'
+    }`;
 
   return (
     <div
       data-testid="holographic-3d-canvas"
-      className="relative bg-gradient-to-b from-[#0B0D12] via-[#07080A] to-[#0E1117] border border-zinc-800/90 rounded-2xl overflow-hidden flex flex-col h-[460px] sm:h-[520px] shadow-xl"
+      className={`relative rounded-3xl overflow-hidden flex flex-col h-full lux-card ${className}`}
+      style={{
+        background:
+          'radial-gradient(80% 55% at 50% 38%, rgba(201,169,97,0.14), transparent 70%), linear-gradient(180deg, #121110 0%, #080807 100%)'
+      }}
     >
-      {/* Top HUD */}
-      <div className="absolute top-2.5 left-2.5 right-2.5 z-20 flex flex-wrap items-center justify-between gap-1.5 pointer-events-none">
-        <div className="bg-[#07080A]/90 backdrop-blur-md border border-zinc-800 px-2.5 py-1.5 rounded-xl pointer-events-auto">
-          <div className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-emerald-400" />
-            <span className="text-[10px] sm:text-[11px] font-black uppercase tracking-wider text-[#D4AF37]">
-              Scanner Biométrico 3D // Φ 1.618
-            </span>
-          </div>
-          <p className="text-[9px] sm:text-[10px] text-zinc-400">
-            Arraste para girar 360° ou toque em uma região
-          </p>
-        </div>
-
-        {/* View Controls */}
-        <div className="flex items-center gap-1 bg-[#07080A]/90 backdrop-blur-md border border-zinc-800 p-1 rounded-xl pointer-events-auto">
-          <button
-            type="button"
-            onClick={() => applyCameraPreset('front')}
-            className={`px-2 py-1 min-h-[28px] rounded-lg text-[10px] font-bold transition ${
-              cameraPreset === 'front' && !autoRotate
-                ? 'bg-[#D4AF37] text-zinc-950'
-                : 'text-zinc-300 hover:bg-zinc-800'
-            }`}
-          >
+      <div className="absolute top-3 inset-x-3 z-10 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-1 rounded-full bg-ink/70 backdrop-blur-md border border-white/[0.06] p-1">
+          <button type="button" className={chip(view === 'front' && !autoRotate)} onClick={() => applyView('front')}>
             Frente
           </button>
-          <button
-            type="button"
-            onClick={() => applyCameraPreset('profile')}
-            className={`px-2 py-1 min-h-[28px] rounded-lg text-[10px] font-bold transition ${
-              cameraPreset === 'profile' && !autoRotate
-                ? 'bg-[#D4AF37] text-zinc-950'
-                : 'text-zinc-300 hover:bg-zinc-800'
-            }`}
-          >
-            3/4
+          <button type="button" className={chip(view === 'profile' && !autoRotate)} onClick={() => applyView('profile')}>
+            Perfil
           </button>
-          <button
-            type="button"
-            onClick={() => applyCameraPreset('back')}
-            className={`px-2 py-1 min-h-[28px] rounded-lg text-[10px] font-bold transition ${
-              cameraPreset === 'back' && !autoRotate
-                ? 'bg-[#D4AF37] text-zinc-950'
-                : 'text-zinc-300 hover:bg-zinc-800'
-            }`}
-          >
+          <button type="button" className={chip(view === 'back' && !autoRotate)} onClick={() => applyView('back')}>
             Costas
           </button>
-          <button
-            type="button"
-            onClick={() => setAutoRotate((prev) => !prev)}
-            className={`px-2 py-1 min-h-[28px] rounded-lg text-[10px] font-bold transition ${
-              autoRotate
-                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                : 'text-zinc-400 hover:bg-zinc-800'
-            }`}
-          >
+        </div>
+        <div className="flex items-center gap-1 rounded-full bg-ink/70 backdrop-blur-md border border-white/[0.06] p-1">
+          <button type="button" className={chip(autoRotate)} onClick={() => setAutoRotate((v) => !v)} aria-pressed={autoRotate}>
             360°
           </button>
-          <button
-            type="button"
-            onClick={() => setWireframeOnly((prev) => !prev)}
-            className={`px-2 py-1 min-h-[28px] rounded-lg text-[10px] font-bold transition ${
-              wireframeOnly
-                ? 'bg-[#D4AF37]/20 text-[#D4AF37] border border-[#D4AF37]/40'
-                : 'text-zinc-400 hover:bg-zinc-800'
-            }`}
-          >
-            Raio-X
+          <button type="button" className={chip(showStatus)} onClick={() => setShowStatus((v) => !v)} aria-pressed={showStatus}>
+            Status
           </button>
         </div>
       </div>
 
-      {/* Floating Part Selector List */}
-      <div className="absolute left-2.5 top-24 bottom-14 z-20 flex flex-col justify-center gap-1 pointer-events-none">
-        {Object.values(parts).map((p) => {
-          const isSelected = selectedPartKey === p.key;
-          const dotColor =
-            p.colorZone === 'red'
-              ? 'bg-rose-500'
-              : p.colorZone === 'amber'
-              ? 'bg-amber-400'
-              : 'bg-emerald-400';
+      <div ref={mountRef} className="w-full flex-1 min-h-0 cursor-grab active:cursor-grabbing" />
 
-          return (
-            <button
-              key={p.key}
-              type="button"
-              onClick={() => onSelectPart(p.key)}
-              className={`pointer-events-auto flex items-center gap-1.5 px-2.5 py-1.5 min-h-[30px] rounded-lg border text-left transition backdrop-blur-md ${
-                isSelected
-                  ? 'bg-[#12151E]/95 border-[#D4AF37] text-white shadow-md'
-                  : 'bg-[#07080A]/80 border-zinc-800/90 text-zinc-300 hover:border-zinc-700'
-              }`}
-            >
-              <span className={`w-2 h-2 rounded-full shrink-0 ${dotColor}`} />
-              <span className="text-[10px] sm:text-[11px] font-bold">{p.shortLabel}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Canvas Element */}
-      <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
-
-      {/* Bottom Color Legend */}
-      <div className="absolute bottom-2.5 left-2.5 right-2.5 z-20 bg-[#07080A]/90 backdrop-blur-md border border-zinc-800/90 rounded-xl px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-1.5 text-[10px] sm:text-[11px]">
-        <div className="flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-rose-500" />
-          <span className="text-rose-300 font-bold">Vermelho: Prioridade</span>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-amber-400" />
-          <span className="text-amber-300 font-bold">Âmbar: Próximo</span>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-emerald-400" />
-          <span className="text-emerald-300 font-bold">Verde: Simetria OK</span>
-        </div>
+      <div className="absolute bottom-3 inset-x-3 z-10 flex items-center justify-center gap-4 text-[10.5px] font-semibold tracking-wide">
+        {showStatus ? (
+          <>
+            <span className="flex items-center gap-1.5 text-gold-bright">
+              <span className="w-2 h-2 rounded-full" style={{ background: '#D8B56A' }} /> Na proporção
+            </span>
+            <span className="flex items-center gap-1.5 text-warn">
+              <span className="w-2 h-2 rounded-full" style={{ background: '#E0A347' }} /> Perto
+            </span>
+            <span className="flex items-center gap-1.5" style={{ color: '#D08A77' }}>
+              <span className="w-2 h-2 rounded-full" style={{ background: '#C0705C' }} /> Prioridade
+            </span>
+          </>
+        ) : (
+          <span className="text-muted">Toque numa região para ver a análise · arraste para girar</span>
+        )}
       </div>
     </div>
   );

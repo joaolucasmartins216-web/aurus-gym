@@ -71,7 +71,8 @@ export function isUserDataConfirmed(params: {
 
   // Verificar se o usuário alterou algum campo do perfil em relação ao DEFAULT_PROFILE
   const profileChanged =
-    profile.nome !== DEFAULT_PROFILE.nome ||
+    // 'JOÃO' era o nome padrão das versões antigas; continua contando como "não alterado"
+    (profile.nome !== DEFAULT_PROFILE.nome && profile.nome !== 'JOÃO') ||
     profile.experiencia !== DEFAULT_PROFILE.experiencia ||
     profile.diasSemana !== DEFAULT_PROFILE.diasSemana ||
     profile.esporteComplementar !== DEFAULT_PROFILE.esporteComplementar ||

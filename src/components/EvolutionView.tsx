@@ -263,13 +263,13 @@ export function EvolutionView({
       exerciseDetail.lastRecord?.maxWeight || exerciseDetail.fallbackLastWeight || 0;
 
     return (
-      <div className="flex flex-col w-full pb-8 space-y-4 text-[#F4F5F7]">
+      <div className="flex flex-col w-full pb-8 space-y-4 text-fg">
         {/* Sub-header Navigation Bar */}
         <div className="flex items-center justify-between pt-1">
           <button
             type="button"
             onClick={() => setSubView('overview')}
-            className="flex items-center gap-1.5 text-[#9CA3AF] hover:text-[#F4F5F7] transition-colors py-2"
+            className="flex items-center gap-1.5 text-muted hover:text-fg transition-colors py-2"
           >
             <ArrowLeft className="w-5 h-5" />
             <span className="text-[15px] font-medium">Evolução</span>
@@ -278,26 +278,26 @@ export function EvolutionView({
           <button
             type="button"
             onClick={() => setSubView('history')}
-            className="px-3 py-2 rounded-xl bg-[#1A1D24] text-xs font-semibold text-[#9CA3AF] hover:text-[#F4F5F7] transition-colors flex items-center gap-1.5"
+            className="px-3 py-2 rounded-xl bg-raised text-xs font-semibold text-muted hover:text-fg transition-colors flex items-center gap-1.5"
           >
-            <History className="w-4 h-4 text-[#D4AF37]" />
+            <History className="w-4 h-4 text-gold" />
             <span>Histórico</span>
           </button>
         </div>
 
         {/* Exercise Title Card with Selector */}
-        <div className="bg-[#13151A] border border-white/[0.06] rounded-2xl p-4 flex flex-col gap-3">
+        <div className="bg-surface border border-white/[0.06] rounded-2xl p-4 flex flex-col gap-3">
           <div className="flex items-start justify-between gap-3">
             <div className="flex flex-col gap-1 min-w-0">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#9CA3AF]">
+              <span className="text-xs font-semibold uppercase tracking-wider text-muted">
                 {exerciseDetail.groupLabel} · Histórico Comprovado
               </span>
-              <h1 className="text-[22px] sm:text-[26px] leading-tight font-bold text-[#F4F5F7] tracking-tight break-words">
+              <h1 className="text-[22px] sm:text-[26px] leading-tight font-bold text-fg tracking-tight break-words">
                 {exerciseDetail.name}
               </h1>
             </div>
-            <div className="w-11 h-11 rounded-xl bg-[#1A1D24] shrink-0 flex items-center justify-center">
-              <Dumbbell className="w-5 h-5 text-[#D4AF37]" />
+            <div className="w-11 h-11 rounded-xl bg-raised shrink-0 flex items-center justify-center">
+              <Dumbbell className="w-5 h-5 text-gold" />
             </div>
           </div>
 
@@ -308,14 +308,14 @@ export function EvolutionView({
                 type="button"
                 onClick={() => setShowExerciseSelector((prev) => !prev)}
                 aria-expanded={showExerciseSelector}
-                className="w-full h-11 rounded-xl bg-[#1A1D24] hover:bg-[#222631] px-3.5 flex items-center justify-between text-[#F4F5F7] transition-colors"
+                className="w-full h-11 rounded-xl bg-raised hover:bg-raised-2 px-3.5 flex items-center justify-between text-fg transition-colors"
               >
                 <div className="flex items-center gap-2 text-sm font-medium">
-                  <Repeat className="w-4 h-4 text-[#D4AF37]" />
+                  <Repeat className="w-4 h-4 text-gold" />
                   <span>Trocar exercício ({registeredExercises.length})</span>
                 </div>
                 <ChevronDown
-                  className={`w-4 h-4 text-[#9CA3AF] transition-transform ${
+                  className={`w-4 h-4 text-muted transition-transform ${
                     showExerciseSelector ? 'rotate-180' : ''
                   }`}
                 />
@@ -325,7 +325,7 @@ export function EvolutionView({
                 <div
                   role="listbox"
                   aria-label="Selecionar exercício"
-                  className="bg-[#08090C] border border-white/10 rounded-xl p-1.5 max-h-60 overflow-y-auto space-y-1"
+                  className="bg-ink border border-white/10 rounded-xl p-1.5 max-h-60 overflow-y-auto space-y-1"
                 >
                   {registeredExercises.map((ex) => {
                     const isCurrent = ex.exerciseId === exerciseDetail.exerciseId;
@@ -338,13 +338,13 @@ export function EvolutionView({
                         onClick={() => handleOpenExerciseEvolution(ex.exerciseId)}
                         className={`w-full px-3 py-2.5 rounded-lg text-left flex items-center justify-between gap-2 transition-colors ${
                           isCurrent
-                            ? 'bg-[#D4AF37]/15 text-[#D4AF37]'
-                            : 'text-[#F4F5F7] hover:bg-[#1A1D24]'
+                            ? 'bg-gold/15 text-gold'
+                            : 'text-fg hover:bg-raised'
                         }`}
                       >
                         <div className="min-w-0">
                           <div className="text-sm font-semibold truncate">{ex.name}</div>
-                          <div className="text-[11px] text-[#9CA3AF]">
+                          <div className="text-[11px] text-muted">
                             {ex.groupLabel} · {ex.sessionsCount}{' '}
                             {ex.sessionsCount === 1 ? 'sessão' : 'sessões'}
                           </div>
@@ -364,7 +364,7 @@ export function EvolutionView({
         {/* Filtro de Período */}
         <nav
           aria-label="Filtro de período do exercício"
-          className="bg-[#1A1D24] p-1 rounded-xl flex items-center justify-between gap-1"
+          className="bg-raised p-1 rounded-xl flex items-center justify-between gap-1"
         >
           {PERIOD_OPTIONS.map((opt) => {
             const isActive = period === opt.id;
@@ -376,8 +376,8 @@ export function EvolutionView({
                 aria-pressed={isActive}
                 className={`flex-1 py-2 rounded-lg text-xs font-semibold text-center transition-colors ${
                   isActive
-                    ? 'bg-[#D4AF37] text-[#08090C] shadow-sm'
-                    : 'text-[#9CA3AF] hover:text-[#F4F5F7]'
+                    ? 'bg-gold text-ink shadow-sm'
+                    : 'text-muted hover:text-fg'
                 }`}
               >
                 {opt.label}
@@ -389,35 +389,35 @@ export function EvolutionView({
         {/* Key Stats Summary (Maior carga registrada & Última carga registrada) */}
         <div className="grid grid-cols-2 gap-3">
           {/* Card 1: Maior carga registrada no histórico */}
-          <div className="bg-[#13151A] border border-white/[0.06] rounded-2xl p-3.5 flex flex-col justify-between">
+          <div className="bg-surface border border-white/[0.06] rounded-2xl p-3.5 flex flex-col justify-between">
             <div className="space-y-1">
               <div className="flex items-center justify-between gap-1">
-                <span className="text-xs font-semibold text-[#9CA3AF]">
+                <span className="text-xs font-semibold text-muted">
                   Maior carga
                 </span>
-                <Award className="w-4 h-4 text-[#D4AF37] shrink-0" />
+                <Award className="w-4 h-4 text-gold shrink-0" />
               </div>
               <div className="flex items-baseline gap-1 pt-0.5">
-                <span className="text-[26px] leading-tight font-extrabold text-[#F4F5F7] font-mono">
+                <span className="text-[26px] leading-tight font-extrabold text-fg font-mono">
                   {exerciseDetail.allTimeMaxWeight > 0
                     ? exerciseDetail.allTimeMaxWeight.toLocaleString('pt-BR')
                     : '—'}
                 </span>
                 {exerciseDetail.allTimeMaxWeight > 0 && (
-                  <span className="font-mono text-sm font-semibold text-[#D4AF37]">
+                  <span className="font-mono text-sm font-semibold text-gold">
                     kg
                   </span>
                 )}
               </div>
-              <div className="text-xs text-[#9CA3AF]">
+              <div className="text-xs text-muted">
                 {exerciseDetail.allTimeMaxReps
                   ? `Melhor série: ${exerciseDetail.allTimeMaxReps} reps`
                   : 'Maior marca no histórico'}
               </div>
             </div>
 
-            <div className="mt-3 pt-2 border-t border-white/[0.05] text-[11px] text-[#D4AF37] flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
+            <div className="mt-3 pt-2 border-t border-white/[0.05] text-[11px] text-gold flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-gold" />
               <span>
                 {exerciseDetail.allTimeMaxDateLabel
                   ? `Registrado em ${exerciseDetail.allTimeMaxDateLabel}`
@@ -427,25 +427,25 @@ export function EvolutionView({
           </div>
 
           {/* Card 2: Última carga registrada */}
-          <div className="bg-[#13151A] border border-white/[0.06] rounded-2xl p-3.5 flex flex-col justify-between">
+          <div className="bg-surface border border-white/[0.06] rounded-2xl p-3.5 flex flex-col justify-between">
             <div className="space-y-1">
               <div className="flex items-center justify-between gap-1">
-                <span className="text-xs font-semibold text-[#9CA3AF]">
+                <span className="text-xs font-semibold text-muted">
                   Última carga
                 </span>
-                <History className="w-4 h-4 text-[#9CA3AF] shrink-0" />
+                <History className="w-4 h-4 text-muted shrink-0" />
               </div>
               <div className="flex items-baseline gap-1 pt-0.5">
-                <span className="text-[26px] leading-tight font-extrabold text-[#F4F5F7] font-mono">
+                <span className="text-[26px] leading-tight font-extrabold text-fg font-mono">
                   {lastLoadValue > 0 ? lastLoadValue.toLocaleString('pt-BR') : '—'}
                 </span>
                 {lastLoadValue > 0 && (
-                  <span className="font-mono text-sm font-medium text-[#9CA3AF]">
+                  <span className="font-mono text-sm font-medium text-muted">
                     kg
                   </span>
                 )}
               </div>
-              <div className="text-xs text-[#9CA3AF]">
+              <div className="text-xs text-muted">
                 {exerciseDetail.lastRecord
                   ? `${exerciseDetail.lastRecord.dateShortLabel}${
                       exerciseDetail.lastRecord.bestSetReps
@@ -456,8 +456,8 @@ export function EvolutionView({
               </div>
             </div>
 
-            <div className="mt-3 pt-2 border-t border-white/[0.05] text-[11px] text-[#9CA3AF] flex items-center gap-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981] shrink-0" />
+            <div className="mt-3 pt-2 border-t border-white/[0.05] text-[11px] text-muted flex items-center gap-1.5">
+              <CheckCircle2 className="w-3.5 h-3.5 text-ok shrink-0" />
               <span className="truncate">
                 {exerciseDetail.lastRecord?.volumeKg
                   ? `Volume: ${exerciseDetail.lastRecord.volumeKg.toLocaleString('pt-BR')} kg`
@@ -476,10 +476,10 @@ export function EvolutionView({
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <h2 className="text-lg font-bold text-[#F4F5F7]">
+              <h2 className="text-lg font-bold text-fg">
                 Histórico de sessões
               </h2>
-              <span className="text-xs text-[#9CA3AF]">
+              <span className="text-xs text-muted">
                 · {exerciseDetail.periodSessions.length}{' '}
                 {exerciseDetail.periodSessions.length === 1
                   ? 'registro'
@@ -492,7 +492,7 @@ export function EvolutionView({
                 <button
                   type="button"
                   onClick={() => setPeriod('all')}
-                  className="text-xs font-semibold text-[#D4AF37] hover:underline"
+                  className="text-xs font-semibold text-gold hover:underline"
                 >
                   Ver todas ({exerciseDetail.allTimeSessionsCount})
                 </button>
@@ -500,15 +500,15 @@ export function EvolutionView({
           </div>
 
           {exerciseDetail.periodSessions.length === 0 ? (
-            <div className="bg-[#13151A] border border-white/[0.06] rounded-2xl p-5 text-center space-y-2">
-              <p className="text-sm font-medium text-[#F4F5F7]">
+            <div className="bg-surface border border-white/[0.06] rounded-2xl p-5 text-center space-y-2">
+              <p className="text-sm font-medium text-fg">
                 Nenhuma sessão deste exercício no período selecionado.
               </p>
               {period !== 'all' && (
                 <button
                   type="button"
                   onClick={() => setPeriod('all')}
-                  className="px-3.5 py-2 rounded-xl bg-[#1A1D24] text-xs font-semibold text-[#D4AF37]"
+                  className="px-3.5 py-2 rounded-xl bg-raised text-xs font-semibold text-gold"
                 >
                   Exibir todo o histórico
                 </button>
@@ -524,37 +524,37 @@ export function EvolutionView({
                 return (
                   <article
                     key={sess.workoutId}
-                    className="bg-[#13151A] border border-white/[0.06] rounded-2xl p-4 space-y-3"
+                    className="bg-surface border border-white/[0.06] rounded-2xl p-4 space-y-3"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-start gap-2.5 min-w-0">
-                        <div className="w-8 h-8 rounded-lg bg-[#1A1D24] flex items-center justify-center text-[#D4AF37] shrink-0 mt-0.5">
+                        <div className="w-8 h-8 rounded-lg bg-raised flex items-center justify-center text-gold shrink-0 mt-0.5">
                           <Calendar className="w-4 h-4" />
                         </div>
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-semibold text-[15px] text-[#F4F5F7]">
+                            <span className="font-semibold text-[15px] text-fg">
                               {sess.dateShortLabel}
                             </span>
                             {sess.isPersonalRecord && (
-                              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#D4AF37]">
+                              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-gold">
                                 · Maior Carga
                               </span>
                             )}
                           </div>
-                          <p className="text-xs text-[#9CA3AF] truncate">
+                          <p className="text-xs text-muted truncate">
                             {sess.workoutTitle}
                           </p>
                         </div>
                       </div>
 
                       <div className="text-right shrink-0">
-                        <span className="text-[10px] font-semibold uppercase tracking-wider text-[#9CA3AF]">
+                        <span className="text-[10px] font-semibold uppercase tracking-wider text-muted">
                           {typeof sess.volumeKg === 'number' && sess.volumeKg > 0
                             ? 'Volume'
                             : 'Maior Carga'}
                         </span>
-                        <div className="font-mono text-sm font-bold text-[#F4F5F7]">
+                        <div className="font-mono text-sm font-bold text-fg">
                           {typeof sess.volumeKg === 'number' && sess.volumeKg > 0
                             ? `${sess.volumeKg.toLocaleString('pt-BR')} kg`
                             : `${sess.maxWeight} kg`}
@@ -566,8 +566,8 @@ export function EvolutionView({
                         Se houver séries individuais salvas (setsDetail), mostra a tabela real de séries.
                         Se o registro for agregado (sem setsDetail), mostra apenas os indicadores comprovados sem reconstruir séries fictícias. */}
                     {sess.hasIndividualSets ? (
-                      <div className="bg-[#1A1D24] rounded-xl p-2.5 space-y-1">
-                        <div className="grid grid-cols-4 text-center text-[10px] font-semibold uppercase tracking-wider text-[#9CA3AF] pb-1 border-b border-white/[0.05]">
+                      <div className="bg-raised rounded-xl p-2.5 space-y-1">
+                        <div className="grid grid-cols-4 text-center text-[10px] font-semibold uppercase tracking-wider text-muted pb-1 border-b border-white/[0.05]">
                           <span>SÉRIE</span>
                           <span>CARGA</span>
                           <span>REPS</span>
@@ -581,8 +581,8 @@ export function EvolutionView({
                               key={setRow.setNumber}
                               className={`grid grid-cols-4 items-center text-center py-1.5 rounded-lg font-mono text-xs ${
                                 isTopSet
-                                  ? 'bg-[#13151A] text-[#D4AF37] font-bold'
-                                  : 'text-[#F4F5F7]'
+                                  ? 'bg-surface text-gold font-bold'
+                                  : 'text-fg'
                               }`}
                             >
                               <span>{setRow.setNumber}</span>
@@ -590,11 +590,11 @@ export function EvolutionView({
                               <span>{setRow.reps}</span>
                               <span className="flex items-center justify-center">
                                 {isTopSet && sess.isPersonalRecord ? (
-                                  <span className="text-[10px] uppercase font-sans font-bold text-[#D4AF37]">
+                                  <span className="text-[10px] uppercase font-sans font-bold text-gold">
                                     Pico
                                   </span>
                                 ) : (
-                                  <Check className="w-3.5 h-3.5 text-[#10B981]" />
+                                  <Check className="w-3.5 h-3.5 text-ok" />
                                 )}
                               </span>
                             </div>
@@ -602,30 +602,30 @@ export function EvolutionView({
                         })}
                       </div>
                     ) : (
-                      <div className="bg-[#1A1D24] rounded-xl p-3 grid grid-cols-2 sm:grid-cols-3 gap-2 text-center">
+                      <div className="bg-raised rounded-xl p-3 grid grid-cols-2 sm:grid-cols-3 gap-2 text-center">
                         <div>
-                          <div className="text-[10px] uppercase tracking-wider text-[#9CA3AF]">
+                          <div className="text-[10px] uppercase tracking-wider text-muted">
                             Maior carga
                           </div>
-                          <div className="font-mono text-xs font-bold text-[#F4F5F7] mt-0.5">
+                          <div className="font-mono text-xs font-bold text-fg mt-0.5">
                             {sess.maxWeight} kg
                             {sess.bestSetReps ? ` × ${sess.bestSetReps}` : ''}
                           </div>
                         </div>
                         <div>
-                          <div className="text-[10px] uppercase tracking-wider text-[#9CA3AF]">
+                          <div className="text-[10px] uppercase tracking-wider text-muted">
                             Séries feitas
                           </div>
-                          <div className="font-mono text-xs font-bold text-[#F4F5F7] mt-0.5">
+                          <div className="font-mono text-xs font-bold text-fg mt-0.5">
                             {sess.setsCompleted}/{sess.totalSets} séries
                           </div>
                         </div>
                         {typeof sess.volumeKg === 'number' && sess.volumeKg > 0 && (
                           <div className="col-span-2 sm:col-span-1">
-                            <div className="text-[10px] uppercase tracking-wider text-[#9CA3AF]">
+                            <div className="text-[10px] uppercase tracking-wider text-muted">
                               Volume no exercício
                             </div>
-                            <div className="font-mono text-xs font-bold text-[#D4AF37] mt-0.5">
+                            <div className="font-mono text-xs font-bold text-gold mt-0.5">
                               {sess.volumeKg.toLocaleString('pt-BR')} kg
                             </div>
                           </div>
@@ -638,7 +638,7 @@ export function EvolutionView({
                         <button
                           type="button"
                           onClick={() => setInspectedWorkout(fullWk)}
-                          className="text-xs font-semibold text-[#D4AF37] hover:underline inline-flex items-center gap-1"
+                          className="text-xs font-semibold text-gold hover:underline inline-flex items-center gap-1"
                         >
                           <span>Abrir detalhes da sessão</span>
                           <ChevronRight className="w-3.5 h-3.5" />
@@ -653,16 +653,16 @@ export function EvolutionView({
         </div>
 
         {/* Orientação para Registrar Novas Cargas na Arena */}
-        <div className="bg-[#1A1D24] rounded-2xl p-4 flex items-center justify-between gap-3">
-          <p className="text-xs text-[#9CA3AF] leading-relaxed">
+        <div className="bg-raised rounded-2xl p-4 flex items-center justify-between gap-3">
+          <p className="text-xs text-muted leading-relaxed">
             Para registrar novas séries neste exercício, inicie uma sessão na aba{' '}
-            <strong className="text-[#F4F5F7]">Treinar</strong>.
+            <strong className="text-fg">Treinar</strong>.
           </p>
           {onNavigateTab && (
             <button
               type="button"
               onClick={() => onNavigateTab('executar')}
-              className="px-3.5 py-2 rounded-xl bg-[#D4AF37] text-[#08090C] text-xs font-bold shrink-0"
+              className="px-3.5 py-2 rounded-xl bg-gold text-ink text-xs font-bold shrink-0"
             >
               Ir para Treinar
             </button>
@@ -683,7 +683,7 @@ export function EvolutionView({
   // ============================================================================
   if (subView === 'history') {
     return (
-      <div className="flex flex-col w-full pb-8 space-y-4 text-[#F4F5F7]">
+      <div className="flex flex-col w-full pb-8 space-y-4 text-fg">
         {/* Top Navigation & Page Title */}
         <div className="flex flex-col pt-1 gap-1.5">
           <div className="flex items-center justify-between">
@@ -691,25 +691,25 @@ export function EvolutionView({
               type="button"
               onClick={() => setSubView('overview')}
               aria-label="Voltar para Evolução"
-              className="flex items-center gap-1.5 text-[#9CA3AF] hover:text-[#F4F5F7] py-1.5 transition-colors"
+              className="flex items-center gap-1.5 text-muted hover:text-fg py-1.5 transition-colors"
             >
               <ArrowLeft className="w-5 h-5" />
               <span className="text-sm font-medium">Voltar para Evolução</span>
             </button>
 
-            <div className="flex items-center gap-1.5 bg-[#1A1D24] px-3 py-1.5 rounded-xl">
-              <Calendar className="w-3.5 h-3.5 text-[#D4AF37]" />
-              <span className="font-mono text-xs text-[#9CA3AF]">
+            <div className="flex items-center gap-1.5 bg-raised px-3 py-1.5 rounded-xl">
+              <Calendar className="w-3.5 h-3.5 text-gold" />
+              <span className="font-mono text-xs text-muted">
                 {allCompletedWorkouts.length}{' '}
                 {allCompletedWorkouts.length === 1 ? 'sessão' : 'sessões'}
               </span>
             </div>
           </div>
 
-          <h1 className="text-[24px] sm:text-[26px] font-bold text-[#F4F5F7] tracking-tight">
+          <h1 className="text-[24px] sm:text-[26px] font-bold text-fg tracking-tight">
             Histórico de Treinos
           </h1>
-          <p className="text-sm text-[#9CA3AF]">
+          <p className="text-sm text-muted">
             Todas as suas sessões registradas em ordem cronológica
           </p>
         </div>
@@ -718,21 +718,21 @@ export function EvolutionView({
         <div className="flex flex-col gap-3">
           {/* Search Input */}
           <div className="relative w-full">
-            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#9CA3AF] pointer-events-none" />
+            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-muted pointer-events-none" />
             <input
               type="search"
               value={historySearchQuery}
               onChange={(e) => setHistorySearchQuery(e.target.value)}
               placeholder="Buscar por treino ou exercício..."
               aria-label="Buscar por treino ou exercício"
-              className="w-full h-11 pl-10 pr-9 rounded-xl bg-[#1A1D24] border border-white/[0.06] text-sm text-[#F4F5F7] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#D4AF37]"
+              className="w-full h-11 pl-10 pr-9 rounded-xl bg-raised border border-white/[0.06] text-sm text-fg placeholder:text-muted focus:outline-none focus:border-gold"
             />
             {historySearchQuery && (
               <button
                 type="button"
                 onClick={() => setHistorySearchQuery('')}
                 aria-label="Limpar busca"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg flex items-center justify-center text-[#9CA3AF] hover:text-[#F4F5F7]"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg flex items-center justify-center text-muted hover:text-fg"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -742,7 +742,7 @@ export function EvolutionView({
           {/* Period Filter Segmented Control */}
           <nav
             aria-label="Filtro de período do histórico"
-            className="bg-[#1A1D24] p-1 rounded-xl flex items-center justify-between gap-1"
+            className="bg-raised p-1 rounded-xl flex items-center justify-between gap-1"
           >
             {PERIOD_OPTIONS.map((opt) => {
               const isActive = period === opt.id;
@@ -754,8 +754,8 @@ export function EvolutionView({
                   aria-pressed={isActive}
                   className={`flex-1 py-1.5 rounded-lg text-xs font-semibold text-center transition-colors ${
                     isActive
-                      ? 'bg-[#D4AF37] text-[#08090C]'
-                      : 'text-[#9CA3AF] hover:text-[#F4F5F7]'
+                      ? 'bg-gold text-ink'
+                      : 'text-muted hover:text-fg'
                   }`}
                 >
                   {opt.label}
@@ -781,8 +781,8 @@ export function EvolutionView({
                     aria-pressed={isActive}
                     className={`h-9 px-3.5 rounded-xl text-xs font-semibold shrink-0 transition-colors ${
                       isActive
-                        ? 'bg-[#D4AF37] text-[#08090C]'
-                        : 'bg-[#1A1D24] text-[#9CA3AF] hover:text-[#F4F5F7]'
+                        ? 'bg-gold text-ink'
+                        : 'bg-raised text-muted hover:text-fg'
                     }`}
                   >
                     {cat.label}
@@ -795,11 +795,11 @@ export function EvolutionView({
 
         {/* Feed Cronológico Agrupado por Mês */}
         {monthGroups.length === 0 ? (
-          <div className="bg-[#13151A] border border-white/[0.06] rounded-2xl p-6 text-center space-y-3">
-            <p className="text-sm font-semibold text-[#F4F5F7]">
+          <div className="bg-surface border border-white/[0.06] rounded-2xl p-6 text-center space-y-3">
+            <p className="text-sm font-semibold text-fg">
               Nenhuma sessão encontrada para os filtros selecionados.
             </p>
-            <p className="text-xs text-[#9CA3AF]">
+            <p className="text-xs text-muted">
               Experimente limpar a pesquisa ou selecionar o período &quot;Tudo&quot;.
             </p>
             <button
@@ -809,7 +809,7 @@ export function EvolutionView({
                 setHistoryCategoryFilter('all');
                 setPeriod('all');
               }}
-              className="px-4 py-2 rounded-xl bg-[#D4AF37] text-[#08090C] text-xs font-bold"
+              className="px-4 py-2 rounded-xl bg-gold text-ink text-xs font-bold"
             >
               Limpar filtros
             </button>
@@ -819,9 +819,9 @@ export function EvolutionView({
             {monthGroups.map((group) => (
               <section key={group.monthKey} className="space-y-3">
                 <div className="flex items-center justify-between px-1">
-                  <span className="text-xs font-medium text-[#9CA3AF]">
+                  <span className="text-xs font-medium text-muted">
                     {group.monthLabel} ·{' '}
-                    <strong className="text-[#F4F5F7]">
+                    <strong className="text-fg">
                       {group.workouts.length}{' '}
                       {group.workouts.length === 1
                         ? 'treino concluído'
@@ -846,24 +846,24 @@ export function EvolutionView({
                       <article
                         key={wk.sessionId || wk.id}
                         onClick={() => setInspectedWorkout(wk)}
-                        className="bg-[#13151A] border border-white/[0.06] hover:border-[#D4AF37]/30 rounded-2xl p-4 space-y-3 transition-colors cursor-pointer"
+                        className="bg-surface border border-white/[0.06] hover:border-gold/30 rounded-2xl p-4 space-y-3 transition-colors cursor-pointer"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div className="min-w-0">
-                            <div className="flex flex-wrap items-center gap-2 text-xs text-[#9CA3AF] mb-1">
+                            <div className="flex flex-wrap items-center gap-2 text-xs text-muted mb-1">
                               <span>{wk.dayName}</span>
                               <span>·</span>
                               <span className="font-mono">{friendlyDate}</span>
                               {typeof wk.sessionRpe === 'number' && (
                                 <>
                                   <span>·</span>
-                                  <span className="font-mono text-[#D4AF37]">
+                                  <span className="font-mono text-gold">
                                     RPE {wk.sessionRpe}
                                   </span>
                                 </>
                               )}
                             </div>
-                            <h2 className="text-[17px] font-semibold text-[#F4F5F7] truncate">
+                            <h2 className="text-[17px] font-semibold text-fg truncate">
                               {cleanDisplayText(wk.title)}
                             </h2>
                           </div>
@@ -875,7 +875,7 @@ export function EvolutionView({
                               setInspectedWorkout(wk);
                             }}
                             aria-label={`Ver detalhes de ${cleanDisplayText(wk.title)}`}
-                            className="w-9 h-9 rounded-xl bg-[#1A1D24] text-[#9CA3AF] hover:text-[#F4F5F7] flex items-center justify-center shrink-0"
+                            className="w-9 h-9 rounded-xl bg-raised text-muted hover:text-fg flex items-center justify-center shrink-0"
                           >
                             <ChevronRight className="w-4 h-4" />
                           </button>
@@ -883,7 +883,7 @@ export function EvolutionView({
 
                         {/* Recorde Pessoal (apenas quando comprovado na sessão) */}
                         {prExercise && (
-                          <div className="flex items-center gap-2 bg-[#D4AF37]/10 px-3 py-2 rounded-xl text-[#D4AF37] text-xs font-medium">
+                          <div className="flex items-center gap-2 bg-gold/10 px-3 py-2 rounded-xl text-gold text-xs font-medium">
                             <Award className="w-4 h-4 shrink-0" />
                             <span className="truncate">
                               Novo Recorde Pessoal: {prExercise.name} (
@@ -893,33 +893,33 @@ export function EvolutionView({
                         )}
 
                         {/* Linha de Métricas (Duração, Séries, Volume) */}
-                        <div className="grid grid-cols-3 gap-2 bg-[#1A1D24] rounded-xl p-2.5 text-center">
+                        <div className="grid grid-cols-3 gap-2 bg-raised rounded-xl p-2.5 text-center">
                           <div className="flex flex-col items-center justify-center">
-                            <Clock className="w-4 h-4 text-[#9CA3AF] mb-0.5" />
-                            <span className="font-mono text-xs font-semibold text-[#F4F5F7]">
+                            <Clock className="w-4 h-4 text-muted mb-0.5" />
+                            <span className="font-mono text-xs font-semibold text-fg">
                               {duration.label}
                             </span>
-                            <span className="text-[10px] uppercase tracking-wider text-[#9CA3AF]">
+                            <span className="text-[10px] uppercase tracking-wider text-muted">
                               Duração
                             </span>
                           </div>
 
                           <div className="flex flex-col items-center justify-center">
-                            <Layers className="w-4 h-4 text-[#9CA3AF] mb-0.5" />
-                            <span className="font-mono text-xs font-semibold text-[#F4F5F7]">
+                            <Layers className="w-4 h-4 text-muted mb-0.5" />
+                            <span className="font-mono text-xs font-semibold text-fg">
                               {wk.completedSets}
                             </span>
-                            <span className="text-[10px] uppercase tracking-wider text-[#9CA3AF]">
+                            <span className="text-[10px] uppercase tracking-wider text-muted">
                               Séries
                             </span>
                           </div>
 
                           <div className="flex flex-col items-center justify-center">
-                            <Dumbbell className="w-4 h-4 text-[#D4AF37] mb-0.5" />
-                            <span className="font-mono text-xs font-semibold text-[#F4F5F7]">
+                            <Dumbbell className="w-4 h-4 text-gold mb-0.5" />
+                            <span className="font-mono text-xs font-semibold text-fg">
                               {(wk.tonnage || 0).toLocaleString('pt-BR')} kg
                             </span>
-                            <span className="text-[10px] uppercase tracking-wider text-[#9CA3AF]">
+                            <span className="text-[10px] uppercase tracking-wider text-muted">
                               Volume
                             </span>
                           </div>
@@ -927,7 +927,7 @@ export function EvolutionView({
 
                         {/* Lista Resumida de Exercícios */}
                         {exercisesLine && (
-                          <p className="text-xs text-[#9CA3AF] line-clamp-2 leading-relaxed">
+                          <p className="text-xs text-muted line-clamp-2 leading-relaxed">
                             {exercisesLine}
                           </p>
                         )}
@@ -939,14 +939,14 @@ export function EvolutionView({
             ))}
 
             <div className="flex items-center justify-center gap-2 py-2 text-center">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]/60" />
-              <span className="text-xs text-[#9CA3AF]">
+              <span className="w-1.5 h-1.5 rounded-full bg-gold/60" />
+              <span className="text-xs text-muted">
                 Mostrando {filteredHistoryFeed.length}{' '}
                 {filteredHistoryFeed.length === 1
                   ? 'sessão registrada'
                   : 'sessões registradas'}
               </span>
-              <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]/60" />
+              <span className="w-1.5 h-1.5 rounded-full bg-gold/60" />
             </div>
           </div>
         )}
@@ -965,40 +965,40 @@ export function EvolutionView({
   // ============================================================================
   if (subView === 'measures') {
     return (
-      <div className="flex flex-col w-full pb-8 space-y-5 text-[#F4F5F7]">
+      <div className="flex flex-col w-full pb-8 space-y-5 text-fg">
         {/* Top Bar */}
         <div className="flex items-center justify-between pt-1">
           <button
             type="button"
             onClick={() => setSubView('overview')}
-            className="flex items-center gap-1.5 text-[#9CA3AF] hover:text-[#F4F5F7] py-1.5 transition-colors"
+            className="flex items-center gap-1.5 text-muted hover:text-fg py-1.5 transition-colors"
           >
             <ArrowLeft className="w-5 h-5" />
             <span className="text-sm font-medium">Voltar para Evolução</span>
           </button>
 
-          <span className="text-xs font-mono text-[#D4AF37] bg-[#1A1D24] px-3 py-1.5 rounded-xl">
+          <span className="text-xs font-mono text-gold bg-raised px-3 py-1.5 rounded-xl">
             Reais: {realCheckins.length}
             {demoCheckins.length > 0 ? ` · Simulação: ${demoCheckins.length}` : ''}
           </span>
         </div>
 
         <div>
-          <h1 className="text-[24px] font-bold text-[#F4F5F7] tracking-tight">
+          <h1 className="text-[24px] font-bold text-fg tracking-tight">
             Medidas registradas
           </h1>
-          <p className="text-sm text-[#9CA3AF]">
+          <p className="text-sm text-muted">
             Histórico de check-ins biométricos e acompanhamento corporal
           </p>
         </div>
 
         {/* Formulário de Novo Check-in */}
-        <div className="bg-[#13151A] border border-white/[0.06] rounded-2xl p-4 space-y-3.5">
+        <div className="bg-surface border border-white/[0.06] rounded-2xl p-4 space-y-3.5">
           <div className="space-y-1">
-            <div className="text-xs font-semibold uppercase tracking-wider text-[#D4AF37] flex items-center gap-1.5">
+            <div className="text-xs font-semibold uppercase tracking-wider text-gold flex items-center gap-1.5">
               <Ruler className="w-4 h-4" /> Registrar Check-in Biométrico
             </div>
-            <p className="text-xs text-[#9CA3AF]">
+            <p className="text-xs text-muted">
               Salve suas medidas atuais: Peso ({metrics.peso} kg), Ombros (
               {metrics.ombros} cm), Cintura ({metrics.cintura} cm) e Braço (
               {metrics.braco} cm).
@@ -1012,13 +1012,13 @@ export function EvolutionView({
               value={checkinNote}
               onChange={(e) => setCheckinNote(e.target.value)}
               aria-label="Observação do check-in biométrico"
-              className="flex-1 bg-[#1A1D24] border border-white/[0.08] rounded-xl px-3.5 py-2.5 text-sm text-[#F4F5F7] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#D4AF37]"
+              className="flex-1 bg-raised border border-white/[0.08] rounded-xl px-3.5 py-2.5 text-sm text-fg placeholder:text-muted focus:outline-none focus:border-gold"
             />
             <button
               type="button"
               onClick={handleSaveCheckin}
               disabled={isSavingCheckin}
-              className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#D4AF37] text-[#08090C] font-bold text-xs sm:text-sm hover:brightness-105 transition disabled:opacity-50"
+              className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gold text-ink font-bold text-xs sm:text-sm hover:brightness-105 transition disabled:opacity-50"
             >
               <Plus className="w-4 h-4 stroke-[2.5]" />
               <span>Salvar Check-in</span>
@@ -1028,7 +1028,7 @@ export function EvolutionView({
                 type="button"
                 onClick={onSeedDemoEvolution}
                 disabled={isSavingCheckin}
-                className="px-3.5 py-2.5 rounded-xl bg-[#1A1D24] hover:bg-[#242832] text-[#D4AF37] text-xs font-semibold transition"
+                className="px-3.5 py-2.5 rounded-xl bg-raised hover:bg-raised-2 text-gold text-xs font-semibold transition"
               >
                 Simular 3 Meses
               </button>
@@ -1038,16 +1038,16 @@ export function EvolutionView({
 
         {/* Aviso quando há simulação ativa */}
         {demoCheckins.length > 0 && (
-          <div className="bg-[#1A1D24] border border-[#D4AF37]/40 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="bg-raised border border-gold/40 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-start gap-3">
-              <AlertTriangle className="w-5 h-5 text-[#D4AF37] shrink-0 mt-0.5" />
+              <AlertTriangle className="w-5 h-5 text-gold shrink-0 mt-0.5" />
               <div className="space-y-0.5">
-                <div className="text-xs font-bold uppercase tracking-wider text-[#D4AF37]">
+                <div className="text-xs font-bold uppercase tracking-wider text-gold">
                   Simulação Demonstrativa Ativa ({demoCheckins.length} registros)
                 </div>
-                <p className="text-xs text-[#9CA3AF]">
+                <p className="text-xs text-muted">
                   Os registros marcados como{' '}
-                  <strong className="text-[#F4F5F7]">Simulação Demonstrativa</strong>{' '}
+                  <strong className="text-fg">Simulação Demonstrativa</strong>{' '}
                   são exemplos visuais e nunca são misturados às estatísticas reais de
                   treino ({realCheckins.length}{' '}
                   {realCheckins.length === 1
@@ -1061,7 +1061,7 @@ export function EvolutionView({
               <button
                 type="button"
                 onClick={onClearDemoCheckins}
-                className="px-3.5 py-2 rounded-xl bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#D4AF37] text-xs font-bold shrink-0 transition"
+                className="px-3.5 py-2 rounded-xl bg-gold/15 hover:bg-gold/25 text-gold text-xs font-bold shrink-0 transition"
               >
                 Limpar Simulação
               </button>
@@ -1070,23 +1070,23 @@ export function EvolutionView({
         )}
 
         {/* Lista de Check-ins */}
-        <div className="bg-[#13151A] border border-white/[0.06] rounded-2xl p-4 space-y-3.5">
+        <div className="bg-surface border border-white/[0.06] rounded-2xl p-4 space-y-3.5">
           <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
-            <h2 className="text-base font-bold text-[#F4F5F7]">
+            <h2 className="text-base font-bold text-fg">
               Linha do Tempo de Medidas ({checkins.length})
             </h2>
-            <span className="text-xs text-[#9CA3AF]">
+            <span className="text-xs text-muted">
               Proporção atual: Φ {goldenAnalysis.indiceAdonisAtual}
             </span>
           </div>
 
           {checkins.length === 0 ? (
             <div className="text-center py-8 space-y-2">
-              <Ruler className="w-8 h-8 text-[#9CA3AF] mx-auto" />
-              <div className="text-sm font-semibold text-[#F4F5F7]">
+              <Ruler className="w-8 h-8 text-muted mx-auto" />
+              <div className="text-sm font-semibold text-fg">
                 Nenhum check-in registrado ainda
               </div>
-              <p className="text-xs text-[#9CA3AF]">
+              <p className="text-xs text-muted">
                 Salve seu primeiro check-in real acima ou utilize a simulação
                 demonstrativa.
               </p>
@@ -1100,24 +1100,24 @@ export function EvolutionView({
                     key={chk.id}
                     className={`rounded-xl p-3.5 space-y-3 border ${
                       isDemo
-                        ? 'bg-[#08090C]/90 border-[#D4AF37]/35'
-                        : 'bg-[#08090C] border-white/[0.06]'
+                        ? 'bg-ink/90 border-gold/35'
+                        : 'bg-ink border-white/[0.06]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2 min-w-0">
-                        <span className="font-mono text-xs font-semibold text-[#D4AF37]">
+                        <span className="font-mono text-xs font-semibold text-gold">
                           {chk.dateFormatted}
                         </span>
                         <span>·</span>
                         <span
                           className={`text-[11px] font-semibold ${
-                            isDemo ? 'text-[#D4AF37]' : 'text-[#10B981]'
+                            isDemo ? 'text-gold' : 'text-ok'
                           }`}
                         >
                           {isDemo ? 'Simulação Demonstrativa' : 'Registro Real'}
                         </span>
-                        <h3 className="font-semibold text-sm text-[#F4F5F7] truncate">
+                        <h3 className="font-semibold text-sm text-fg truncate">
                           {cleanDisplayText(chk.note)}
                         </h3>
                       </div>
@@ -1126,46 +1126,46 @@ export function EvolutionView({
                         type="button"
                         onClick={() => onDeleteCheckin(chk.id)}
                         aria-label={`Excluir check-in ${chk.note}`}
-                        className="w-8 h-8 rounded-lg flex items-center justify-center text-[#9CA3AF] hover:text-rose-400 transition shrink-0"
+                        className="w-8 h-8 rounded-lg flex items-center justify-center text-muted hover:text-rose-400 transition shrink-0"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
                     </div>
 
                     <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center">
-                      <div className="bg-[#13151A] p-2 rounded-lg">
-                        <div className="text-[10px] text-[#9CA3AF]">Peso</div>
-                        <div className="font-mono text-xs font-bold text-[#F4F5F7]">
+                      <div className="bg-surface p-2 rounded-lg">
+                        <div className="text-[10px] text-muted">Peso</div>
+                        <div className="font-mono text-xs font-bold text-fg">
                           {chk.peso} kg
                         </div>
                       </div>
-                      <div className="bg-[#13151A] p-2 rounded-lg">
-                        <div className="text-[10px] text-[#9CA3AF]">Ombros</div>
-                        <div className="font-mono text-xs font-bold text-[#F4F5F7]">
+                      <div className="bg-surface p-2 rounded-lg">
+                        <div className="text-[10px] text-muted">Ombros</div>
+                        <div className="font-mono text-xs font-bold text-fg">
                           {chk.ombros} cm
                         </div>
                       </div>
-                      <div className="bg-[#13151A] p-2 rounded-lg">
-                        <div className="text-[10px] text-[#9CA3AF]">Cintura</div>
-                        <div className="font-mono text-xs font-bold text-[#F4F5F7]">
+                      <div className="bg-surface p-2 rounded-lg">
+                        <div className="text-[10px] text-muted">Cintura</div>
+                        <div className="font-mono text-xs font-bold text-fg">
                           {chk.cintura} cm
                         </div>
                       </div>
-                      <div className="bg-[#13151A] p-2 rounded-lg">
-                        <div className="text-[10px] text-[#9CA3AF]">Peito</div>
-                        <div className="font-mono text-xs font-bold text-[#F4F5F7]">
+                      <div className="bg-surface p-2 rounded-lg">
+                        <div className="text-[10px] text-muted">Peito</div>
+                        <div className="font-mono text-xs font-bold text-fg">
                           {chk.peito} cm
                         </div>
                       </div>
-                      <div className="bg-[#13151A] p-2 rounded-lg">
-                        <div className="text-[10px] text-[#9CA3AF]">Braço</div>
-                        <div className="font-mono text-xs font-bold text-[#F4F5F7]">
+                      <div className="bg-surface p-2 rounded-lg">
+                        <div className="text-[10px] text-muted">Braço</div>
+                        <div className="font-mono text-xs font-bold text-fg">
                           {chk.braco} cm
                         </div>
                       </div>
-                      <div className="bg-[#13151A] p-2 rounded-lg">
-                        <div className="text-[10px] text-[#9CA3AF]">Relação O/C</div>
-                        <div className="font-mono text-xs font-bold text-[#D4AF37]">
+                      <div className="bg-surface p-2 rounded-lg">
+                        <div className="text-[10px] text-muted">Relação O/C</div>
+                        <div className="font-mono text-xs font-bold text-gold">
                           {chk.indiceAdonis}
                         </div>
                       </div>
@@ -1188,18 +1188,18 @@ export function EvolutionView({
   // ESTADO VAZIO (Referência: evolu_o_estado_vazio)
   if (!hasAnyCompletedWorkout) {
     return (
-      <div className="flex flex-col w-full pb-8 space-y-5 text-[#F4F5F7]">
+      <div className="flex flex-col w-full pb-8 space-y-5 text-fg">
         {/* Header Section with Title & Period Selector */}
         <section className="flex flex-col gap-3.5 pt-1">
           <div className="flex items-center justify-between gap-2">
             <div className="flex flex-col">
-              <span className="text-[11px] font-semibold uppercase tracking-widest text-[#D4AF37]">
+              <span className="text-[11px] font-semibold uppercase tracking-widest text-gold">
                 Métricas e Cargas
               </span>
-              <h1 className="text-[26px] leading-tight font-bold text-[#F4F5F7] tracking-tight">
+              <h1 className="text-[26px] leading-tight font-bold text-fg tracking-tight">
                 Evolução
               </h1>
-              <p className="text-sm text-[#9CA3AF] mt-0.5">
+              <p className="text-sm text-muted mt-0.5">
                 Acompanhe seus treinos e seu desempenho.
               </p>
             </div>
@@ -1207,9 +1207,9 @@ export function EvolutionView({
             <button
               type="button"
               onClick={() => setSubView('measures')}
-              className="px-3 py-2 rounded-xl bg-[#1A1D24] hover:bg-[#222631] text-xs font-semibold text-[#F4F5F7] flex items-center gap-1.5 shrink-0 transition-colors"
+              className="px-3 py-2 rounded-xl bg-raised hover:bg-raised-2 text-xs font-semibold text-fg flex items-center gap-1.5 shrink-0 transition-colors"
             >
-              <Ruler className="w-4 h-4 text-[#D4AF37]" />
+              <Ruler className="w-4 h-4 text-gold" />
               <span>Medidas ({realCheckins.length})</span>
             </button>
           </div>
@@ -1217,43 +1217,43 @@ export function EvolutionView({
           {/* Period Selector (Ghost/Disabled state when empty, with Tudo active) */}
           <div
             aria-label="Filtro de período"
-            className="flex items-center justify-between p-1 bg-[#13151A] border border-white/[0.05] rounded-xl"
+            className="flex items-center justify-between p-1 bg-surface border border-white/[0.05] rounded-xl"
           >
             <button
               type="button"
               disabled
-              className="flex-1 py-1.5 text-center text-xs font-semibold text-[#9CA3AF] opacity-40 cursor-not-allowed rounded-lg"
+              className="flex-1 py-1.5 text-center text-xs font-semibold text-muted opacity-40 cursor-not-allowed rounded-lg"
             >
               7 dias
             </button>
             <button
               type="button"
               disabled
-              className="flex-1 py-1.5 text-center text-xs font-semibold text-[#9CA3AF] opacity-40 cursor-not-allowed rounded-lg"
+              className="flex-1 py-1.5 text-center text-xs font-semibold text-muted opacity-40 cursor-not-allowed rounded-lg"
             >
               30 dias
             </button>
             <button
               type="button"
               disabled
-              className="flex-1 py-1.5 text-center text-xs font-semibold text-[#9CA3AF] opacity-40 cursor-not-allowed rounded-lg"
+              className="flex-1 py-1.5 text-center text-xs font-semibold text-muted opacity-40 cursor-not-allowed rounded-lg"
             >
               90 dias
             </button>
-            <div className="flex-1 py-1.5 text-center text-xs font-semibold text-[#D4AF37] bg-[#1A1D24] rounded-lg">
+            <div className="flex-1 py-1.5 text-center text-xs font-semibold text-gold bg-raised rounded-lg">
               Tudo
             </div>
           </div>
         </section>
 
         {/* Empty State Hero Container */}
-        <section className="flex flex-col items-center text-center p-6 bg-[#13151A] border border-white/[0.06] rounded-2xl relative overflow-hidden">
+        <section className="flex flex-col items-center text-center p-6 bg-surface border border-white/[0.06] rounded-2xl relative overflow-hidden">
           {/* Geometric Milestone Vector Artwork */}
           <div className="relative w-24 h-24 mb-5 flex items-center justify-center">
-            <div className="absolute inset-0 rounded-full bg-[#1A1D24]" />
-            <div className="absolute inset-2 rounded-full bg-[#13151A]" />
+            <div className="absolute inset-0 rounded-full bg-raised" />
+            <div className="absolute inset-2 rounded-full bg-surface" />
             <svg
-              className="relative w-12 h-12 text-[#D4AF37]"
+              className="relative w-12 h-12 text-gold"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 48 48"
@@ -1286,22 +1286,22 @@ export function EvolutionView({
               <path d="M42 14H40" strokeLinecap="round" strokeWidth="1.5" />
               <path d="M40.5 9.5L39 11" strokeLinecap="round" strokeWidth="1.5" />
             </svg>
-            <span className="absolute -bottom-1 font-mono text-[9px] tracking-wider text-[#D4AF37] bg-[#1A1D24] px-2 py-0.5 rounded-md font-semibold">
+            <span className="absolute -bottom-1 font-mono text-[9px] tracking-wider text-gold bg-raised px-2 py-0.5 rounded-md font-semibold">
               AURUS · METRICS
             </span>
           </div>
 
-          <h2 className="text-xl font-bold text-[#F4F5F7] tracking-tight mb-2">
+          <h2 className="text-xl font-bold text-fg tracking-tight mb-2">
             Seus treinos aparecerão aqui.
           </h2>
-          <p className="text-sm text-[#9CA3AF] max-w-xs mb-6 leading-relaxed">
+          <p className="text-sm text-muted max-w-xs mb-6 leading-relaxed">
             Registre seus exercícios para acompanhar seu histórico.
           </p>
 
           <button
             type="button"
             onClick={() => onNavigateTab?.('executar')}
-            className="w-full h-12 bg-[#D4AF37] hover:brightness-105 text-[#08090C] font-bold text-base rounded-xl flex items-center justify-center gap-2 shadow-md transition-all active:scale-[0.99]"
+            className="w-full h-12 bg-gold hover:brightness-105 text-ink font-bold text-base rounded-xl flex items-center justify-center gap-2 shadow-md transition-all active:scale-[0.99]"
           >
             <Dumbbell className="w-5 h-5" />
             <span>Ir para Treinar</span>
@@ -1310,12 +1310,12 @@ export function EvolutionView({
 
         {/* Se o usuário já possui cargas base salvas sem sessão concluída */}
         {registeredExercises.length > 0 && (
-          <section className="bg-[#13151A] border border-white/[0.06] rounded-2xl p-4 space-y-3">
+          <section className="bg-surface border border-white/[0.06] rounded-2xl p-4 space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-[#F4F5F7]">
+              <h3 className="text-sm font-semibold text-fg">
                 Cargas salvas na ficha ({registeredExercises.length})
               </h3>
-              <span className="text-xs text-[#9CA3AF]">Aguardando 1ª sessão</span>
+              <span className="text-xs text-muted">Aguardando 1ª sessão</span>
             </div>
             <div className="space-y-2">
               {registeredExercises.slice(0, 4).map((ex) => (
@@ -1323,15 +1323,15 @@ export function EvolutionView({
                   key={ex.exerciseId}
                   type="button"
                   onClick={() => handleOpenExerciseEvolution(ex.exerciseId)}
-                  className="w-full bg-[#1A1D24] p-3 rounded-xl flex items-center justify-between text-left hover:bg-[#222631] transition-colors"
+                  className="w-full bg-raised p-3 rounded-xl flex items-center justify-between text-left hover:bg-raised-2 transition-colors"
                 >
                   <div>
-                    <div className="text-sm font-semibold text-[#F4F5F7]">
+                    <div className="text-sm font-semibold text-fg">
                       {ex.name}
                     </div>
-                    <div className="text-xs text-[#9CA3AF]">{ex.groupLabel}</div>
+                    <div className="text-xs text-muted">{ex.groupLabel}</div>
                   </div>
-                  <span className="font-mono text-sm font-bold text-[#D4AF37]">
+                  <span className="font-mono text-sm font-bold text-gold">
                     {ex.maxWeight} kg
                   </span>
                 </button>
@@ -1341,24 +1341,24 @@ export function EvolutionView({
         )}
 
         {/* Educational Insight Guide Card */}
-        <section className="flex flex-col bg-[#13151A] border border-white/[0.06] rounded-2xl p-5 space-y-4">
+        <section className="flex flex-col bg-surface border border-white/[0.06] rounded-2xl p-5 space-y-4">
           <div className="flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-[#D4AF37]" />
-            <h3 className="text-base font-semibold text-[#F4F5F7]">
+            <Sparkles className="w-5 h-5 text-gold" />
+            <h3 className="text-base font-semibold text-fg">
               O que o AURUS GYM analisa para você
             </h3>
           </div>
 
           <div className="space-y-4">
             <div className="flex items-start gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#1A1D24] flex items-center justify-center shrink-0 mt-0.5">
-                <BarChart3 className="w-5 h-5 text-[#D4AF37]" />
+              <div className="w-10 h-10 rounded-xl bg-raised flex items-center justify-center shrink-0 mt-0.5">
+                <BarChart3 className="w-5 h-5 text-gold" />
               </div>
               <div className="min-w-0">
-                <h4 className="text-sm font-semibold text-[#F4F5F7]">
+                <h4 className="text-sm font-semibold text-fg">
                   Sobrecarga progressiva
                 </h4>
-                <p className="text-xs text-[#9CA3AF] leading-relaxed mt-0.5">
+                <p className="text-xs text-muted leading-relaxed mt-0.5">
                   Acompanhe se você está aumentando cargas ou repetições semana a
                   semana.
                 </p>
@@ -1366,14 +1366,14 @@ export function EvolutionView({
             </div>
 
             <div className="flex items-start gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#1A1D24] flex items-center justify-center shrink-0 mt-0.5">
-                <Trophy className="w-5 h-5 text-[#D4AF37]" />
+              <div className="w-10 h-10 rounded-xl bg-raised flex items-center justify-center shrink-0 mt-0.5">
+                <Trophy className="w-5 h-5 text-gold" />
               </div>
               <div className="min-w-0">
-                <h4 className="text-sm font-semibold text-[#F4F5F7]">
+                <h4 className="text-sm font-semibold text-fg">
                   Recordes Pessoais (PR)
                 </h4>
-                <p className="text-xs text-[#9CA3AF] leading-relaxed mt-0.5">
+                <p className="text-xs text-muted leading-relaxed mt-0.5">
                   Identificação automática da sua maior carga comprovada em cada
                   exercício.
                 </p>
@@ -1381,14 +1381,14 @@ export function EvolutionView({
             </div>
 
             <div className="flex items-start gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#1A1D24] flex items-center justify-center shrink-0 mt-0.5">
-                <Calendar className="w-5 h-5 text-[#D4AF37]" />
+              <div className="w-10 h-10 rounded-xl bg-raised flex items-center justify-center shrink-0 mt-0.5">
+                <Calendar className="w-5 h-5 text-gold" />
               </div>
               <div className="min-w-0">
-                <h4 className="text-sm font-semibold text-[#F4F5F7]">
+                <h4 className="text-sm font-semibold text-fg">
                   Volume e consistência
                 </h4>
-                <p className="text-xs text-[#9CA3AF] leading-relaxed mt-0.5">
+                <p className="text-xs text-muted leading-relaxed mt-0.5">
                   Veja a tonelagem acumulada e a frequência das suas semanas de
                   treino.
                 </p>
@@ -1402,18 +1402,18 @@ export function EvolutionView({
           <button
             type="button"
             onClick={() => onNavigateTab?.('ia')}
-            className="w-full h-12 bg-[#13151A] hover:bg-[#1A1D24] border border-white/[0.06] text-[#F4F5F7] font-medium text-sm rounded-xl flex items-center justify-center gap-2 transition-colors"
+            className="w-full h-12 bg-surface hover:bg-raised border border-white/[0.06] text-fg font-medium text-sm rounded-xl flex items-center justify-center gap-2 transition-colors"
           >
-            <BookOpen className="w-4 h-4 text-[#9CA3AF]" />
+            <BookOpen className="w-4 h-4 text-muted" />
             <span>Ver biblioteca de exercícios</span>
           </button>
 
           <button
             type="button"
             onClick={() => setSubView('measures')}
-            className="w-full h-12 bg-[#13151A] hover:bg-[#1A1D24] border border-white/[0.06] text-[#F4F5F7] font-medium text-sm rounded-xl flex items-center justify-center gap-2 transition-colors"
+            className="w-full h-12 bg-surface hover:bg-raised border border-white/[0.06] text-fg font-medium text-sm rounded-xl flex items-center justify-center gap-2 transition-colors"
           >
-            <Ruler className="w-4 h-4 text-[#D4AF37]" />
+            <Ruler className="w-4 h-4 text-gold" />
             <span>
               Medidas registradas ({realCheckins.length}{' '}
               {realCheckins.length === 1 ? 'registro real' : 'registros reais'})
@@ -1434,11 +1434,11 @@ export function EvolutionView({
     : allCompletedWorkouts.slice(0, 3);
 
   return (
-    <div className="flex flex-col w-full pb-8 space-y-5 text-[#F4F5F7]">
+    <div className="flex flex-col w-full pb-8 space-y-5 text-fg">
       {/* Header Section */}
       <header className="flex flex-col gap-1 pt-1">
         <div className="flex items-center justify-between gap-2">
-          <h1 className="text-[26px] leading-tight font-bold text-[#F4F5F7] tracking-tight">
+          <h1 className="text-[26px] leading-tight font-bold text-fg tracking-tight">
             Evolução
           </h1>
 
@@ -1446,22 +1446,22 @@ export function EvolutionView({
             <button
               type="button"
               onClick={() => setSubView('measures')}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1A1D24] hover:bg-[#222631] text-xs font-semibold text-[#F4F5F7] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-raised hover:bg-raised-2 text-xs font-semibold text-fg transition-colors"
             >
-              <Ruler className="w-3.5 h-3.5 text-[#D4AF37]" />
+              <Ruler className="w-3.5 h-3.5 text-gold" />
               <span>Medidas</span>
             </button>
             <button
               type="button"
               onClick={() => setSubView('history')}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1A1D24] hover:bg-[#222631] text-xs font-semibold text-[#D4AF37] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-raised hover:bg-raised-2 text-xs font-semibold text-gold transition-colors"
             >
               <History className="w-3.5 h-3.5" />
               <span>Histórico</span>
             </button>
           </div>
         </div>
-        <p className="text-sm text-[#9CA3AF]">
+        <p className="text-sm text-muted">
           Acompanhe seus treinos e seu desempenho.
         </p>
       </header>
@@ -1469,7 +1469,7 @@ export function EvolutionView({
       {/* Filtro de Período (7 dias | 30 dias | 90 dias | Tudo) */}
       <nav
         aria-label="Filtro de período"
-        className="bg-[#1A1D24] p-1 rounded-xl flex items-center justify-between gap-1"
+        className="bg-raised p-1 rounded-xl flex items-center justify-between gap-1"
       >
         {PERIOD_OPTIONS.map((opt) => {
           const isActive = period === opt.id;
@@ -1481,8 +1481,8 @@ export function EvolutionView({
               aria-pressed={isActive}
               className={`flex-1 py-1.5 text-center rounded-lg text-xs font-semibold transition-colors ${
                 isActive
-                  ? 'bg-[#D4AF37] text-[#08090C] shadow-sm'
-                  : 'text-[#9CA3AF] hover:text-[#F4F5F7]'
+                  ? 'bg-gold text-ink shadow-sm'
+                  : 'text-muted hover:text-fg'
               }`}
             >
               {opt.label}
@@ -1494,21 +1494,21 @@ export function EvolutionView({
       {/* Grid 2x2 de Indicadores Principais */}
       <section aria-label="Métricas principais" className="grid grid-cols-2 gap-3">
         {/* Card 1: Treinos realizados */}
-        <article className="bg-[#13151A] border border-white/[0.06] p-3.5 rounded-2xl flex flex-col justify-between">
+        <article className="bg-surface border border-white/[0.06] p-3.5 rounded-2xl flex flex-col justify-between">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-semibold text-[#9CA3AF] truncate">
+            <span className="text-xs font-semibold text-muted truncate">
               Treinos realizados
             </span>
-            <CheckCircle2 className="w-4 h-4 text-[#9CA3AF] shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-muted shrink-0" />
           </div>
           <div>
-            <div className="text-[26px] leading-tight font-extrabold text-[#F4F5F7] tracking-tight font-mono">
+            <div className="text-[26px] leading-tight font-extrabold text-fg tracking-tight font-mono">
               {overviewStats.sessionsCount}{' '}
-              <span className="text-xs font-sans font-normal text-[#9CA3AF]">
+              <span className="text-xs font-sans font-normal text-muted">
                 {overviewStats.sessionsCount === 1 ? 'sessão' : 'sessões'}
               </span>
             </div>
-            <div className="text-[11px] text-[#10B981] font-medium mt-1">
+            <div className="text-[11px] text-ok font-medium mt-1">
               {overviewStats.distinctTrainedDays}{' '}
               {overviewStats.distinctTrainedDays === 1
                 ? 'dia distinto treinado'
@@ -1518,18 +1518,18 @@ export function EvolutionView({
         </article>
 
         {/* Card 2: Tempo total de treinamento */}
-        <article className="bg-[#13151A] border border-white/[0.06] p-3.5 rounded-2xl flex flex-col justify-between">
+        <article className="bg-surface border border-white/[0.06] p-3.5 rounded-2xl flex flex-col justify-between">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-semibold text-[#9CA3AF] truncate">
+            <span className="text-xs font-semibold text-muted truncate">
               Tempo total
             </span>
-            <Clock className="w-4 h-4 text-[#9CA3AF] shrink-0" />
+            <Clock className="w-4 h-4 text-muted shrink-0" />
           </div>
           <div>
-            <div className="text-[26px] leading-tight font-extrabold text-[#F4F5F7] tracking-tight font-mono">
+            <div className="text-[26px] leading-tight font-extrabold text-fg tracking-tight font-mono">
               {overviewStats.durationFormatted.label}
             </div>
-            <div className="text-[11px] text-[#9CA3AF] mt-1">
+            <div className="text-[11px] text-muted mt-1">
               {overviewStats.sessionsCount > 0
                 ? `Média: ${overviewStats.avgDurationMin} min / treino`
                 : 'Sem sessões no período'}
@@ -1538,21 +1538,21 @@ export function EvolutionView({
         </article>
 
         {/* Card 3: Volume movimentado */}
-        <article className="bg-[#13151A] border border-white/[0.06] p-3.5 rounded-2xl flex flex-col justify-between">
+        <article className="bg-surface border border-white/[0.06] p-3.5 rounded-2xl flex flex-col justify-between">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-semibold text-[#9CA3AF] truncate">
+            <span className="text-xs font-semibold text-muted truncate">
               Volume movimentado
             </span>
-            <Dumbbell className="w-4 h-4 text-[#9CA3AF] shrink-0" />
+            <Dumbbell className="w-4 h-4 text-muted shrink-0" />
           </div>
           <div>
-            <div className="text-[26px] leading-tight font-extrabold text-[#F4F5F7] tracking-tight font-mono">
+            <div className="text-[26px] leading-tight font-extrabold text-fg tracking-tight font-mono">
               {overviewStats.volumeFormatted.value}{' '}
-              <span className="text-xs font-sans font-normal text-[#9CA3AF]">
+              <span className="text-xs font-sans font-normal text-muted">
                 {overviewStats.volumeFormatted.unit}
               </span>
             </div>
-            <div className="text-[11px] text-[#9CA3AF] mt-1">
+            <div className="text-[11px] text-muted mt-1">
               {overviewStats.volumeFormatted.unit === 'ton'
                 ? `${overviewStats.volumeFormatted.exactKgLabel} · ${overviewStats.totalCompletedSets} séries`
                 : `${overviewStats.totalCompletedSets} séries concluídas`}
@@ -1561,21 +1561,21 @@ export function EvolutionView({
         </article>
 
         {/* Card 4: Frequência de treinamento */}
-        <article className="bg-[#13151A] border border-white/[0.06] p-3.5 rounded-2xl flex flex-col justify-between">
+        <article className="bg-surface border border-white/[0.06] p-3.5 rounded-2xl flex flex-col justify-between">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-semibold text-[#9CA3AF] truncate">
+            <span className="text-xs font-semibold text-muted truncate">
               Frequência
             </span>
-            <Calendar className="w-4 h-4 text-[#9CA3AF] shrink-0" />
+            <Calendar className="w-4 h-4 text-muted shrink-0" />
           </div>
           <div>
-            <div className="text-[26px] leading-tight font-extrabold text-[#F4F5F7] tracking-tight font-mono">
+            <div className="text-[26px] leading-tight font-extrabold text-fg tracking-tight font-mono">
               {overviewStats.weeklyFrequency.toLocaleString('pt-BR')}
-              <span className="text-xs font-sans font-normal text-[#9CA3AF]">
+              <span className="text-xs font-sans font-normal text-muted">
                 x/sem
               </span>
             </div>
-            <div className="text-[11px] text-[#9CA3AF] mt-1">
+            <div className="text-[11px] text-muted mt-1">
               Meta: {overviewStats.targetWeeklyDays}x por semana
             </div>
           </div>
@@ -1592,14 +1592,14 @@ export function EvolutionView({
       {/* Seção: Seus Exercícios */}
       <section aria-labelledby="exercises-title" className="flex flex-col gap-3">
         <div className="flex items-center justify-between">
-          <h2 id="exercises-title" className="text-lg font-bold text-[#F4F5F7]">
+          <h2 id="exercises-title" className="text-lg font-bold text-fg">
             Seus exercícios
           </h2>
           {registeredExercises.length > 4 && (
             <button
               type="button"
               onClick={() => setShowAllExercisesInOverview((prev) => !prev)}
-              className="text-xs font-semibold text-[#D4AF37] hover:underline flex items-center gap-0.5"
+              className="text-xs font-semibold text-gold hover:underline flex items-center gap-0.5"
             >
               <span>
                 {showAllExercisesInOverview
@@ -1612,7 +1612,7 @@ export function EvolutionView({
         </div>
 
         {registeredExercises.length === 0 ? (
-          <div className="bg-[#13151A] border border-white/[0.06] rounded-2xl p-4 text-xs text-[#9CA3AF]">
+          <div className="bg-surface border border-white/[0.06] rounded-2xl p-4 text-xs text-muted">
             Nenhum exercício com carga registrada nas sessões concluídas.
           </div>
         ) : (
@@ -1622,22 +1622,22 @@ export function EvolutionView({
                 key={ex.exerciseId}
                 type="button"
                 onClick={() => handleOpenExerciseEvolution(ex.exerciseId)}
-                className="w-full bg-[#13151A] hover:bg-[#1A1D24] border border-white/[0.06] p-3.5 rounded-2xl flex items-center justify-between text-left transition-colors active:scale-[0.99]"
+                className="w-full bg-surface hover:bg-raised border border-white/[0.06] p-3.5 rounded-2xl flex items-center justify-between text-left transition-colors active:scale-[0.99]"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-10 h-10 rounded-xl bg-[#1A1D24] flex items-center justify-center shrink-0">
-                    <Dumbbell className="w-5 h-5 text-[#D4AF37]" />
+                  <div className="w-10 h-10 rounded-xl bg-raised flex items-center justify-center shrink-0">
+                    <Dumbbell className="w-5 h-5 text-gold" />
                   </div>
                   <div className="flex flex-col min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="font-semibold text-[15px] text-[#F4F5F7] truncate">
+                      <span className="font-semibold text-[15px] text-fg truncate">
                         {ex.name}
                       </span>
-                      <span className="text-[11px] text-[#9CA3AF] shrink-0">
+                      <span className="text-[11px] text-muted shrink-0">
                         · {ex.groupLabel}
                       </span>
                     </div>
-                    <span className="text-xs text-[#9CA3AF] mt-0.5">
+                    <span className="text-xs text-muted mt-0.5">
                       {ex.sessionsCount > 0
                         ? `Maior carga histórica · ${ex.sessionsCount} ${
                             ex.sessionsCount === 1 ? 'sessão' : 'sessões'
@@ -1648,13 +1648,13 @@ export function EvolutionView({
                 </div>
 
                 <div className="flex flex-col items-end shrink-0 pl-2">
-                  <span className="font-mono text-[15px] font-bold text-[#F4F5F7]">
+                  <span className="font-mono text-[15px] font-bold text-fg">
                     {ex.maxWeight.toLocaleString('pt-BR')} kg
                   </span>
                   {ex.weightDeltaKg !== null && ex.weightDeltaKg !== 0 ? (
                     <span
                       className={`font-mono text-[11px] font-semibold ${
-                        ex.weightDeltaKg > 0 ? 'text-[#10B981]' : 'text-[#9CA3AF]'
+                        ex.weightDeltaKg > 0 ? 'text-ok' : 'text-muted'
                       }`}
                     >
                       {ex.weightDeltaKg > 0
@@ -1662,7 +1662,7 @@ export function EvolutionView({
                         : `${ex.weightDeltaKg.toLocaleString('pt-BR')} kg`}
                     </span>
                   ) : (
-                    <span className="text-[11px] text-[#9CA3AF]">
+                    <span className="text-[11px] text-muted">
                       Última: {ex.lastWeight.toLocaleString('pt-BR')} kg
                     </span>
                   )}
@@ -1676,13 +1676,13 @@ export function EvolutionView({
       {/* Seção: Histórico Recente */}
       <section aria-labelledby="history-title" className="flex flex-col gap-3">
         <div className="flex items-center justify-between">
-          <h2 id="history-title" className="text-lg font-bold text-[#F4F5F7]">
+          <h2 id="history-title" className="text-lg font-bold text-fg">
             Histórico recente
           </h2>
           <button
             type="button"
             onClick={() => setSubView('history')}
-            className="text-xs font-semibold text-[#D4AF37] hover:underline flex items-center gap-0.5"
+            className="text-xs font-semibold text-gold hover:underline flex items-center gap-0.5"
           >
             <span>Ver completo</span>
             <ChevronRight className="w-4 h-4" />
@@ -1699,26 +1699,26 @@ export function EvolutionView({
                 key={wk.sessionId || wk.id}
                 type="button"
                 onClick={() => setInspectedWorkout(wk)}
-                className="w-full bg-[#13151A] hover:bg-[#1A1D24] border border-white/[0.06] p-4 rounded-2xl flex items-center justify-between text-left transition-colors"
+                className="w-full bg-surface hover:bg-raised border border-white/[0.06] p-4 rounded-2xl flex items-center justify-between text-left transition-colors"
               >
                 <div className="flex flex-col min-w-0 pr-3">
-                  <span className="font-semibold text-[16px] text-[#F4F5F7] truncate">
+                  <span className="font-semibold text-[16px] text-fg truncate">
                     {cleanDisplayText(wk.title)}
                   </span>
-                  <div className="flex items-center flex-wrap gap-x-2 gap-y-0.5 text-xs text-[#9CA3AF] mt-1">
+                  <div className="flex items-center flex-wrap gap-x-2 gap-y-0.5 text-xs text-muted mt-1">
                     <span>{friendlyDate}</span>
                     <span>•</span>
                     <span className="font-mono">{duration.label}</span>
                     <span>•</span>
                     <span className="font-mono">{wk.completedSets} séries</span>
                     <span>•</span>
-                    <span className="font-mono text-[#F4F5F7] font-semibold">
+                    <span className="font-mono text-fg font-semibold">
                       {(wk.tonnage || 0).toLocaleString('pt-BR')} kg
                     </span>
                   </div>
                 </div>
 
-                <div className="w-8 h-8 rounded-full bg-[#1A1D24] flex items-center justify-center shrink-0 text-[#9CA3AF]">
+                <div className="w-8 h-8 rounded-full bg-raised flex items-center justify-center shrink-0 text-muted">
                   <ChevronRight className="w-4 h-4" />
                 </div>
               </button>
@@ -1730,20 +1730,20 @@ export function EvolutionView({
       {/* Seção Secundária: Medidas Registradas (Check-ins Biométricos Preservados) */}
       <section
         aria-labelledby="measures-card-title"
-        className="bg-[#13151A] border border-white/[0.06] rounded-2xl p-4 flex items-center justify-between gap-3"
+        className="bg-surface border border-white/[0.06] rounded-2xl p-4 flex items-center justify-between gap-3"
       >
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-10 h-10 rounded-xl bg-[#1A1D24] flex items-center justify-center shrink-0">
-            <Ruler className="w-5 h-5 text-[#D4AF37]" />
+          <div className="w-10 h-10 rounded-xl bg-raised flex items-center justify-center shrink-0">
+            <Ruler className="w-5 h-5 text-gold" />
           </div>
           <div className="min-w-0">
             <h3
               id="measures-card-title"
-              className="text-sm font-semibold text-[#F4F5F7]"
+              className="text-sm font-semibold text-fg"
             >
               Medidas registradas
             </h3>
-            <p className="text-xs text-[#9CA3AF] truncate">
+            <p className="text-xs text-muted truncate">
               {realCheckins.length}{' '}
               {realCheckins.length === 1
                 ? 'check-in real salvo'
@@ -1758,7 +1758,7 @@ export function EvolutionView({
         <button
           type="button"
           onClick={() => setSubView('measures')}
-          className="px-3.5 py-2 rounded-xl bg-[#1A1D24] hover:bg-[#242832] text-xs font-semibold text-[#D4AF37] shrink-0 transition-colors"
+          className="px-3.5 py-2 rounded-xl bg-raised hover:bg-raised-2 text-xs font-semibold text-gold shrink-0 transition-colors"
         >
           Gerenciar
         </button>

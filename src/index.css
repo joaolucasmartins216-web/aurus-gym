@@ -1,49 +1,67 @@
 @import "tailwindcss";
 
+/* ============================================================================
+   AURUS — Sistema visual "Ônix & Ouro"
+   Paleta central: mude aqui e o app inteiro acompanha (classes bg-ink, text-gold...).
+   ============================================================================ */
 @theme {
   --font-sans: 'Manrope Variable', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+
+  /* Pretos quentes (fundo → superfícies elevadas) */
+  --color-ink: #080807;
+  --color-ink-2: #0C0B0A;
+  --color-surface: #121110;
+  --color-surface-2: #0F0E0D;
+  --color-raised: #1A1816;
+  --color-raised-2: #24211D;
+
+  /* Ouro champanhe */
+  --color-gold: #C9A961;
+  --color-gold-bright: #E6CC8A;
+  --color-gold-deep: #8E7238;
+
+  /* Texto */
+  --color-fg: #F3EEE4;
+  --color-muted: #9A9286;
+  --color-subtle: #6B655C;
+
+  /* Estados (tons sóbrios para combinar com o ouro) */
+  --color-ok: #5FB38A;
+  --color-warn: #D9A441;
+  --color-bad: #D9655B;
 }
 
 @layer base {
   :root {
-    --bg-app: #08090C;
-    --surface-lowest: #0D0E12;
-    --surface-base: #13151A;
-    --surface-elevated: #1A1D24;
-    --surface-border: #242832;
-    --brand-gold: #D4AF37;
-    --brand-gold-hover: #E5C158;
-    --brand-gold-muted: rgba(212, 175, 55, 0.15);
-    --text-primary: #F4F5F7;
-    --text-secondary: #9CA3AF;
-    --text-muted: #6B7280;
-    --status-success: #10B981;
-    --status-warning: #F59E0B;
-    --status-danger: #EF4444;
-
-    /* Compatibilidade retroativa */
-    --aurus-bg-base: #08090C;
-    --aurus-bg-subtle: #0D0E12;
-    --aurus-surface-card: #13151A;
-    --aurus-surface-elevated: #1A1D24;
-    --aurus-gold: #D4AF37;
-    --aurus-gold-light: #E5C158;
-    --aurus-text-primary: #F4F5F7;
-    --aurus-text-secondary: #9CA3AF;
-    --aurus-green: #10B981;
-    --aurus-border-hairline: rgba(255, 255, 255, 0.06);
-    --aurus-border-gold: rgba(212, 175, 55, 0.25);
+    /* Compatibilidade com estilos antigos que usam var(--...) */
+    --bg-app: var(--color-ink);
+    --surface-base: var(--color-surface);
+    --surface-elevated: var(--color-raised);
+    --brand-gold: var(--color-gold);
+    --text-primary: var(--color-fg);
+    --text-secondary: var(--color-muted);
+    --lux-hairline: rgba(230, 204, 138, 0.09);
+    --lux-hairline-strong: rgba(230, 204, 138, 0.22);
+    --lux-gold-gradient: linear-gradient(135deg, #F1DCA3 0%, #C9A961 42%, #A3843F 78%, #D9BF7A 100%);
   }
 
   html,
   body {
-    background-color: var(--bg-app);
-    color: var(--text-primary);
-    font-family: 'Manrope Variable', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--color-ink);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
     overflow-x: hidden;
     -webkit-tap-highlight-color: transparent;
     text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    /* Brilho dourado muito sutil no topo, como luz de vitrine */
+    background-image: radial-gradient(120% 60% at 50% -10%, rgba(201, 169, 97, 0.07), transparent 60%);
+    background-attachment: fixed;
   }
 
   button,
@@ -53,10 +71,76 @@
   textarea {
     touch-action: manipulation;
   }
+
+  ::selection {
+    background: rgba(201, 169, 97, 0.3);
+    color: var(--color-fg);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Componentes de marca
+   --------------------------------------------------------------------------- */
+
+/* Título serifado de destaque */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: lining-nums;
+}
+
+/* Texto em ouro com brilho metálico */
+.text-gold-gradient {
+  background: var(--lux-gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Botão principal em ouro escovado */
+.btn-gold {
+  background: var(--lux-gold-gradient);
+  color: #14110B;
+  box-shadow: 0 8px 24px -10px rgba(201, 169, 97, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.btn-gold:active {
+  transform: scale(0.98);
+}
+
+/* Cartão de luxo: superfície quente, filete dourado e luz interna no topo */
+.lux-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 40%), var(--color-surface);
+  border: 1px solid var(--lux-hairline);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 18px 40px -28px rgba(0, 0, 0, 0.9);
+}
+
+.lux-card-gold {
+  background:
+    radial-gradient(140% 90% at 100% 0%, rgba(201, 169, 97, 0.12), transparent 55%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 40%),
+    var(--color-surface);
+  border: 1px solid var(--lux-hairline-strong);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 24px 50px -30px rgba(201, 169, 97, 0.35);
+}
+
+/* Filete fino dourado (divisores) */
+.hairline-gold {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201, 169, 97, 0.45), transparent);
+}
+
+/* Rótulo pequeno em versalete espaçado */
+.eyebrow {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-muted);
 }
 
 .font-mono-tech {
-  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum";
 }
@@ -67,7 +151,24 @@
 }
 
 .card-border {
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--lux-hairline);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-rise {
+    animation: lux-rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+
+@keyframes lux-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* Safe area utilities for mobile notched/home-indicator screens */

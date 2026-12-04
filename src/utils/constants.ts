@@ -49,7 +49,7 @@ export const AI_REFORMULATION_PRESETS = [
 ];
 
 export const DEFAULT_PROFILE: UserProfile = {
-  nome: 'JOÃO',
+  nome: 'Atleta',
   experiencia: 'Intermediário',
   diasSemana: 6,
   diasSelecionados: ['seg', 'ter', 'qua', 'qui', 'sex', 'sab'],

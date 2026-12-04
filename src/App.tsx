@@ -1555,7 +1555,7 @@ export default function App() {
 
   return (
     <div
-      className={`min-h-screen bg-[#08090C] text-[#F4F5F7] font-sans flex selection:bg-[#D4AF37]/30 selection:text-amber-200 overflow-x-hidden ${
+      className={`min-h-screen bg-ink text-fg font-sans flex selection:bg-gold/30 selection:text-amber-200 overflow-x-hidden ${
         preferences.enhancedContrast ? 'contrast-125' : ''
       } ${preferences.textScale === 'large' ? 'text-[17px]' : ''} ${
         preferences.reducedMotion ? ' motion-reduce:transition-none' : ''
@@ -1570,10 +1570,10 @@ export default function App() {
                 ? 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200'
                 : notification.type === 'rose'
                 ? 'bg-rose-950/95 border-rose-500/50 text-rose-200'
-                : 'bg-[#13151A]/95 border-[#D4AF37]/50 text-amber-200'
+                : 'bg-surface/95 border-gold/50 text-amber-200'
             }`}
           >
-            <Sparkles className="w-5 h-5 shrink-0 text-[#D4AF37]" />
+            <Sparkles className="w-5 h-5 shrink-0 text-gold" />
             <span className="text-sm font-semibold">{notification.message}</span>
           </div>
         </div>
@@ -1598,7 +1598,7 @@ export default function App() {
 
       {/* REST TIMER FINISHED ALERT BANNER */}
       {timerFinishedAlert && (
-        <div className="fixed inset-x-0 top-0 z-50 bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-slate-950 px-4 py-3 shadow-2xl flex items-center justify-between">
+        <div className="fixed inset-x-0 top-0 z-50 bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-stone-950 px-4 py-3 shadow-2xl flex items-center justify-between">
           <div className="flex items-center gap-3 mx-auto">
             <Flame className="w-6 h-6 animate-pulse" />
             <span className="font-black tracking-wide text-xs sm:text-sm uppercase">
@@ -1606,7 +1606,7 @@ export default function App() {
             </span>
             <button
               onClick={() => setTimerFinishedAlert(false)}
-              className="ml-3 px-3 py-1 bg-slate-950 text-amber-400 rounded-lg text-xs font-bold hover:bg-slate-900 transition"
+              className="ml-3 px-3 py-1 bg-stone-950 text-amber-400 rounded-lg text-xs font-bold hover:bg-stone-900 transition"
             >
               PRONTO
             </button>
@@ -1703,7 +1703,7 @@ export default function App() {
       )}
 
       {/* MAIN CONTENT AREA */}
-      <div className="flex-1 flex flex-col min-w-0 bg-[#08090C] text-[#F4F5F7]">
+      <div className="flex-1 flex flex-col min-w-0 bg-ink text-fg">
         <Header
           activeTab={activeTab}
           setActiveTab={(tab) => {

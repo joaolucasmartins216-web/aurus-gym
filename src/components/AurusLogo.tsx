@@ -16,7 +16,7 @@ export function AurusLogo({ size = 'md', className = '' }: AurusLogoProps) {
 
   return (
     <div
-      className={`${dimensions} bg-[#14161B] border border-[#D4AF37]/35 flex items-center justify-center shrink-0 shadow-[0_0_14px_rgba(212,175,55,0.12)] ${className}`}
+      className={`${dimensions} bg-[#14161B] border border-gold/35 flex items-center justify-center shrink-0 shadow-[0_0_14px_rgba(201, 169, 97,0.12)] ${className}`}
       aria-hidden="true"
     >
       <svg
@@ -28,14 +28,14 @@ export function AurusLogo({ size = 'md', className = '' }: AurusLogoProps) {
         {/* Moldura hexagonal sutil */}
         <path
           d="M18 3L31 10.5V25.5L18 33L5 25.5V10.5L18 3Z"
-          stroke="#D4AF37"
+          stroke="#C9A961"
           strokeOpacity="0.35"
           strokeWidth="1.4"
         />
         {/* Monograma 'A' geométrico estilizado com barra de haltere */}
         <path
           d="M18 8.5L25.5 26H22.2L20.6 22H15.4L13.8 26H10.5L18 8.5ZM19.4 18.8L18 14.9L16.6 18.8H19.4Z"
-          fill="#D4AF37"
+          fill="#C9A961"
         />
         {/* Eixo central Φ / Haltere */}
         <rect x="8.5" y="17.2" width="3" height="1.8" rx="0.9" fill="#E6C76A" />

@@ -32,13 +32,13 @@ export function BottomNav({
     },
     {
       id: 'evolucao',
-      matchIds: ['evolucao'],
+      matchIds: ['evolucao', 'scanner'],
       label: 'Evolução',
       icon: TrendingUp
     },
     {
       id: 'ia',
-      matchIds: ['ia', 'exercicios', 'scanner'],
+      matchIds: ['ia', 'exercicios'],
       label: 'Exercícios',
       icon: BookOpen
     },
@@ -53,8 +53,9 @@ export function BottomNav({
   return (
     <nav
       aria-label="Navegação principal"
-      className="fixed bottom-0 inset-x-0 z-40 lg:hidden pb-safe bg-[#08090C]/95 backdrop-blur-xl border-t border-white/[0.06]"
+      className="fixed bottom-0 inset-x-0 z-40 lg:hidden pb-safe bg-ink/95 backdrop-blur-xl"
     >
+      <div className="hairline-gold" aria-hidden="true" />
       <div className="h-16 max-w-md mx-auto px-2 flex items-center justify-around">
         {items.map((item) => {
           const Icon = item.icon;
@@ -66,23 +67,29 @@ export function BottomNav({
               type="button"
               aria-current={isActive ? 'page' : undefined}
               onClick={() => setActiveTab(item.id)}
-              className={`flex flex-col items-center justify-center min-w-[56px] min-h-[48px] gap-1 transition-colors select-none cursor-pointer ${
+              className={`relative flex flex-col items-center justify-center min-w-[56px] min-h-[48px] gap-1 transition-colors select-none cursor-pointer ${
                 isActive
-                  ? 'text-[#D4AF37]'
-                  : 'text-[#9CA3AF] hover:text-[#F4F5F7] active:text-[#D4AF37]'
+                  ? 'text-gold'
+                  : 'text-muted hover:text-fg active:text-gold'
               }`}
             >
+              {isActive && (
+                <span
+                  aria-hidden="true"
+                  className="absolute -top-[9px] left-1/2 -translate-x-1/2 w-6 h-[2px] rounded-full bg-gold shadow-[0_0_10px_rgba(201,169,97,0.8)]"
+                />
+              )}
               <Icon
                 className={`w-[22px] h-[22px] transition-transform ${
                   isActive
-                    ? 'text-[#D4AF37] stroke-[2.3]'
-                    : 'text-[#9CA3AF] stroke-[1.9]'
+                    ? 'text-gold stroke-[2.3]'
+                    : 'text-muted stroke-[1.9]'
                 }`}
               />
 
               <span
                 className={`text-[11px] tracking-wide leading-none ${
-                  isActive ? 'font-bold text-[#D4AF37]' : 'font-medium text-[#9CA3AF]'
+                  isActive ? 'font-bold text-gold' : 'font-medium text-muted'
                 }`}
               >
                 {item.label}

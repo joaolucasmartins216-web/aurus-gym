@@ -73,7 +73,7 @@ export function OnboardingFlowModal({
   const [step, setStep] = useState<OnboardingStep>(1);
 
   // Step 3: Seu Perfil
-  const [nome, setNome] = useState(initialProfile.nome || 'João');
+  const [nome, setNome] = useState(initialProfile.nome || '');
   const [experiencia, setExperiencia] = useState<UserProfile['experiencia']>(
     initialProfile.experiencia || 'Intermediário'
   );
@@ -176,7 +176,7 @@ export function OnboardingFlowModal({
       role="dialog"
       aria-modal="true"
       aria-label="Configuração inicial AURUS GYM"
-      className="fixed inset-0 z-50 bg-[#08090C] text-[#F4F5F7] flex flex-col justify-between overflow-y-auto"
+      className="fixed inset-0 z-50 bg-ink text-fg flex flex-col justify-between overflow-y-auto"
     >
       {/* Top Progress Header */}
       <header className="w-full max-w-md mx-auto px-5 pt-5 pb-3 flex items-center justify-between gap-3">
@@ -189,14 +189,14 @@ export function OnboardingFlowModal({
                 setStep((prev) => Math.max(1, prev - 1) as OnboardingStep);
               }}
               aria-label="Voltar etapa anterior"
-              className="w-9 h-9 rounded-xl bg-[#13151A] border border-white/[0.08] flex items-center justify-center text-[#F4F5F7] hover:bg-[#1A1D24] cursor-pointer"
+              className="w-9 h-9 rounded-xl bg-surface border border-white/[0.08] flex items-center justify-center text-fg hover:bg-raised cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
           ) : (
             <AurusLogo size="sm" />
           )}
-          <span className="text-xs font-bold tracking-wider uppercase text-[#D4AF37]">
+          <span className="text-xs font-bold tracking-wider uppercase text-gold">
             Etapa {step} de 5
           </span>
         </div>
@@ -207,7 +207,7 @@ export function OnboardingFlowModal({
             <span
               key={idx}
               className={`h-1.5 flex-1 rounded-full transition-colors ${
-                idx <= step ? 'bg-[#D4AF37]' : 'bg-[#1A1D24]'
+                idx <= step ? 'bg-gold' : 'bg-raised'
               }`}
             />
           ))}
@@ -217,7 +217,7 @@ export function OnboardingFlowModal({
           type="button"
           onClick={onCloseOrSkip}
           aria-label="Pular configuração inicial"
-          className="text-xs font-semibold text-[#9CA3AF] hover:text-[#F4F5F7] inline-flex items-center gap-1 cursor-pointer"
+          className="text-xs font-semibold text-muted hover:text-fg inline-flex items-center gap-1 cursor-pointer"
         >
           <span>Pular</span>
           <X className="w-4 h-4" />
@@ -231,41 +231,41 @@ export function OnboardingFlowModal({
         {/* ================================================================ */}
         {step === 1 && (
           <div className="text-center space-y-6 py-6">
-            <div className="relative mx-auto w-24 h-24 rounded-3xl bg-[#13151A] border border-[#D4AF37]/40 flex items-center justify-center shadow-[0_0_50px_rgba(212,175,55,0.18)]">
+            <div className="relative mx-auto w-24 h-24 rounded-3xl bg-surface border border-gold/40 flex items-center justify-center shadow-[0_0_50px_rgba(201, 169, 97,0.18)]">
               <AurusLogo size="lg" />
             </div>
 
             <div className="space-y-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1A1D24] border border-[#D4AF37]/30 text-[11px] font-bold uppercase tracking-widest text-[#D4AF37]">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-raised border border-gold/30 text-[11px] font-bold uppercase tracking-widest text-gold">
                 <Sparkles className="w-3.5 h-3.5" />
                 Performance Precision
               </span>
-              <h1 className="text-3xl font-extrabold tracking-tight text-[#F4F5F7]">
-                AURUS <span className="text-[#D4AF37]">GYM</span>
+              <h1 className="text-3xl font-extrabold tracking-tight text-fg">
+                AURUS <span className="text-gold">GYM</span>
               </h1>
-              <p className="text-sm text-[#9CA3AF] max-w-xs mx-auto leading-relaxed">
+              <p className="text-sm text-muted max-w-xs mx-auto leading-relaxed">
                 Arquitetura de alta performance para acompanhamento de treinos, progressão de cargas e simetria corporal.
               </p>
             </div>
 
             <div className="grid grid-cols-3 gap-2.5 pt-2">
-              <div className="p-3 rounded-2xl bg-[#13151A] border border-white/[0.06]">
-                <div className="font-mono text-sm font-extrabold text-[#D4AF37]">
+              <div className="p-3 rounded-2xl bg-surface border border-white/[0.06]">
+                <div className="font-mono text-sm font-extrabold text-gold">
                   Arena
                 </div>
-                <div className="text-[11px] text-[#9CA3AF] mt-0.5">Séries & Timer</div>
+                <div className="text-[11px] text-muted mt-0.5">Séries & Timer</div>
               </div>
-              <div className="p-3 rounded-2xl bg-[#13151A] border border-white/[0.06]">
-                <div className="font-mono text-sm font-extrabold text-[#F4F5F7]">
+              <div className="p-3 rounded-2xl bg-surface border border-white/[0.06]">
+                <div className="font-mono text-sm font-extrabold text-fg">
                   Evolução
                 </div>
-                <div className="text-[11px] text-[#9CA3AF] mt-0.5">PRs & Volume</div>
+                <div className="text-[11px] text-muted mt-0.5">PRs & Volume</div>
               </div>
-              <div className="p-3 rounded-2xl bg-[#13151A] border border-white/[0.06]">
-                <div className="font-mono text-sm font-extrabold text-[#10B981]">
+              <div className="p-3 rounded-2xl bg-surface border border-white/[0.06]">
+                <div className="font-mono text-sm font-extrabold text-ok">
                   3D & IA
                 </div>
-                <div className="text-[11px] text-[#9CA3AF] mt-0.5">Simetria Áurea</div>
+                <div className="text-[11px] text-muted mt-0.5">Simetria Áurea</div>
               </div>
             </div>
 
@@ -273,7 +273,7 @@ export function OnboardingFlowModal({
               <button
                 type="button"
                 onClick={() => setStep(2)}
-                className="w-full h-12 rounded-xl bg-[#D4AF37] hover:bg-[#e0bc42] text-[#08090C] font-bold text-sm inline-flex items-center justify-center gap-2 shadow-lg cursor-pointer"
+                className="w-full h-12 rounded-xl bg-gold hover:bg-gold-bright text-ink font-bold text-sm inline-flex items-center justify-center gap-2 shadow-lg cursor-pointer"
               >
                 <span>Começar configuração</span>
                 <ArrowRight className="w-4 h-4 stroke-[2.5]" />
@@ -288,55 +288,55 @@ export function OnboardingFlowModal({
         {step === 2 && (
           <div className="space-y-5 py-2">
             <div className="space-y-1.5">
-              <span className="text-[11px] font-bold uppercase tracking-widest text-[#D4AF37]">
+              <span className="text-[11px] font-bold uppercase tracking-widest text-gold">
                 BOAS-VINDAS AO AURUS GYM
               </span>
-              <h1 className="text-2xl font-extrabold text-[#F4F5F7] tracking-tight">
+              <h1 className="text-2xl font-extrabold text-fg tracking-tight">
                 Tudo para sua evolução na musculação
               </h1>
-              <p className="text-xs text-[#9CA3AF] leading-relaxed">
+              <p className="text-xs text-muted leading-relaxed">
                 Em menos de 1 minuto vamos ajustar sua rotina semanal. Você não precisa preencher medidas corporais detalhadas agora para começar a treinar.
               </p>
             </div>
 
             <div className="space-y-2.5">
-              <div className="p-3.5 rounded-2xl bg-[#13151A] border border-white/[0.06] flex items-start gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#1A1D24] text-[#D4AF37] flex items-center justify-center shrink-0">
+              <div className="p-3.5 rounded-2xl bg-surface border border-white/[0.06] flex items-start gap-3">
+                <div className="w-10 h-10 rounded-xl bg-raised text-gold flex items-center justify-center shrink-0">
                   <Dumbbell className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="text-sm font-bold text-[#F4F5F7]">
+                  <h2 className="text-sm font-bold text-fg">
                     Arena de Execução e Cronômetros
                   </h2>
-                  <p className="text-xs text-[#9CA3AF] mt-0.5">
+                  <p className="text-xs text-muted mt-0.5">
                     Registre cargas, repetições e acompanhe o descanso mesmo se minimizar o aplicativo.
                   </p>
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-[#13151A] border border-white/[0.06] flex items-start gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#1A1D24] text-[#D4AF37] flex items-center justify-center shrink-0">
+              <div className="p-3.5 rounded-2xl bg-surface border border-white/[0.06] flex items-start gap-3">
+                <div className="w-10 h-10 rounded-xl bg-raised text-gold flex items-center justify-center shrink-0">
                   <TrendingUp className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="text-sm font-bold text-[#F4F5F7]">
+                  <h2 className="text-sm font-bold text-fg">
                     Gráficos Reais de Evolução e PRs
                   </h2>
-                  <p className="text-xs text-[#9CA3AF] mt-0.5">
+                  <p className="text-xs text-muted mt-0.5">
                     Histórico fiel baseado exclusivamente nas séries que você concluir.
                   </p>
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-[#13151A] border border-white/[0.06] flex items-start gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#1A1D24] text-[#D4AF37] flex items-center justify-center shrink-0">
+              <div className="p-3.5 rounded-2xl bg-surface border border-white/[0.06] flex items-start gap-3">
+                <div className="w-10 h-10 rounded-xl bg-raised text-gold flex items-center justify-center shrink-0">
                   <Eye className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="text-sm font-bold text-[#F4F5F7]">
+                  <h2 className="text-sm font-bold text-fg">
                     Scanner 3D & Coach IA
                   </h2>
-                  <p className="text-xs text-[#9CA3AF] mt-0.5">
+                  <p className="text-xs text-muted mt-0.5">
                     Mapeamento anatômico interativo e ajustes inteligentes na sua rotina.
                   </p>
                 </div>
@@ -346,7 +346,7 @@ export function OnboardingFlowModal({
             <button
               type="button"
               onClick={() => setStep(3)}
-              className="w-full h-12 rounded-xl bg-[#D4AF37] hover:bg-[#e0bc42] text-[#08090C] font-bold text-sm inline-flex items-center justify-center gap-2 shadow-lg cursor-pointer"
+              className="w-full h-12 rounded-xl bg-gold hover:bg-gold-bright text-ink font-bold text-sm inline-flex items-center justify-center gap-2 shadow-lg cursor-pointer"
             >
               <span>Configurar meu perfil</span>
               <ArrowRight className="w-4 h-4 stroke-[2.5]" />
@@ -360,13 +360,13 @@ export function OnboardingFlowModal({
         {step === 3 && (
           <div className="space-y-5 py-2">
             <div className="space-y-1">
-              <span className="text-[11px] font-bold uppercase tracking-widest text-[#D4AF37]">
+              <span className="text-[11px] font-bold uppercase tracking-widest text-gold">
                 PASSO 1 • IDENTIFICAÇÃO
               </span>
-              <h1 className="text-2xl font-extrabold text-[#F4F5F7] tracking-tight">
+              <h1 className="text-2xl font-extrabold text-fg tracking-tight">
                 Seu Perfil
               </h1>
-              <p className="text-xs text-[#9CA3AF]">
+              <p className="text-xs text-muted">
                 Como devemos chamar você e qual seu foco atual de treinamento?
               </p>
             </div>
@@ -382,7 +382,7 @@ export function OnboardingFlowModal({
                 <div className="col-span-2 space-y-1.5">
                   <label
                     htmlFor="onboarding-name-input"
-                    className="block text-[11px] font-bold uppercase tracking-wider text-[#9CA3AF]"
+                    className="block text-[11px] font-bold uppercase tracking-wider text-muted"
                   >
                     Seu Nome
                   </label>
@@ -395,14 +395,14 @@ export function OnboardingFlowModal({
                       if (validationError) setValidationError(null);
                     }}
                     placeholder="Ex.: João"
-                    className="w-full h-11 bg-[#13151A] border border-white/[0.08] focus:border-[#D4AF37] rounded-xl px-3.5 text-sm font-bold text-[#F4F5F7] focus:outline-none"
+                    className="w-full h-11 bg-surface border border-white/[0.08] focus:border-gold rounded-xl px-3.5 text-sm font-bold text-fg focus:outline-none"
                   />
                 </div>
 
                 <div className="space-y-1.5">
                   <label
                     htmlFor="onboarding-weight-input"
-                    className="block text-[11px] font-bold uppercase tracking-wider text-[#9CA3AF]"
+                    className="block text-[11px] font-bold uppercase tracking-wider text-muted"
                   >
                     Peso (kg)
                   </label>
@@ -412,14 +412,14 @@ export function OnboardingFlowModal({
                     step="0.5"
                     value={pesoOpcional}
                     onChange={(e) => setPesoOpcional(e.target.value)}
-                    className="w-full h-11 bg-[#13151A] border border-white/[0.08] focus:border-[#D4AF37] rounded-xl px-3 font-mono text-sm font-bold text-[#F4F5F7] focus:outline-none"
+                    className="w-full h-11 bg-surface border border-white/[0.08] focus:border-gold rounded-xl px-3 font-mono text-sm font-bold text-fg focus:outline-none"
                   />
                 </div>
               </div>
 
               {/* Nível de Experiência */}
               <div className="space-y-1.5">
-                <span className="block text-[11px] font-bold uppercase tracking-wider text-[#9CA3AF]">
+                <span className="block text-[11px] font-bold uppercase tracking-wider text-muted">
                   Experiência na Musculação
                 </span>
                 <div className="grid grid-cols-3 gap-2">
@@ -430,8 +430,8 @@ export function OnboardingFlowModal({
                       onClick={() => setExperiencia(lvl)}
                       className={`h-11 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
                         experiencia === lvl
-                          ? 'bg-[#D4AF37] border-[#D4AF37] text-[#08090C]'
-                          : 'bg-[#13151A] border-white/[0.06] text-[#9CA3AF] hover:text-[#F4F5F7]'
+                          ? 'bg-gold border-gold text-ink'
+                          : 'bg-surface border-white/[0.06] text-muted hover:text-fg'
                       }`}
                     >
                       {lvl}
@@ -442,7 +442,7 @@ export function OnboardingFlowModal({
 
               {/* Objetivo Principal */}
               <div className="space-y-1.5">
-                <span className="block text-[11px] font-bold uppercase tracking-wider text-[#9CA3AF]">
+                <span className="block text-[11px] font-bold uppercase tracking-wider text-muted">
                   Objetivo Principal
                 </span>
                 <div className="space-y-2">
@@ -455,22 +455,22 @@ export function OnboardingFlowModal({
                         onClick={() => setObjetivo(obj.id)}
                         className={`w-full p-3.5 rounded-xl border text-left flex items-center justify-between gap-3 transition-all cursor-pointer ${
                           isSelected
-                            ? 'bg-[#1A1D24] border-[#D4AF37]'
-                            : 'bg-[#13151A] border-white/[0.06] hover:bg-[#1A1D24]/60'
+                            ? 'bg-raised border-gold'
+                            : 'bg-surface border-white/[0.06] hover:bg-raised/60'
                         }`}
                       >
                         <div>
-                          <div className="text-xs font-bold text-[#F4F5F7]">
+                          <div className="text-xs font-bold text-fg">
                             {obj.title}
                           </div>
-                          <div className="text-[11px] text-[#9CA3AF] mt-0.5">
+                          <div className="text-[11px] text-muted mt-0.5">
                             {obj.desc}
                           </div>
                         </div>
                         <div
                           className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 ${
                             isSelected
-                              ? 'bg-[#D4AF37] text-[#08090C]'
+                              ? 'bg-gold text-ink'
                               : 'border border-white/20'
                           }`}
                         >
@@ -486,7 +486,7 @@ export function OnboardingFlowModal({
             <button
               type="button"
               onClick={handleNextFromStep3}
-              className="w-full h-12 rounded-xl bg-[#D4AF37] hover:bg-[#e0bc42] text-[#08090C] font-bold text-sm inline-flex items-center justify-center gap-2 shadow-lg cursor-pointer"
+              className="w-full h-12 rounded-xl bg-gold hover:bg-gold-bright text-ink font-bold text-sm inline-flex items-center justify-center gap-2 shadow-lg cursor-pointer"
             >
               <span>Continuar para Sua Rotina</span>
               <ArrowRight className="w-4 h-4 stroke-[2.5]" />
@@ -500,13 +500,13 @@ export function OnboardingFlowModal({
         {step === 4 && (
           <div className="space-y-5 py-2">
             <div className="space-y-1">
-              <span className="text-[11px] font-bold uppercase tracking-widest text-[#D4AF37]">
+              <span className="text-[11px] font-bold uppercase tracking-widest text-gold">
                 PASSO 2 • DISPONIBILIDADE
               </span>
-              <h1 className="text-2xl font-extrabold text-[#F4F5F7] tracking-tight">
+              <h1 className="text-2xl font-extrabold text-fg tracking-tight">
                 Sua Rotina
               </h1>
-              <p className="text-xs text-[#9CA3AF]">
+              <p className="text-xs text-muted">
                 Selecione os dias em que pretende treinar e o tempo médio disponível por sessão.
               </p>
             </div>
@@ -517,12 +517,12 @@ export function OnboardingFlowModal({
               </div>
             )}
 
-            <div className="bg-[#13151A] border border-white/[0.06] rounded-2xl p-4 space-y-4">
+            <div className="bg-surface border border-white/[0.06] rounded-2xl p-4 space-y-4">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-[#F4F5F7]">
+                <span className="text-xs font-bold text-fg">
                   Dias de treino na semana
                 </span>
-                <span className="font-mono text-xs font-bold text-[#D4AF37]">
+                <span className="font-mono text-xs font-bold text-gold">
                   {diasSelecionados.length} dias/sem
                 </span>
               </div>
@@ -537,8 +537,8 @@ export function OnboardingFlowModal({
                       onClick={() => handleToggleDay(d.id)}
                       className={`h-11 rounded-full text-xs font-bold transition-all cursor-pointer ${
                         active
-                          ? 'bg-[#D4AF37] text-[#08090C] shadow-sm'
-                          : 'bg-[#1A1D24] text-[#9CA3AF] hover:text-[#F4F5F7]'
+                          ? 'bg-gold text-ink shadow-sm'
+                          : 'bg-raised text-muted hover:text-fg'
                       }`}
                     >
                       {d.label}
@@ -548,8 +548,8 @@ export function OnboardingFlowModal({
               </div>
             </div>
 
-            <div className="bg-[#13151A] border border-white/[0.06] rounded-2xl p-4 space-y-3">
-              <span className="block text-xs font-bold text-[#F4F5F7]">
+            <div className="bg-surface border border-white/[0.06] rounded-2xl p-4 space-y-3">
+              <span className="block text-xs font-bold text-fg">
                 Duração média por sessão
               </span>
               <div className="grid grid-cols-4 gap-2">
@@ -560,8 +560,8 @@ export function OnboardingFlowModal({
                     onClick={() => setDuracaoMediaMin(min)}
                     className={`h-10 rounded-xl font-mono text-xs font-bold transition-all cursor-pointer ${
                       duracaoMediaMin === min
-                        ? 'bg-[#D4AF37] text-[#08090C]'
-                        : 'bg-[#1A1D24] text-[#9CA3AF]'
+                        ? 'bg-gold text-ink'
+                        : 'bg-raised text-muted'
                     }`}
                   >
                     {min} min
@@ -570,8 +570,8 @@ export function OnboardingFlowModal({
               </div>
             </div>
 
-            <div className="bg-[#13151A] border border-white/[0.06] rounded-2xl p-4 space-y-3">
-              <span className="block text-xs font-bold text-[#F4F5F7]">
+            <div className="bg-surface border border-white/[0.06] rounded-2xl p-4 space-y-3">
+              <span className="block text-xs font-bold text-fg">
                 Modalidades complementares
               </span>
               <div className="flex flex-wrap gap-2">
@@ -585,8 +585,8 @@ export function OnboardingFlowModal({
                         onClick={() => handleToggleModality(mod)}
                         className={`h-9 px-3.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer ${
                           active
-                            ? 'bg-[#D4AF37] text-[#08090C]'
-                            : 'bg-[#1A1D24] text-[#9CA3AF]'
+                            ? 'bg-gold text-ink'
+                            : 'bg-raised text-muted'
                         }`}
                       >
                         {active && <Check className="w-3.5 h-3.5" />}
@@ -601,7 +601,7 @@ export function OnboardingFlowModal({
             <button
               type="button"
               onClick={handleNextFromStep4}
-              className="w-full h-12 rounded-xl bg-[#D4AF37] hover:bg-[#e0bc42] text-[#08090C] font-bold text-sm inline-flex items-center justify-center gap-2 shadow-lg cursor-pointer"
+              className="w-full h-12 rounded-xl bg-gold hover:bg-gold-bright text-ink font-bold text-sm inline-flex items-center justify-center gap-2 shadow-lg cursor-pointer"
             >
               <span>Revisar Configuração</span>
               <ArrowRight className="w-4 h-4 stroke-[2.5]" />
@@ -614,38 +614,38 @@ export function OnboardingFlowModal({
         {/* ================================================================ */}
         {step === 5 && (
           <div className="space-y-5 py-2 text-center">
-            <div className="w-16 h-16 rounded-full bg-[#10B981]/15 border border-[#10B981]/40 mx-auto flex items-center justify-center text-[#10B981]">
+            <div className="w-16 h-16 rounded-full bg-ok/15 border border-ok/40 mx-auto flex items-center justify-center text-ok">
               <CheckCircle2 className="w-8 h-8" />
             </div>
 
             <div className="space-y-1.5">
-              <span className="text-[11px] font-bold uppercase tracking-widest text-[#10B981]">
+              <span className="text-[11px] font-bold uppercase tracking-widest text-ok">
                 CONFIGURAÇÃO CONCLUÍDA
               </span>
-              <h1 className="text-2xl font-extrabold text-[#F4F5F7] tracking-tight">
+              <h1 className="text-2xl font-extrabold text-fg tracking-tight">
                 Tudo pronto, {nome.trim() || 'Atleta'}!
               </h1>
-              <p className="text-xs text-[#9CA3AF] max-w-xs mx-auto leading-relaxed">
+              <p className="text-xs text-muted max-w-xs mx-auto leading-relaxed">
                 Seu perfil e sua rotina semanal foram configurados. Você pode iniciar um treino na Arena agora ou explorar o painel principal.
               </p>
             </div>
 
-            <div className="bg-[#13151A] border border-white/[0.06] rounded-2xl p-4 text-left space-y-3">
+            <div className="bg-surface border border-white/[0.06] rounded-2xl p-4 text-left space-y-3">
               <div className="flex items-center justify-between text-xs border-b border-white/[0.05] pb-2.5">
-                <span className="text-[#9CA3AF]">Atleta & Nível</span>
-                <span className="font-bold text-[#F4F5F7]">
+                <span className="text-muted">Atleta & Nível</span>
+                <span className="font-bold text-fg">
                   {nome.trim()} · {experiencia}
                 </span>
               </div>
               <div className="flex items-center justify-between text-xs border-b border-white/[0.05] pb-2.5">
-                <span className="text-[#9CA3AF]">Objetivo</span>
-                <span className="font-bold text-[#D4AF37] truncate max-w-[200px]">
+                <span className="text-muted">Objetivo</span>
+                <span className="font-bold text-gold truncate max-w-[200px]">
                   {objetivo}
                 </span>
               </div>
               <div className="flex items-center justify-between text-xs">
-                <span className="text-[#9CA3AF]">Programação</span>
-                <span className="font-mono font-bold text-[#F4F5F7]">
+                <span className="text-muted">Programação</span>
+                <span className="font-mono font-bold text-fg">
                   {diasSelecionados.length} dias/sem · ~{duracaoMediaMin} min
                 </span>
               </div>
@@ -655,7 +655,7 @@ export function OnboardingFlowModal({
               <button
                 type="button"
                 onClick={() => handleFinalize('inicio')}
-                className="w-full h-12 rounded-xl bg-[#D4AF37] hover:bg-[#e0bc42] text-[#08090C] font-bold text-sm inline-flex items-center justify-center gap-2 shadow-lg cursor-pointer"
+                className="w-full h-12 rounded-xl bg-gold hover:bg-gold-bright text-ink font-bold text-sm inline-flex items-center justify-center gap-2 shadow-lg cursor-pointer"
               >
                 <Check className="w-4 h-4 stroke-[2.5]" />
                 <span>Ir para o Início (Dashboard)</span>
@@ -664,9 +664,9 @@ export function OnboardingFlowModal({
               <button
                 type="button"
                 onClick={() => handleFinalize('executar')}
-                className="w-full h-11 rounded-xl bg-[#1A1D24] hover:bg-[#232732] border border-white/[0.08] text-xs font-bold text-[#F4F5F7] inline-flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full h-11 rounded-xl bg-raised hover:bg-raised-2 border border-white/[0.08] text-xs font-bold text-fg inline-flex items-center justify-center gap-2 cursor-pointer"
               >
-                <Dumbbell className="w-4 h-4 text-[#D4AF37]" />
+                <Dumbbell className="w-4 h-4 text-gold" />
                 <span>Abrir Arena de Treino direto</span>
               </button>
             </div>
@@ -675,7 +675,7 @@ export function OnboardingFlowModal({
       </main>
 
       <footer className="w-full max-w-md mx-auto px-5 pb-6 text-center">
-        <span className="text-[11px] text-[#9CA3AF]">
+        <span className="text-[11px] text-muted">
           AURUS GYM • Seus dados ficam salvos localmente no seu dispositivo
         </span>
       </footer>

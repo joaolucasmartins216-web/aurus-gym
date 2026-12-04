@@ -321,16 +321,16 @@ export function ProfileSettingsView({
               type="button"
               onClick={() => onChangeSubView('profile_home')}
               aria-label="Voltar para Meu Perfil"
-              className="w-10 h-10 rounded-xl bg-[#13151A] border border-white/[0.06] flex items-center justify-center text-[#F4F5F7] hover:bg-[#1A1D24] transition-colors cursor-pointer"
+              className="w-10 h-10 rounded-xl bg-surface border border-white/[0.06] flex items-center justify-center text-fg hover:bg-raised transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-5 h-5" />
             </button>
-            <h1 className="text-xl font-bold tracking-tight text-[#F4F5F7]">
+            <h1 className="text-xl font-bold tracking-tight text-fg">
               Editar Perfil
             </h1>
           </div>
 
-          <div className="w-9 h-9 rounded-full bg-[#D4AF37] flex items-center justify-center text-[#08090C] font-bold text-xs">
+          <div className="w-9 h-9 rounded-full bg-gold flex items-center justify-center text-ink font-bold text-xs">
             {initials}
           </div>
         </div>
@@ -338,16 +338,16 @@ export function ProfileSettingsView({
         {/* Avatar Header */}
         <section className="flex flex-col items-center pt-1 pb-2">
           <div className="relative">
-            <div className="w-24 h-24 rounded-full p-[2px] bg-gradient-to-tr from-[#D4AF37] via-[#D4AF37]/40 to-[#1A1D24]">
-              <div className="w-full h-full rounded-full bg-[#13151A] border-2 border-[#08090C] flex items-center justify-center text-2xl font-extrabold text-[#D4AF37]">
+            <div className="w-24 h-24 rounded-full p-[2px] bg-gradient-to-tr from-gold via-gold/40 to-raised">
+              <div className="w-full h-full rounded-full bg-surface border-2 border-ink flex items-center justify-center text-2xl font-extrabold text-gold">
                 {initials}
               </div>
             </div>
           </div>
-          <p className="mt-3 text-sm font-bold text-[#F4F5F7]">
+          <p className="mt-3 text-sm font-bold text-fg">
             {draftName || profile.nome}{' '}
-            <span className="text-[#D4AF37] mx-1">•</span>
-            <span className="text-[#9CA3AF] font-medium text-xs">
+            <span className="text-gold mx-1">•</span>
+            <span className="text-muted font-medium text-xs">
               {onboardingCompleted ? 'Perfil Ativo' : 'Configuração Inicial'}
             </span>
           </p>
@@ -362,13 +362,13 @@ export function ProfileSettingsView({
           )}
 
           {/* 1. Dados Pessoais */}
-          <section className="bg-[#13151A] border border-white/[0.06] rounded-2xl p-4 space-y-4">
+          <section className="bg-surface border border-white/[0.06] rounded-2xl p-4 space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <User className="w-4 h-4 text-[#D4AF37]" />
-                <h2 className="text-sm font-bold text-[#F4F5F7]">Dados Pessoais</h2>
+                <User className="w-4 h-4 text-gold" />
+                <h2 className="text-sm font-bold text-fg">Dados Pessoais</h2>
               </div>
-              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#10B981]">
+              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-ok">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 {onboardingCompleted ? 'Confirmado' : 'Editável'}
               </span>
@@ -377,7 +377,7 @@ export function ProfileSettingsView({
             <div className="space-y-1.5">
               <label
                 htmlFor="profile-name-input"
-                className="block text-[11px] font-bold uppercase tracking-wider text-[#9CA3AF]"
+                className="block text-[11px] font-bold uppercase tracking-wider text-muted"
               >
                 Nome Completo
               </label>
@@ -391,26 +391,26 @@ export function ProfileSettingsView({
                     if (formError) setFormError(null);
                   }}
                   placeholder="Digite seu nome"
-                  className="w-full h-12 bg-[#1A1D24] border border-white/[0.08] focus:border-[#D4AF37] rounded-xl px-4 pr-10 text-sm font-semibold text-[#F4F5F7] focus:outline-none transition-colors"
+                  className="w-full h-12 bg-raised border border-white/[0.08] focus:border-gold rounded-xl px-4 pr-10 text-sm font-semibold text-fg focus:outline-none transition-colors"
                 />
-                <Check className="w-4 h-4 text-[#10B981] absolute right-3.5 pointer-events-none" />
+                <Check className="w-4 h-4 text-ok absolute right-3.5 pointer-events-none" />
               </div>
             </div>
 
           </section>
 
           {/* 2. Preferências de Treinamento */}
-          <section className="bg-[#13151A] border border-white/[0.06] rounded-2xl p-4 space-y-4">
+          <section className="bg-surface border border-white/[0.06] rounded-2xl p-4 space-y-4">
             <div className="flex items-center gap-2">
-              <Dumbbell className="w-4 h-4 text-[#D4AF37]" />
-              <h2 className="text-sm font-bold text-[#F4F5F7]">
+              <Dumbbell className="w-4 h-4 text-gold" />
+              <h2 className="text-sm font-bold text-fg">
                 Preferências de Treinamento
               </h2>
             </div>
 
             {/* Objetivo Principal */}
             <div className="space-y-2">
-              <span className="block text-[11px] font-bold uppercase tracking-wider text-[#9CA3AF]">
+              <span className="block text-[11px] font-bold uppercase tracking-wider text-muted">
                 Objetivo Principal
               </span>
               <div className="grid grid-cols-2 gap-2">
@@ -425,8 +425,8 @@ export function ProfileSettingsView({
                       onClick={() => setDraftObjective(opt.id)}
                       className={`h-11 px-3 rounded-xl text-xs font-bold flex items-center justify-between transition-all cursor-pointer ${
                         isSelected
-                          ? 'bg-[#D4AF37] text-[#08090C] shadow-sm'
-                          : 'bg-[#1A1D24] border border-white/[0.06] text-[#9CA3AF] hover:text-[#F4F5F7]'
+                          ? 'bg-gold text-ink shadow-sm'
+                          : 'bg-raised border border-white/[0.06] text-muted hover:text-fg'
                       }`}
                     >
                       <span className="truncate">{opt.shortLabel}</span>
@@ -439,7 +439,7 @@ export function ProfileSettingsView({
 
             {/* Nível de Experiência */}
             <div className="space-y-2">
-              <span className="block text-[11px] font-bold uppercase tracking-wider text-[#9CA3AF]">
+              <span className="block text-[11px] font-bold uppercase tracking-wider text-muted">
                 Nível de Experiência
               </span>
               <div className="grid grid-cols-3 gap-2">
@@ -452,8 +452,8 @@ export function ProfileSettingsView({
                       onClick={() => setDraftExperience(lvl)}
                       className={`h-11 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                         isSelected
-                          ? 'bg-[#D4AF37] text-[#08090C] shadow-sm'
-                          : 'bg-[#1A1D24] border border-white/[0.06] text-[#9CA3AF] hover:text-[#F4F5F7]'
+                          ? 'bg-gold text-ink shadow-sm'
+                          : 'bg-raised border border-white/[0.06] text-muted hover:text-fg'
                       }`}
                     >
                       {lvl}
@@ -465,7 +465,7 @@ export function ProfileSettingsView({
 
             {/* Modalidades Praticadas */}
             <div className="space-y-2">
-              <span className="block text-[11px] font-bold uppercase tracking-wider text-[#9CA3AF]">
+              <span className="block text-[11px] font-bold uppercase tracking-wider text-muted">
                 Modalidades Praticadas
               </span>
               <div className="flex flex-wrap gap-2">
@@ -478,8 +478,8 @@ export function ProfileSettingsView({
                       onClick={() => handleToggleDraftModality(mod)}
                       className={`h-9 px-3.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 transition-all cursor-pointer ${
                         active
-                          ? 'bg-[#D4AF37] text-[#08090C]'
-                          : 'bg-[#1A1D24] border border-white/[0.06] text-[#9CA3AF] hover:text-[#F4F5F7]'
+                          ? 'bg-gold text-ink'
+                          : 'bg-raised border border-white/[0.06] text-muted hover:text-fg'
                       }`}
                     >
                       {active && <Check className="w-3.5 h-3.5" />}
@@ -492,20 +492,20 @@ export function ProfileSettingsView({
           </section>
 
           {/* 3. Rotina e Disponibilidade */}
-          <section className="bg-[#13151A] border border-white/[0.06] rounded-2xl p-4 space-y-4">
+          <section className="bg-surface border border-white/[0.06] rounded-2xl p-4 space-y-4">
             <div className="flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-[#D4AF37]" />
-              <h2 className="text-sm font-bold text-[#F4F5F7]">
+              <Calendar className="w-4 h-4 text-gold" />
+              <h2 className="text-sm font-bold text-fg">
                 Rotina e Disponibilidade
               </h2>
             </div>
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#9CA3AF]">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-muted">
                   Dias de Treino por Semana
                 </span>
-                <span className="font-mono text-xs font-bold text-[#D4AF37]">
+                <span className="font-mono text-xs font-bold text-gold">
                   {draftDays.length} {draftDays.length === 1 ? 'dia ativo' : 'dias ativos'}
                 </span>
               </div>
@@ -520,8 +520,8 @@ export function ProfileSettingsView({
                       onClick={() => handleToggleDraftDay(day.id)}
                       className={`h-11 rounded-full text-xs font-bold transition-all cursor-pointer ${
                         isSelected
-                          ? 'bg-[#D4AF37] text-[#08090C] shadow-sm'
-                          : 'bg-[#1A1D24] border border-white/[0.06] text-[#9CA3AF] hover:text-[#F4F5F7]'
+                          ? 'bg-gold text-ink shadow-sm'
+                          : 'bg-raised border border-white/[0.06] text-muted hover:text-fg'
                       }`}
                     >
                       {day.label}
@@ -532,7 +532,7 @@ export function ProfileSettingsView({
             </div>
 
             <div className="space-y-2">
-              <span className="block text-[11px] font-bold uppercase tracking-wider text-[#9CA3AF]">
+              <span className="block text-[11px] font-bold uppercase tracking-wider text-muted">
                 Duração Média Desejada
               </span>
               <div className="grid grid-cols-4 gap-2">
@@ -545,8 +545,8 @@ export function ProfileSettingsView({
                       onClick={() => setDraftDurationMin(min)}
                       className={`h-10 rounded-xl font-mono text-xs font-bold transition-all cursor-pointer ${
                         isSelected
-                          ? 'bg-[#D4AF37] text-[#08090C]'
-                          : 'bg-[#1A1D24] border border-white/[0.06] text-[#9CA3AF] hover:text-[#F4F5F7]'
+                          ? 'bg-gold text-ink'
+                          : 'bg-raised border border-white/[0.06] text-muted hover:text-fg'
                       }`}
                     >
                       {min}m
@@ -559,7 +559,7 @@ export function ProfileSettingsView({
             <div className="space-y-1.5">
               <label
                 htmlFor="profile-notes-textarea"
-                className="block text-[11px] font-bold uppercase tracking-wider text-[#9CA3AF]"
+                className="block text-[11px] font-bold uppercase tracking-wider text-muted"
               >
                 Observações Físicas & Articulações
               </label>
@@ -569,15 +569,15 @@ export function ProfileSettingsView({
                 value={draftNotes}
                 onChange={(e) => setDraftNotes(e.target.value)}
                 placeholder="Ex.: Preservação de manguito rotador, mobilidade de quadril..."
-                className="w-full bg-[#1A1D24] border border-white/[0.08] focus:border-[#D4AF37] rounded-xl p-3 text-xs text-[#F4F5F7] placeholder:text-[#9CA3AF]/60 focus:outline-none transition-colors resize-none"
+                className="w-full bg-raised border border-white/[0.08] focus:border-gold rounded-xl p-3 text-xs text-fg placeholder:text-muted/60 focus:outline-none transition-colors resize-none"
               />
             </div>
           </section>
 
           {/* Info Note */}
-          <div className="bg-[#13151A]/80 border border-white/[0.05] rounded-2xl p-3.5 flex items-start gap-3">
-            <Info className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
-            <p className="text-xs text-[#9CA3AF] leading-relaxed">
+          <div className="bg-surface/80 border border-white/[0.05] rounded-2xl p-3.5 flex items-start gap-3">
+            <Info className="w-4 h-4 text-gold shrink-0 mt-0.5" />
+            <p className="text-xs text-muted leading-relaxed">
               Essas informações ajudam a calcular metas e sugerir rotinas personalizadas sem alterar seus dados históricos de treino.
             </p>
           </div>
@@ -586,7 +586,7 @@ export function ProfileSettingsView({
           <div className="space-y-2.5 pt-1">
             <button
               type="submit"
-              className="w-full h-12 rounded-xl bg-[#D4AF37] hover:bg-[#e0bc42] text-[#08090C] font-bold text-sm inline-flex items-center justify-center gap-2 shadow-lg transition-transform active:scale-[0.99] cursor-pointer"
+              className="w-full h-12 rounded-xl bg-gold hover:bg-gold-bright text-ink font-bold text-sm inline-flex items-center justify-center gap-2 shadow-lg transition-transform active:scale-[0.99] cursor-pointer"
             >
               <Check className="w-4 h-4 stroke-[2.5]" />
               <span>Salvar alterações</span>
@@ -595,7 +595,7 @@ export function ProfileSettingsView({
             <button
               type="button"
               onClick={() => onChangeSubView('profile_home')}
-              className="w-full h-11 rounded-xl bg-[#13151A] hover:bg-[#1A1D24] border border-white/[0.06] text-xs font-semibold text-[#9CA3AF] hover:text-[#F4F5F7] transition-colors cursor-pointer"
+              className="w-full h-11 rounded-xl bg-surface hover:bg-raised border border-white/[0.06] text-xs font-semibold text-muted hover:text-fg transition-colors cursor-pointer"
             >
               Cancelar
             </button>
@@ -618,37 +618,37 @@ export function ProfileSettingsView({
               type="button"
               onClick={() => onChangeSubView('profile_home')}
               aria-label="Voltar para Meu Perfil"
-              className="w-10 h-10 rounded-xl bg-[#13151A] border border-white/[0.06] flex items-center justify-center text-[#F4F5F7] hover:bg-[#1A1D24] transition-colors cursor-pointer"
+              className="w-10 h-10 rounded-xl bg-surface border border-white/[0.06] flex items-center justify-center text-fg hover:bg-raised transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-5 h-5" />
             </button>
-            <h1 className="text-xl font-bold tracking-tight text-[#F4F5F7]">
+            <h1 className="text-xl font-bold tracking-tight text-fg">
               Configurações
             </h1>
           </div>
 
-          <div className="w-9 h-9 rounded-full bg-[#D4AF37] flex items-center justify-center text-[#08090C] font-bold text-xs">
+          <div className="w-9 h-9 rounded-full bg-gold flex items-center justify-center text-ink font-bold text-xs">
             {initials}
           </div>
         </div>
 
         {/* Status Card */}
-        <section className="bg-[#13151A] border border-white/[0.06] rounded-2xl p-4 flex items-center justify-between gap-3">
+        <section className="bg-surface border border-white/[0.06] rounded-2xl p-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-[#1A1D24] border border-[#D4AF37]/25 flex items-center justify-center text-[#D4AF37] shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-raised border border-gold/25 flex items-center justify-center text-gold shrink-0">
               <Settings className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <h2 className="text-sm font-bold text-[#F4F5F7] truncate">
+              <h2 className="text-sm font-bold text-fg truncate">
                 Preferências Gerais
               </h2>
-              <p className="text-xs text-[#9CA3AF] truncate">
+              <p className="text-xs text-muted truncate">
                 Salvo automaticamente neste dispositivo
               </p>
             </div>
           </div>
 
-          <span className="px-2.5 py-1 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-[10px] font-bold uppercase tracking-wider text-[#D4AF37] shrink-0">
+          <span className="px-2.5 py-1 rounded-full bg-gold/15 border border-gold/30 text-[10px] font-bold uppercase tracking-wider text-gold shrink-0">
             • ATIVO
           </span>
         </section>
@@ -656,31 +656,31 @@ export function ProfileSettingsView({
         {/* 1. Aparência */}
         <section className="space-y-2">
           <div className="flex items-center gap-2 px-1">
-            <Palette className="w-3.5 h-3.5 text-[#D4AF37]" />
-            <h2 className="text-[11px] font-bold uppercase tracking-widest text-[#9CA3AF]">
+            <Palette className="w-3.5 h-3.5 text-gold" />
+            <h2 className="text-[11px] font-bold uppercase tracking-widest text-muted">
               Aparência
             </h2>
           </div>
 
-          <div className="bg-[#13151A] border border-white/[0.06] rounded-2xl divide-y divide-white/[0.05]">
+          <div className="bg-surface border border-white/[0.06] rounded-2xl divide-y divide-white/[0.05]">
             <div className="p-4 flex items-center justify-between gap-3">
               <div>
-                <div className="text-sm font-bold text-[#F4F5F7]">Tema visual</div>
-                <div className="text-xs text-[#9CA3AF]">
+                <div className="text-sm font-bold text-fg">Tema visual</div>
+                <div className="text-xs text-muted">
                   Modo escuro profundo ativo (otimizado para AMOLED)
                 </div>
               </div>
-              <span className="px-3 py-1.5 rounded-xl bg-[#1A1D24] border border-white/[0.08] text-xs font-bold text-[#F4F5F7]">
+              <span className="px-3 py-1.5 rounded-xl bg-raised border border-white/[0.08] text-xs font-bold text-fg">
                 Escuro
               </span>
             </div>
 
             <div className="p-4 flex items-center justify-between gap-3">
               <div>
-                <div className="text-sm font-bold text-[#F4F5F7]">
+                <div className="text-sm font-bold text-fg">
                   Contraste reforçado
                 </div>
-                <div className="text-xs text-[#9CA3AF]">
+                <div className="text-xs text-muted">
                   Aumentar contraste dos textos e bordas dos cards
                 </div>
               </div>
@@ -696,19 +696,19 @@ export function ProfileSettingsView({
         {/* 2. Treino e Sons */}
         <section className="space-y-2">
           <div className="flex items-center gap-2 px-1">
-            <Volume2 className="w-3.5 h-3.5 text-[#D4AF37]" />
-            <h2 className="text-[11px] font-bold uppercase tracking-widest text-[#9CA3AF]">
+            <Volume2 className="w-3.5 h-3.5 text-gold" />
+            <h2 className="text-[11px] font-bold uppercase tracking-widest text-muted">
               Treino e Sons
             </h2>
           </div>
 
-          <div className="bg-[#13151A] border border-white/[0.06] rounded-2xl divide-y divide-white/[0.05]">
+          <div className="bg-surface border border-white/[0.06] rounded-2xl divide-y divide-white/[0.05]">
             <div className="p-4 flex items-center justify-between gap-3">
               <div>
-                <div className="text-sm font-bold text-[#F4F5F7]">
+                <div className="text-sm font-bold text-fg">
                   Avisos sonoros no descanso
                 </div>
-                <div className="text-xs text-[#9CA3AF]">
+                <div className="text-xs text-muted">
                   Emitir bipe sonoro ao concluir o cronômetro de recuperação
                 </div>
               </div>
@@ -721,10 +721,10 @@ export function ProfileSettingsView({
 
             <div className="p-4 flex items-center justify-between gap-3">
               <div>
-                <div className="text-sm font-bold text-[#F4F5F7]">
+                <div className="text-sm font-bold text-fg">
                   Vibração ao finalizar série
                 </div>
-                <div className="text-xs text-[#9CA3AF]">
+                <div className="text-xs text-muted">
                   Feedback tátil na confirmação de séries e descanso
                 </div>
               </div>
@@ -737,8 +737,8 @@ export function ProfileSettingsView({
 
             <div className="p-4 flex items-center justify-between gap-3">
               <div>
-                <div className="text-sm font-bold text-[#F4F5F7]">Manter tela ativa</div>
-                <div className="text-xs text-[#9CA3AF]">
+                <div className="text-sm font-bold text-fg">Manter tela ativa</div>
+                <div className="text-xs text-muted">
                   Solicitar bloqueio de suspensão durante sessões na Arena
                 </div>
               </div>
@@ -751,12 +751,12 @@ export function ProfileSettingsView({
 
             <div className="p-4 flex items-center justify-between gap-3">
               <div>
-                <div className="text-sm font-bold text-[#F4F5F7]">Unidade de medida</div>
-                <div className="text-xs text-[#9CA3AF]">
+                <div className="text-sm font-bold text-fg">Unidade de medida</div>
+                <div className="text-xs text-muted">
                   Padrão de exibição para peso corporal e cargas
                 </div>
               </div>
-              <div className="inline-flex p-1 rounded-xl bg-[#1A1D24] border border-white/[0.06]">
+              <div className="inline-flex p-1 rounded-xl bg-raised border border-white/[0.06]">
                 {(['kg', 'lbs'] as const).map((unit) => (
                   <button
                     key={unit}
@@ -764,8 +764,8 @@ export function ProfileSettingsView({
                     onClick={() => handleTogglePref('weightUnit', unit)}
                     className={`px-3 py-1 rounded-lg font-mono text-xs font-bold transition-all cursor-pointer ${
                       preferences.weightUnit === unit
-                        ? 'bg-[#D4AF37] text-[#08090C]'
-                        : 'text-[#9CA3AF] hover:text-[#F4F5F7]'
+                        ? 'bg-gold text-ink'
+                        : 'text-muted hover:text-fg'
                     }`}
                   >
                     {unit}
@@ -779,17 +779,17 @@ export function ProfileSettingsView({
         {/* 3. Notificações e Agenda */}
         <section className="space-y-2">
           <div className="flex items-center gap-2 px-1">
-            <Bell className="w-3.5 h-3.5 text-[#D4AF37]" />
-            <h2 className="text-[11px] font-bold uppercase tracking-widest text-[#9CA3AF]">
+            <Bell className="w-3.5 h-3.5 text-gold" />
+            <h2 className="text-[11px] font-bold uppercase tracking-widest text-muted">
               Notificações e Rotina
             </h2>
           </div>
 
-          <div className="bg-[#13151A] border border-white/[0.06] rounded-2xl divide-y divide-white/[0.05]">
+          <div className="bg-surface border border-white/[0.06] rounded-2xl divide-y divide-white/[0.05]">
             <div className="p-4 flex items-center justify-between gap-3">
               <div>
-                <div className="text-sm font-bold text-[#F4F5F7]">Lembrete de treino</div>
-                <div className="text-xs text-[#9CA3AF]">
+                <div className="text-sm font-bold text-fg">Lembrete de treino</div>
+                <div className="text-xs text-muted">
                   Destacar horário programado no Dashboard e Agenda
                 </div>
               </div>
@@ -804,16 +804,16 @@ export function ProfileSettingsView({
               <div>
                 <label
                   htmlFor="preferred-time-input"
-                  className="text-sm font-bold text-[#F4F5F7] block"
+                  className="text-sm font-bold text-fg block"
                 >
                   Horário preferido
                 </label>
-                <div className="text-xs text-[#9CA3AF]">
+                <div className="text-xs text-muted">
                   Momento padrão da rotina diária
                 </div>
               </div>
-              <div className="flex items-center gap-1.5 bg-[#1A1D24] border border-white/[0.08] rounded-xl px-3 py-1.5">
-                <Clock className="w-3.5 h-3.5 text-[#D4AF37]" />
+              <div className="flex items-center gap-1.5 bg-raised border border-white/[0.08] rounded-xl px-3 py-1.5">
+                <Clock className="w-3.5 h-3.5 text-gold" />
                 <input
                   id="preferred-time-input"
                   type="time"
@@ -821,17 +821,17 @@ export function ProfileSettingsView({
                   onChange={(e) =>
                     handleTogglePref('preferredWorkoutTime', e.target.value || '18:00')
                   }
-                  className="bg-transparent font-mono text-xs font-bold text-[#F4F5F7] focus:outline-none"
+                  className="bg-transparent font-mono text-xs font-bold text-fg focus:outline-none"
                 />
               </div>
             </div>
 
             <div className="p-4 flex items-center justify-between gap-3">
               <div>
-                <div className="text-sm font-bold text-[#F4F5F7]">
+                <div className="text-sm font-bold text-fg">
                   Resumo semanal de evolução
                 </div>
-                <div className="text-xs text-[#9CA3AF]">
+                <div className="text-xs text-muted">
                   Exibir consolidado semanal na tela Inicial e Evolução
                 </div>
               </div>
@@ -847,21 +847,21 @@ export function ProfileSettingsView({
         {/* 4. Acessibilidade */}
         <section className="space-y-2">
           <div className="flex items-center gap-2 px-1">
-            <Activity className="w-3.5 h-3.5 text-[#D4AF37]" />
-            <h2 className="text-[11px] font-bold uppercase tracking-widest text-[#9CA3AF]">
+            <Activity className="w-3.5 h-3.5 text-gold" />
+            <h2 className="text-[11px] font-bold uppercase tracking-widest text-muted">
               Acessibilidade
             </h2>
           </div>
 
-          <div className="bg-[#13151A] border border-white/[0.06] rounded-2xl divide-y divide-white/[0.05]">
+          <div className="bg-surface border border-white/[0.06] rounded-2xl divide-y divide-white/[0.05]">
             <div className="p-4 flex items-center justify-between gap-3">
               <div>
-                <div className="text-sm font-bold text-[#F4F5F7]">Tamanho do texto</div>
-                <div className="text-xs text-[#9CA3AF]">
+                <div className="text-sm font-bold text-fg">Tamanho do texto</div>
+                <div className="text-xs text-muted">
                   Escala tipográfica nos treinos e cards
                 </div>
               </div>
-              <div className="inline-flex p-1 rounded-xl bg-[#1A1D24] border border-white/[0.06]">
+              <div className="inline-flex p-1 rounded-xl bg-raised border border-white/[0.06]">
                 {(
                   [
                     { id: 'default', label: 'Padrão' },
@@ -874,8 +874,8 @@ export function ProfileSettingsView({
                     onClick={() => handleTogglePref('textScale', opt.id)}
                     className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                       preferences.textScale === opt.id
-                        ? 'bg-[#D4AF37] text-[#08090C]'
-                        : 'text-[#9CA3AF] hover:text-[#F4F5F7]'
+                        ? 'bg-gold text-ink'
+                        : 'text-muted hover:text-fg'
                     }`}
                   >
                     {opt.label}
@@ -886,10 +886,10 @@ export function ProfileSettingsView({
 
             <div className="p-4 flex items-center justify-between gap-3">
               <div>
-                <div className="text-sm font-bold text-[#F4F5F7]">
+                <div className="text-sm font-bold text-fg">
                   Redução de movimento
                 </div>
-                <div className="text-xs text-[#9CA3AF]">
+                <div className="text-xs text-muted">
                   Minimizar transições e animações visuais no app
                 </div>
               </div>
@@ -905,19 +905,19 @@ export function ProfileSettingsView({
         {/* 5. Privacidade */}
         <section className="space-y-2">
           <div className="flex items-center gap-2 px-1">
-            <Shield className="w-3.5 h-3.5 text-[#D4AF37]" />
-            <h2 className="text-[11px] font-bold uppercase tracking-widest text-[#9CA3AF]">
+            <Shield className="w-3.5 h-3.5 text-gold" />
+            <h2 className="text-[11px] font-bold uppercase tracking-widest text-muted">
               Privacidade
             </h2>
           </div>
 
-          <div className="bg-[#13151A] border border-white/[0.06] rounded-2xl divide-y divide-white/[0.05]">
+          <div className="bg-surface border border-white/[0.06] rounded-2xl divide-y divide-white/[0.05]">
             <div className="p-4 flex items-center justify-between gap-3">
               <div>
-                <div className="text-sm font-bold text-[#F4F5F7]">
+                <div className="text-sm font-bold text-fg">
                   Histórico em modo discreto
                 </div>
-                <div className="text-xs text-[#9CA3AF]">
+                <div className="text-xs text-muted">
                   Ocultar peso corporal nos cartões de resumo rápido
                 </div>
               </div>
@@ -931,10 +931,10 @@ export function ProfileSettingsView({
         </section>
 
         <footer className="text-center pt-2 space-y-1">
-          <div className="text-[11px] font-mono font-bold text-[#D4AF37]">
+          <div className="text-[11px] font-mono font-bold text-gold">
             • AURUS GYM • ARQUITETURA DE ALTA PERFORMANCE
           </div>
-          <p className="text-[11px] text-[#9CA3AF]">
+          <p className="text-[11px] text-muted">
             Preferências persistidas localmente com integridade imediata
           </p>
         </footer>
@@ -967,76 +967,76 @@ export function ProfileSettingsView({
               type="button"
               onClick={() => onChangeSubView('profile_home')}
               aria-label="Voltar para Meu Perfil"
-              className="w-10 h-10 rounded-xl bg-[#13151A] border border-white/[0.06] flex items-center justify-center text-[#F4F5F7] hover:bg-[#1A1D24] transition-colors cursor-pointer"
+              className="w-10 h-10 rounded-xl bg-surface border border-white/[0.06] flex items-center justify-center text-fg hover:bg-raised transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-5 h-5" />
             </button>
-            <h1 className="text-xl font-bold tracking-tight text-[#F4F5F7]">
+            <h1 className="text-xl font-bold tracking-tight text-fg">
               Dados e Backup
             </h1>
           </div>
 
-          <div className="w-9 h-9 rounded-full bg-[#D4AF37] flex items-center justify-center text-[#08090C] font-bold text-xs">
+          <div className="w-9 h-9 rounded-full bg-gold flex items-center justify-center text-ink font-bold text-xs">
             {initials}
           </div>
         </div>
 
         {/* Status de Armazenamento Local Real */}
-        <section className="bg-[#13151A] border border-white/[0.06] rounded-2xl p-4 space-y-4">
+        <section className="bg-surface border border-white/[0.06] rounded-2xl p-4 space-y-4">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#1A1D24] border border-[#D4AF37]/30 flex items-center justify-center text-[#D4AF37]">
+              <div className="w-10 h-10 rounded-xl bg-raised border border-gold/30 flex items-center justify-center text-gold">
                 <Database className="w-5 h-5" />
               </div>
               <div>
-                <h2 className="text-sm font-bold text-[#F4F5F7]">
+                <h2 className="text-sm font-bold text-fg">
                   Status de Armazenamento
                 </h2>
-                <p className="text-xs text-[#9CA3AF]">Persistência Local no Navegador</p>
+                <p className="text-xs text-muted">Persistência Local no Navegador</p>
               </div>
             </div>
 
-            <span className="px-2.5 py-1 rounded-full bg-[#10B981]/15 border border-[#10B981]/30 text-[10px] font-bold text-[#10B981]">
+            <span className="px-2.5 py-1 rounded-full bg-ok/15 border border-ok/30 text-[10px] font-bold text-ok">
               • íntegro
             </span>
           </div>
 
-          <p className="text-xs text-[#9CA3AF] leading-relaxed">
+          <p className="text-xs text-muted leading-relaxed">
             Seus treinos, medidas e rotinas estão salvos no armazenamento local deste dispositivo. Exporte cópias em JSON para transferir ou proteger seu histórico.
           </p>
 
-          <div className="p-3 rounded-xl bg-[#1A1D24] border border-white/[0.05] flex items-center justify-between text-xs">
-            <span className="text-[#9CA3AF] flex items-center gap-2">
-              <Clock className="w-3.5 h-3.5 text-[#D4AF37]" />
+          <div className="p-3 rounded-xl bg-raised border border-white/[0.05] flex items-center justify-between text-xs">
+            <span className="text-muted flex items-center gap-2">
+              <Clock className="w-3.5 h-3.5 text-gold" />
               Último backup exportado:
             </span>
-            <span className="font-mono font-bold text-[#F4F5F7]">{lastBackupLabel}</span>
+            <span className="font-mono font-bold text-fg">{lastBackupLabel}</span>
           </div>
 
           <div className="grid grid-cols-3 gap-2.5">
-            <div className="p-3 rounded-xl bg-[#0D0F14] border border-white/[0.05] text-center">
-              <div className="font-mono text-sm font-extrabold text-[#F4F5F7]">
+            <div className="p-3 rounded-xl bg-surface-2 border border-white/[0.05] text-center">
+              <div className="font-mono text-sm font-extrabold text-fg">
                 {storageStats.formattedSize}
               </div>
-              <div className="text-[10px] font-bold uppercase tracking-wider text-[#9CA3AF] mt-0.5">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-muted mt-0.5">
                 Memória
               </div>
             </div>
-            <div className="p-3 rounded-xl bg-[#0D0F14] border border-white/[0.05] text-center">
-              <div className="font-mono text-sm font-extrabold text-[#F4F5F7]">
+            <div className="p-3 rounded-xl bg-surface-2 border border-white/[0.05] text-center">
+              <div className="font-mono text-sm font-extrabold text-fg">
                 {workoutHistory.length}{' '}
-                <span className="text-xs font-normal text-[#9CA3AF]">sessões</span>
+                <span className="text-xs font-normal text-muted">sessões</span>
               </div>
-              <div className="text-[10px] font-bold uppercase tracking-wider text-[#9CA3AF] mt-0.5">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-muted mt-0.5">
                 Histórico
               </div>
             </div>
-            <div className="p-3 rounded-xl bg-[#0D0F14] border border-white/[0.05] text-center">
-              <div className="font-mono text-sm font-extrabold text-[#D4AF37]">
+            <div className="p-3 rounded-xl bg-surface-2 border border-white/[0.05] text-center">
+              <div className="font-mono text-sm font-extrabold text-gold">
                 {catalogCount}{' '}
-                <span className="text-xs font-normal text-[#9CA3AF]">exerc.</span>
+                <span className="text-xs font-normal text-muted">exerc.</span>
               </div>
-              <div className="text-[10px] font-bold uppercase tracking-wider text-[#9CA3AF] mt-0.5">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-muted mt-0.5">
                 Catálogo
               </div>
             </div>
@@ -1046,21 +1046,21 @@ export function ProfileSettingsView({
         {/* Exportar Dados */}
         <section className="space-y-2.5">
           <div className="flex items-center gap-2 px-1">
-            <Download className="w-3.5 h-3.5 text-[#D4AF37]" />
-            <h2 className="text-[11px] font-bold uppercase tracking-widest text-[#9CA3AF]">
+            <Download className="w-3.5 h-3.5 text-gold" />
+            <h2 className="text-[11px] font-bold uppercase tracking-widest text-muted">
               Exportar Dados
             </h2>
           </div>
 
-          <div className="bg-[#13151A] border border-white/[0.06] rounded-2xl p-4 space-y-3">
-            <p className="text-xs text-[#9CA3AF] leading-relaxed">
+          <div className="bg-surface border border-white/[0.06] rounded-2xl p-4 space-y-3">
+            <p className="text-xs text-muted leading-relaxed">
               Gere um arquivo consolidado contendo seu histórico de cargas, rotinas personalizadas, check-ins biométricos e preferências.
             </p>
 
             <button
               type="button"
               onClick={onExportBackup}
-              className="w-full h-12 rounded-xl bg-[#D4AF37] hover:bg-[#e0bc42] text-[#08090C] font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-lg transition-transform active:scale-[0.99] cursor-pointer"
+              className="w-full h-12 rounded-xl bg-gold hover:bg-gold-bright text-ink font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-lg transition-transform active:scale-[0.99] cursor-pointer"
             >
               <FileJson className="w-4 h-4 stroke-[2.3]" />
               <span>Exportar backup completo (.json)</span>
@@ -1072,9 +1072,9 @@ export function ProfileSettingsView({
                 exportWorkoutHistoryCSV(workoutHistory, checkins);
                 onShowToast('Planilha CSV exportada com sucesso!', 'emerald');
               }}
-              className="w-full h-11 rounded-xl bg-[#1A1D24] hover:bg-[#232732] border border-white/[0.07] text-[#F4F5F7] font-bold text-xs inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              className="w-full h-11 rounded-xl bg-raised hover:bg-raised-2 border border-white/[0.07] text-fg font-bold text-xs inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
-              <FileSpreadsheet className="w-4 h-4 text-[#D4AF37]" />
+              <FileSpreadsheet className="w-4 h-4 text-gold" />
               <span>Exportar para planilha (.csv)</span>
             </button>
           </div>
@@ -1083,13 +1083,13 @@ export function ProfileSettingsView({
         {/* Importar e Restaurar */}
         <section className="space-y-2.5">
           <div className="flex items-center gap-2 px-1">
-            <Upload className="w-3.5 h-3.5 text-[#D4AF37]" />
-            <h2 className="text-[11px] font-bold uppercase tracking-widest text-[#9CA3AF]">
+            <Upload className="w-3.5 h-3.5 text-gold" />
+            <h2 className="text-[11px] font-bold uppercase tracking-widest text-muted">
               Importar e Restaurar
             </h2>
           </div>
 
-          <div className="bg-[#13151A] border border-white/[0.06] rounded-2xl p-4 space-y-3">
+          <div className="bg-surface border border-white/[0.06] rounded-2xl p-4 space-y-3">
             <input
               ref={fileInputRef}
               type="file"
@@ -1101,22 +1101,22 @@ export function ProfileSettingsView({
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="w-full py-6 px-4 rounded-xl border border-dashed border-[#D4AF37]/40 bg-[#1A1D24]/60 hover:bg-[#1A1D24] transition-colors flex flex-col items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-6 px-4 rounded-xl border border-dashed border-gold/40 bg-raised/60 hover:bg-raised transition-colors flex flex-col items-center justify-center gap-2 cursor-pointer"
             >
-              <div className="w-10 h-10 rounded-full bg-[#13151A] border border-white/[0.08] flex items-center justify-center text-[#D4AF37]">
+              <div className="w-10 h-10 rounded-full bg-surface border border-white/[0.08] flex items-center justify-center text-gold">
                 <Upload className="w-5 h-5" />
               </div>
-              <span className="text-xs font-bold text-[#F4F5F7]">
+              <span className="text-xs font-bold text-fg">
                 Selecionar arquivo de backup
               </span>
-              <span className="text-[11px] text-[#9CA3AF]">
+              <span className="text-[11px] text-muted">
                 Suporta arquivos .json gerados pelo AURUS GYM
               </span>
             </button>
 
-            <div className="p-3 rounded-xl bg-[#D4AF37]/10 border border-[#D4AF37]/25 flex items-start gap-2.5">
-              <Info className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
-              <p className="text-[11px] text-[#9CA3AF] leading-relaxed">
+            <div className="p-3 rounded-xl bg-gold/10 border border-gold/25 flex items-start gap-2.5">
+              <Info className="w-4 h-4 text-gold shrink-0 mt-0.5" />
+              <p className="text-[11px] text-muted leading-relaxed">
                 O arquivo será validado antes da restauração. Se houver uma sessão ativa na Arena, você poderá optar por preservá-la.
               </p>
             </div>
@@ -1132,21 +1132,21 @@ export function ProfileSettingsView({
             </h2>
           </div>
 
-          <div className="bg-[#13151A] border border-rose-500/20 rounded-2xl p-4 space-y-3">
+          <div className="bg-surface border border-rose-500/20 rounded-2xl p-4 space-y-3">
             {hasDemoCheckins && (
               <div className="flex items-center justify-between gap-3 pb-3 border-b border-white/[0.05]">
                 <div>
-                  <div className="text-xs font-bold text-[#F4F5F7]">
+                  <div className="text-xs font-bold text-fg">
                     Remover check-ins demonstrativos
                   </div>
-                  <div className="text-[11px] text-[#9CA3AF]">
+                  <div className="text-[11px] text-muted">
                     Limpa apenas a simulação trimestral mantendo seus dados reais
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={onClearDemoCheckins}
-                  className="px-3 py-2 rounded-xl bg-[#1A1D24] hover:bg-[#252A36] text-xs font-bold text-[#D4AF37] shrink-0 cursor-pointer"
+                  className="px-3 py-2 rounded-xl bg-raised hover:bg-[#252A36] text-xs font-bold text-gold shrink-0 cursor-pointer"
                 >
                   Limpar Demo
                 </button>
@@ -1154,10 +1154,10 @@ export function ProfileSettingsView({
             )}
 
             <div className="space-y-2.5">
-              <div className="text-xs font-bold text-[#F4F5F7]">
+              <div className="text-xs font-bold text-fg">
                 Redefinir histórico de treinos
               </div>
-              <p className="text-[11px] text-[#9CA3AF] leading-relaxed">
+              <p className="text-[11px] text-muted leading-relaxed">
                 Remove todas as sessões concluídas e cargas salvas neste dispositivo. Exporte um backup antes de prosseguir.
               </p>
               <button
@@ -1183,7 +1183,7 @@ export function ProfileSettingsView({
             aria-labelledby="reset-history-modal-title"
             className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
           >
-            <div className="w-full max-w-md bg-[#13151A] border border-rose-500/30 rounded-2xl p-5 space-y-4 shadow-2xl">
+            <div className="w-full max-w-md bg-surface border border-rose-500/30 rounded-2xl p-5 space-y-4 shadow-2xl">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-rose-950/80 border border-rose-500/40 flex items-center justify-center text-rose-400 shrink-0">
                   <AlertTriangle className="w-5 h-5" />
@@ -1191,11 +1191,11 @@ export function ProfileSettingsView({
                 <div>
                   <h3
                     id="reset-history-modal-title"
-                    className="text-base font-extrabold text-[#F4F5F7]"
+                    className="text-base font-extrabold text-fg"
                   >
                     Confirmar redefinição de histórico
                   </h3>
-                  <p className="text-xs text-[#9CA3AF]">
+                  <p className="text-xs text-muted">
                     Esta ação apagará {workoutHistory.length} sessões registradas.
                   </p>
                 </div>
@@ -1210,7 +1210,7 @@ export function ProfileSettingsView({
               <div className="space-y-1.5">
                 <label
                   htmlFor="confirm-delete-input"
-                  className="block text-xs text-[#9CA3AF]"
+                  className="block text-xs text-muted"
                 >
                   Para confirmar, digite <strong className="text-rose-300">EXCLUIR</strong> no campo abaixo:
                 </label>
@@ -1220,7 +1220,7 @@ export function ProfileSettingsView({
                   value={resetConfirmationText}
                   onChange={(e) => setResetConfirmationText(e.target.value)}
                   placeholder="Digite EXCLUIR"
-                  className="w-full h-11 bg-[#1A1D24] border border-white/[0.08] focus:border-rose-400 rounded-xl px-3.5 text-sm font-mono font-bold text-[#F4F5F7] focus:outline-none"
+                  className="w-full h-11 bg-raised border border-white/[0.08] focus:border-rose-400 rounded-xl px-3.5 text-sm font-mono font-bold text-fg focus:outline-none"
                 />
               </div>
 
@@ -1228,7 +1228,7 @@ export function ProfileSettingsView({
                 <button
                   type="button"
                   onClick={() => setShowResetConfirmModal(false)}
-                  className="flex-1 h-11 rounded-xl bg-[#1A1D24] hover:bg-[#232732] text-xs font-bold text-[#F4F5F7] cursor-pointer"
+                  className="flex-1 h-11 rounded-xl bg-raised hover:bg-raised-2 text-xs font-bold text-fg cursor-pointer"
                 >
                   Cancelar
                 </button>
@@ -1257,22 +1257,22 @@ export function ProfileSettingsView({
   return (
     <div className="max-w-lg mx-auto space-y-6 pb-20">
       {/* Hero Card do Perfil */}
-      <section className="relative bg-[#13151A] border border-white/[0.06] rounded-2xl p-5 overflow-hidden shadow-xl">
+      <section className="relative bg-surface border border-white/[0.06] rounded-2xl p-5 overflow-hidden shadow-xl">
         {/* Badge de Status Real */}
         <div className="flex items-start justify-between gap-3">
           <div className="relative">
-            <div className="w-20 h-20 rounded-full p-[2px] bg-gradient-to-tr from-[#D4AF37] via-[#D4AF37]/40 to-[#1A1D24]">
-              <div className="w-full h-full rounded-full bg-[#1A1D24] border-2 border-[#08090C] flex items-center justify-center text-xl font-extrabold text-[#D4AF37]">
+            <div className="w-20 h-20 rounded-full p-[2px] bg-gradient-to-tr from-gold via-gold/40 to-raised">
+              <div className="w-full h-full rounded-full bg-raised border-2 border-ink flex items-center justify-center text-xl font-extrabold text-gold">
                 {initials}
               </div>
             </div>
             <span
-              className="w-4 h-4 rounded-full bg-[#10B981] border-2 border-[#13151A] absolute bottom-0.5 right-0.5"
+              className="w-4 h-4 rounded-full bg-ok border-2 border-surface absolute bottom-0.5 right-0.5"
               title="Perfil Ativo"
             />
           </div>
 
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1A1D24] border border-[#D4AF37]/30 text-[11px] font-bold text-[#D4AF37]">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-raised border border-gold/30 text-[11px] font-bold text-gold">
             <Sparkles className="w-3.5 h-3.5" />
             <span>{onboardingCompleted ? 'Perfil Ativo' : 'Perfil Inicial'}</span>
           </span>
@@ -1281,48 +1281,48 @@ export function ProfileSettingsView({
         {/* Nome & Resumo */}
         <div className="mt-4 space-y-1">
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-extrabold text-[#F4F5F7] tracking-tight">
+            <h1 className="text-2xl font-extrabold text-fg tracking-tight">
               {profile.nome}
             </h1>
             {onboardingCompleted && (
-              <CheckCircle2 className="w-5 h-5 text-[#D4AF37] shrink-0" />
+              <CheckCircle2 className="w-5 h-5 text-gold shrink-0" />
             )}
           </div>
-          <p className="text-xs sm:text-[13px] text-[#9CA3AF]">
+          <p className="text-xs sm:text-[13px] text-muted">
             {profile.experiencia} · {profile.diasSelecionados.length} treinos/semana ·{' '}
             {cleanDisplayText(profile.objetivoPrincipal)}
           </p>
         </div>
 
         {/* Faixa de 3 Métricas Reais */}
-        <div className="mt-5 grid grid-cols-3 divide-x divide-white/[0.06] bg-[#0D0F14] border border-white/[0.05] rounded-xl py-3">
+        <div className="mt-5 grid grid-cols-3 divide-x divide-white/[0.06] bg-surface-2 border border-white/[0.05] rounded-xl py-3">
           <div className="text-center px-2">
-            <div className="font-mono text-lg font-extrabold text-[#F4F5F7]">
+            <div className="font-mono text-lg font-extrabold text-fg">
               {workoutHistory.length}
             </div>
-            <div className="text-[10px] font-bold uppercase tracking-wider text-[#9CA3AF] mt-0.5">
+            <div className="text-[10px] font-bold uppercase tracking-wider text-muted mt-0.5">
               Treinos
             </div>
           </div>
 
           <div className="text-center px-2">
-            <div className="font-mono text-lg font-extrabold text-[#F4F5F7]">
+            <div className="font-mono text-lg font-extrabold text-fg">
               {preferences.privateHistoryMode ? '•••' : formattedWeight}
-              <span className="text-xs font-normal text-[#9CA3AF] ml-0.5">
+              <span className="text-xs font-normal text-muted ml-0.5">
                 {preferences.weightUnit}
               </span>
             </div>
-            <div className="text-[10px] font-bold uppercase tracking-wider text-[#9CA3AF] mt-0.5">
+            <div className="text-[10px] font-bold uppercase tracking-wider text-muted mt-0.5">
               {isDemoValues ? 'Peso (Padrão)' : 'Peso'}
             </div>
           </div>
 
           <div className="text-center px-2">
-            <div className="font-mono text-lg font-extrabold text-[#D4AF37]">
+            <div className="font-mono text-lg font-extrabold text-gold">
               {profile.diasSelecionados.length}
-              <span className="text-xs font-normal text-[#9CA3AF] ml-1">dias/sem</span>
+              <span className="text-xs font-normal text-muted ml-1">dias/sem</span>
             </div>
-            <div className="text-[10px] font-bold uppercase tracking-wider text-[#9CA3AF] mt-0.5">
+            <div className="text-[10px] font-bold uppercase tracking-wider text-muted mt-0.5">
               Frequência
             </div>
           </div>
@@ -1332,9 +1332,9 @@ export function ProfileSettingsView({
         <button
           type="button"
           onClick={openEditProfile}
-          className="mt-4 w-full h-11 rounded-xl bg-[#1A1D24] hover:bg-[#232732] border border-white/[0.08] text-xs font-bold text-[#F4F5F7] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+          className="mt-4 w-full h-11 rounded-xl bg-raised hover:bg-raised-2 border border-white/[0.08] text-xs font-bold text-fg inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
         >
-          <Edit3 className="w-4 h-4 text-[#D4AF37]" />
+          <Edit3 className="w-4 h-4 text-gold" />
           <span>Editar perfil</span>
         </button>
       </section>
@@ -1342,13 +1342,13 @@ export function ProfileSettingsView({
       {/* SEÇÃO 1: TREINAMENTO */}
       <section className="space-y-2">
         <div className="flex items-center justify-between px-1">
-          <span className="text-[11px] font-bold uppercase tracking-widest text-[#9CA3AF]">
+          <span className="text-[11px] font-bold uppercase tracking-widest text-muted">
             Treinamento
           </span>
-          <span className="text-[11px] font-bold text-[#D4AF37]">Prescrição Ativa</span>
+          <span className="text-[11px] font-bold text-gold">Prescrição Ativa</span>
         </div>
 
-        <div className="bg-[#13151A] border border-white/[0.06] rounded-2xl divide-y divide-white/[0.05] overflow-hidden">
+        <div className="bg-surface border border-white/[0.06] rounded-2xl divide-y divide-white/[0.05] overflow-hidden">
           <ProfileNavRow
             icon={Dumbbell}
             title="Minha rotina"
@@ -1383,12 +1383,12 @@ export function ProfileSettingsView({
       {/* SEÇÃO 2: ACOMPANHAMENTO */}
       <section className="space-y-2">
         <div className="px-1">
-          <span className="text-[11px] font-bold uppercase tracking-widest text-[#9CA3AF]">
+          <span className="text-[11px] font-bold uppercase tracking-widest text-muted">
             Acompanhamento
           </span>
         </div>
 
-        <div className="bg-[#13151A] border border-white/[0.06] rounded-2xl divide-y divide-white/[0.05] overflow-hidden">
+        <div className="bg-surface border border-white/[0.06] rounded-2xl divide-y divide-white/[0.05] overflow-hidden">
           <ProfileNavRow
             icon={History}
             title="Histórico de treinos"
@@ -1426,12 +1426,12 @@ export function ProfileSettingsView({
       {/* SEÇÃO 3: FERRAMENTAS */}
       <section className="space-y-2">
         <div className="px-1">
-          <span className="text-[11px] font-bold uppercase tracking-widest text-[#9CA3AF]">
+          <span className="text-[11px] font-bold uppercase tracking-widest text-muted">
             Ferramentas
           </span>
         </div>
 
-        <div className="bg-[#13151A] border border-white/[0.06] rounded-2xl divide-y divide-white/[0.05] overflow-hidden">
+        <div className="bg-surface border border-white/[0.06] rounded-2xl divide-y divide-white/[0.05] overflow-hidden">
           <ProfileNavRow
             icon={Wand2}
             title="Coach IA"
@@ -1456,12 +1456,12 @@ export function ProfileSettingsView({
       {/* SEÇÃO 4: APLICATIVO */}
       <section className="space-y-2">
         <div className="px-1">
-          <span className="text-[11px] font-bold uppercase tracking-widest text-[#9CA3AF]">
+          <span className="text-[11px] font-bold uppercase tracking-widest text-muted">
             Aplicativo
           </span>
         </div>
 
-        <div className="bg-[#13151A] border border-white/[0.06] rounded-2xl divide-y divide-white/[0.05] overflow-hidden">
+        <div className="bg-surface border border-white/[0.06] rounded-2xl divide-y divide-white/[0.05] overflow-hidden">
           <ProfileNavRow
             icon={Settings}
             title="Configurações"
@@ -1485,7 +1485,7 @@ export function ProfileSettingsView({
 
       {/* Rodapé do Perfil */}
       <footer className="pt-2 text-center space-y-3">
-        <div className="font-mono text-[11px] text-[#9CA3AF]">
+        <div className="font-mono text-[11px] text-muted">
           AURUS GYM • Base Biomecânica & Proporção Áurea
         </div>
       </footer>
@@ -1515,29 +1515,29 @@ function ProfileNavRow({
     <button
       type="button"
       onClick={onClick}
-      className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-[#1A1D24]/70 transition-colors cursor-pointer"
+      className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-raised/70 transition-colors cursor-pointer"
     >
       <div className="flex items-center gap-3.5 min-w-0">
-        <div className="w-10 h-10 rounded-xl bg-[#1A1D24] border border-white/[0.05] flex items-center justify-center text-[#D4AF37] shrink-0">
+        <div className="w-10 h-10 rounded-xl bg-raised border border-white/[0.05] flex items-center justify-center text-gold shrink-0">
           <Icon className="w-4 h-4" />
         </div>
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <span className="text-sm font-bold text-[#F4F5F7] truncate">{title}</span>
+            <span className="text-sm font-bold text-fg truncate">{title}</span>
             {statusDot === 'emerald' && (
-              <span className="w-2 h-2 rounded-full bg-[#10B981] shrink-0" />
+              <span className="w-2 h-2 rounded-full bg-ok shrink-0" />
             )}
             {badge && (
-              <span className="px-2 py-0.5 rounded-md bg-[#10B981]/15 text-[#10B981] text-[10px] font-bold uppercase tracking-wider shrink-0">
+              <span className="px-2 py-0.5 rounded-md bg-ok/15 text-ok text-[10px] font-bold uppercase tracking-wider shrink-0">
                 {badge}
               </span>
             )}
           </div>
-          <p className="text-xs text-[#9CA3AF] truncate mt-0.5">{subtitle}</p>
+          <p className="text-xs text-muted truncate mt-0.5">{subtitle}</p>
         </div>
       </div>
 
-      <ChevronRight className="w-4 h-4 text-[#9CA3AF] shrink-0" />
+      <ChevronRight className="w-4 h-4 text-muted shrink-0" />
     </button>
   );
 }
@@ -1559,14 +1559,14 @@ function ToggleSwitch({
       aria-label={label}
       onClick={() => onChange(!checked)}
       className={`w-12 h-7 rounded-full p-0.5 transition-colors shrink-0 cursor-pointer flex items-center ${
-        checked ? 'bg-[#D4AF37]' : 'bg-[#252934]'
+        checked ? 'bg-gold' : 'bg-raised-2'
       }`}
     >
       <span
         className={`w-6 h-6 rounded-full transition-transform shadow-md ${
           checked
-            ? 'translate-x-5 bg-[#08090C]'
-            : 'translate-x-0 bg-[#9CA3AF]'
+            ? 'translate-x-5 bg-ink'
+            : 'translate-x-0 bg-muted'
         }`}
       />
     </button>
