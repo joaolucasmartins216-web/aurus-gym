@@ -47,8 +47,18 @@ celular por USB (com depuração USB ativada) e clique em **Run**.
 | --- | --- |
 | `src/components/` | Telas e componentes visuais |
 | `src/utils/` | Regras de negócio puras (cálculos, sessão de treino, evolução, catálogo) e seus testes |
-| `src/utils/storage.ts` | Camada de dados local — ponto único para plugar login/banco no futuro |
+| `src/data/` | Camada de dados: repositório único (`repository.get/set`), backup/CSV e contratos de conta/sincronização para o futuro login |
 | `src/utils/localCoachEngine.ts` | Coach offline (gera treinos, troca exercícios, responde dúvidas) |
 | `src/utils/capacitorBridge.ts` | Integração com o Android (botão voltar, teclado, barra de status, exportar arquivos) |
 | `android/` | Projeto nativo Android gerado pelo Capacitor |
 | `docs/` | Referências de design e capturas da versão do Google AI Studio (não entram no app) |
+
+## Dados e futuro login
+
+As telas nunca acessam `localStorage` direto: tudo passa por `repository` (`src/data`).
+Para adicionar login com banco de dados no futuro:
+
+1. Implementar um `AccountProvider` (ex.: Supabase/Firebase) — interface em `src/data/account.ts`.
+2. Implementar um `SyncAdapter` (push/pull) e ligá-lo a `repository.subscribe()`;
+   `repository.getMeta().updatedAt` diz quando cada dado mudou (para resolver conflitos).
+3. No primeiro login: `repository.snapshot()` para enviar tudo; `repository.replaceAll()` para baixar.
