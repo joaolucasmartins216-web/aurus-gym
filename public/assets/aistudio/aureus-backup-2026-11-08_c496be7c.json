@@ -1,0 +1,450 @@
+{
+  "app": "AUREUS_FORJA_CORPORAL",
+  "exportedAt": "2026-11-08T03:03:42.313Z",
+  "profile": {
+    "nome": "JOÃO",
+    "experiencia": "Intermediário",
+    "diasSemana": 6,
+    "diasSelecionados": [
+      "seg",
+      "ter",
+      "qua",
+      "qui",
+      "sex",
+      "sab"
+    ],
+    "esporteComplementar": "Futsal / Futebol & Vôlei",
+    "focoMobilidade": "Quadril, Tornozelo e Estabilidade de Joelho",
+    "objetivoPrincipal": "Estética Áurea (V-Taper) + Performance Atlética"
+  },
+  "metrics": {
+    "idade": 24,
+    "peso": 95,
+    "altura": 176,
+    "pulso": 20,
+    "ombros": 129,
+    "peito": 97,
+    "cintura": 96,
+    "quadril": 106,
+    "braco": 38,
+    "coxa": 58,
+    "panturrilha": 43,
+    "pescoco": 40
+  },
+  "customAiWorkouts": [
+    {
+      "id": "seg",
+      "dayName": "Segunda-feira",
+      "shortDay": "SEG",
+      "title": "Hipertrofia de Peitoral e Braço",
+      "subtitle": "Foco em Expansão de Caixa Torácica e Tríceps",
+      "mobility": [
+        {
+          "id": "m1",
+          "name": "Mobilidade de Tornozelo",
+          "duration": "3 min",
+          "focus": "Dorsiflexão para estabilidade em esportes"
+        },
+        {
+          "id": "m2",
+          "name": "Abertura de Peitoral na Parede",
+          "duration": "2 min",
+          "focus": "Expansão da caixa torácica"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "e1",
+          "name": "Supino Reto com Barra",
+          "targetGroup": "peito",
+          "baseSets": 4,
+          "reps": "8-10",
+          "rest": 90,
+          "cadence": "3011",
+          "defaultWeight": 0,
+          "tip": "Foco na fase excêntrica para estimular as fibras do peitoral."
+        },
+        {
+          "id": "e2",
+          "name": "Crucifixo Inclinado com Halteres",
+          "targetGroup": "peito",
+          "baseSets": 3,
+          "reps": "12",
+          "rest": 60,
+          "cadence": "2020",
+          "defaultWeight": 0,
+          "tip": "Maximize o alongamento na base do movimento."
+        },
+        {
+          "id": "e3",
+          "name": "Tríceps Testa com Barra EZ",
+          "targetGroup": "braco",
+          "baseSets": 4,
+          "reps": "10-12",
+          "rest": 60,
+          "cadence": "3010",
+          "defaultWeight": 0,
+          "tip": "Mantenha os cotovelos fechados para isolar o tríceps."
+        },
+        {
+          "id": "e4",
+          "name": "Tríceps Corda na Polia",
+          "targetGroup": "braco",
+          "baseSets": 3,
+          "reps": "15",
+          "rest": 45,
+          "cadence": "2022",
+          "defaultWeight": 0,
+          "tip": "Abra a corda no final da contração."
+        },
+        {
+          "id": "e5",
+          "name": "Flexão de Pescoço com Peso",
+          "targetGroup": "pescoco",
+          "baseSets": 3,
+          "reps": "15",
+          "rest": 60,
+          "cadence": "2020",
+          "defaultWeight": 0,
+          "tip": "Use uma anilha leve com proteção de toalha na testa."
+        }
+      ]
+    },
+    {
+      "id": "ter",
+      "dayName": "Terça-feira",
+      "shortDay": "TER",
+      "title": "Dorsais e Bíceps Progressivo",
+      "subtitle": "Manutenção de Simetria e Foco em Pico de Bíceps",
+      "mobility": [
+        {
+          "id": "m3",
+          "name": "Gato-Camelo",
+          "duration": "2 min",
+          "focus": "Saúde da coluna e mobilidade torácica"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "e6",
+          "name": "Puxada Aberta no Pulley",
+          "targetGroup": "ombros",
+          "baseSets": 3,
+          "reps": "12",
+          "rest": 60,
+          "cadence": "2020",
+          "defaultWeight": 0,
+          "tip": "Manutenção de largura de ombros, controle o peso."
+        },
+        {
+          "id": "e7",
+          "name": "Rosca Direta com Barra",
+          "targetGroup": "braco",
+          "baseSets": 4,
+          "reps": "8-10",
+          "rest": 75,
+          "cadence": "3011",
+          "defaultWeight": 0,
+          "tip": "Sem balanço de tronco para isolar o bíceps."
+        },
+        {
+          "id": "e8",
+          "name": "Rosca Martelo com Halteres",
+          "targetGroup": "braco",
+          "baseSets": 3,
+          "reps": "12",
+          "rest": 60,
+          "cadence": "2020",
+          "defaultWeight": 0,
+          "tip": "Foco no braquiorradial para espessura do braço."
+        },
+        {
+          "id": "e9",
+          "name": "Prancha Abdominal",
+          "targetGroup": "cintura",
+          "baseSets": 4,
+          "reps": "45 seg",
+          "rest": 60,
+          "cadence": "0000",
+          "defaultWeight": 0,
+          "tip": "Mantenha o core rígido para reduzir a circunferência da cintura."
+        },
+        {
+          "id": "e10",
+          "name": "Abdominal Supra na Polia",
+          "targetGroup": "cintura",
+          "baseSets": 3,
+          "reps": "15-20",
+          "rest": 60,
+          "cadence": "2021",
+          "defaultWeight": 0,
+          "tip": "Foque no controle e na compressão do abdômen."
+        }
+      ]
+    },
+    {
+      "id": "qua",
+      "dayName": "Quarta-feira",
+      "shortDay": "QUA",
+      "title": "Potência e Volume de Membros Inferiores",
+      "subtitle": "Foco em Coxas e Estabilidade de Joelho para Vôlei/Futsal",
+      "mobility": [
+        {
+          "id": "m4",
+          "name": "Mobilidade de Quadril (90/90)",
+          "duration": "4 min",
+          "focus": "Amplitude para movimentos laterais no futsal"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "e11",
+          "name": "Agachamento Livre",
+          "targetGroup": "coxa",
+          "baseSets": 4,
+          "reps": "10",
+          "rest": 120,
+          "cadence": "3011",
+          "defaultWeight": 0,
+          "tip": "Base sólida para reduzir o delta de 10.9cm nas coxas."
+        },
+        {
+          "id": "e12",
+          "name": "Leg Press 45",
+          "targetGroup": "coxa",
+          "baseSets": 3,
+          "reps": "12",
+          "rest": 90,
+          "cadence": "2020",
+          "defaultWeight": 0,
+          "tip": "Pés na largura dos ombros para foco total no quadríceps."
+        },
+        {
+          "id": "e13",
+          "name": "Cadeira Extensora",
+          "targetGroup": "coxa",
+          "baseSets": 3,
+          "reps": "15",
+          "rest": 45,
+          "cadence": "2022",
+          "defaultWeight": 0,
+          "tip": "Pico de contração no topo para estabilidade patelar."
+        },
+        {
+          "id": "e14",
+          "name": "Cadeira Flexora",
+          "targetGroup": "coxa",
+          "baseSets": 3,
+          "reps": "12",
+          "rest": 60,
+          "cadence": "2021",
+          "defaultWeight": 0,
+          "tip": "Essencial para prevenir lesões em esportes de impacto."
+        },
+        {
+          "id": "e15",
+          "name": "Gêmeos em Pé",
+          "targetGroup": "panturrilha",
+          "baseSets": 4,
+          "reps": "15-20",
+          "rest": 45,
+          "cadence": "2121",
+          "defaultWeight": 0,
+          "tip": "Potência para o salto no vôlei."
+        }
+      ]
+    },
+    {
+      "id": "qui",
+      "dayName": "Quinta-feira",
+      "shortDay": "QUI",
+      "title": "Reforço AUREUS: Peito e Braços",
+      "subtitle": "Ataque às Zonas Vermelhas (Delta 33cm Peitoral)",
+      "mobility": [
+        {
+          "id": "m5",
+          "name": "Liberação Miofascial Peitoral",
+          "duration": "3 min",
+          "focus": "Melhorar recrutamento das fibras superiores"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "e16",
+          "name": "Supino Inclinado com Halteres",
+          "targetGroup": "peito",
+          "baseSets": 4,
+          "reps": "10",
+          "rest": 90,
+          "cadence": "3011",
+          "defaultWeight": 0,
+          "tip": "Foco na porção clavicular do peito."
+        },
+        {
+          "id": "e17",
+          "name": "Dips (Paralelas)",
+          "targetGroup": "peito",
+          "baseSets": 3,
+          "reps": "Fadiga",
+          "rest": 60,
+          "cadence": "2010",
+          "defaultWeight": 0,
+          "tip": "Incline o corpo à frente para focar no peito inferior e braço."
+        },
+        {
+          "id": "e18",
+          "name": "Rosca Scott",
+          "targetGroup": "braco",
+          "baseSets": 3,
+          "reps": "10-12",
+          "rest": 60,
+          "cadence": "3010",
+          "defaultWeight": 0,
+          "tip": "Isolamento total do bíceps, evite a extensão total súbita."
+        },
+        {
+          "id": "e19",
+          "name": "Extensão de Tríceps Unilateral",
+          "targetGroup": "braco",
+          "baseSets": 3,
+          "reps": "12",
+          "rest": 45,
+          "cadence": "2020",
+          "defaultWeight": 0,
+          "tip": "Corrige assimetrias nos braços (Delta 8.8cm)."
+        },
+        {
+          "id": "e20",
+          "name": "Extensão de Pescoço com Resistência",
+          "targetGroup": "pescoco",
+          "baseSets": 3,
+          "reps": "15",
+          "rest": 60,
+          "cadence": "2020",
+          "defaultWeight": 0,
+          "tip": "Fortalece a cadeia posterior do pescoço."
+        }
+      ]
+    },
+    {
+      "id": "sex",
+      "dayName": "Sexta-feira",
+      "shortDay": "SEX",
+      "title": "Recuperação Ativa e Mobilidade",
+      "subtitle": "Dia Específico do Atleta: Mobilidade, Alongamento e Corrida",
+      "mobility": [
+        {
+          "id": "m6",
+          "name": "Fluxo Completo de Mobilidade",
+          "duration": "15 min",
+          "focus": "Quadril, Tornozelo e Torácica"
+        },
+        {
+          "id": "m7",
+          "name": "Alongamento Estático Global",
+          "duration": "10 min",
+          "focus": "Posteriores, Psoas e Peitorais"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "e21",
+          "name": "Corrida em Ritmo Moderado",
+          "targetGroup": "cintura",
+          "baseSets": 1,
+          "reps": "30-40 min",
+          "rest": 0,
+          "cadence": "0000",
+          "defaultWeight": 0,
+          "tip": "Cardio para auxiliar na redução da cintura (-16.8cm)."
+        },
+        {
+          "id": "e22",
+          "name": "Vácuo Abdominal (Stomach Vacuum)",
+          "targetGroup": "cintura",
+          "baseSets": 5,
+          "reps": "20 seg",
+          "rest": 40,
+          "cadence": "0000",
+          "defaultWeight": 0,
+          "tip": "Trabalho de transverso para afinar a linha de cintura."
+        }
+      ]
+    },
+    {
+      "id": "sab",
+      "dayName": "Sábado",
+      "shortDay": "SÁB",
+      "title": "Híbrido de Simetria e Esporte",
+      "subtitle": "Refino de Coxas, Panturrilhas e Core",
+      "mobility": [
+        {
+          "id": "m8",
+          "name": "Ponte de Glúteo Dinâmica",
+          "duration": "3 min",
+          "focus": "Ativação de quadril para o vôlei"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "e23",
+          "name": "Stiff (Levantamento Terra Romeno)",
+          "targetGroup": "coxa",
+          "baseSets": 4,
+          "reps": "10-12",
+          "rest": 90,
+          "cadence": "3010",
+          "defaultWeight": 0,
+          "tip": "Foco total na cadeia posterior (isquiotibiais)."
+        },
+        {
+          "id": "e24",
+          "name": "Afundo com Halteres",
+          "targetGroup": "coxa",
+          "baseSets": 3,
+          "reps": "12",
+          "rest": 60,
+          "cadence": "2010",
+          "defaultWeight": 0,
+          "tip": "Excelente para equilíbrio e estabilidade do joelho."
+        },
+        {
+          "id": "e25",
+          "name": "Elevação de Pernas Suspenso",
+          "targetGroup": "cintura",
+          "baseSets": 4,
+          "reps": "12-15",
+          "rest": 60,
+          "cadence": "2011",
+          "defaultWeight": 0,
+          "tip": "Fortalecimento do infra-abdominal."
+        },
+        {
+          "id": "e26",
+          "name": "Panturrilha Sentado",
+          "targetGroup": "panturrilha",
+          "baseSets": 4,
+          "reps": "20",
+          "rest": 45,
+          "cadence": "2121",
+          "defaultWeight": 0,
+          "tip": "Treino isolado do sóleo para volume de canela."
+        },
+        {
+          "id": "e27",
+          "name": "Rosca Concentrada",
+          "targetGroup": "braco",
+          "baseSets": 3,
+          "reps": "12",
+          "rest": 45,
+          "cadence": "2021",
+          "defaultWeight": 0,
+          "tip": "Toque final no bíceps para fechar a semana."
+        }
+      ]
+    }
+  ],
+  "lastExerciseWeights": {},
+  "checkins": [],
+  "workoutHistory": []
+}

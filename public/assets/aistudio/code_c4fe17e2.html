@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100%;min-height:100%;margin:0;padding:0;background-color:#121316;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-container-lowest": "#0d0e10", "on-surface-variant": "#d0c5af", "error-container": "#93000a", "tertiary-container": "#33ca90", "on-tertiary-container": "#005035", "secondary": "#e3c467", "secondary-fixed-dim": "#e3c467", "on-surface": "#e3e2e5", "tertiary-fixed": "#6ffbbe", "on-tertiary-fixed": "#002113", "on-error": "#690005", "surface-variant": "#343537", "inverse-on-surface": "#2f3033", "inverse-surface": "#e3e2e5", "surface": "#121316", "surface-container-low": "#1b1c1e", "surface-bright": "#38393c", "on-secondary": "#3c2f00", "on-primary-fixed": "#241a00", "primary": "#f2ca50", "on-tertiary-fixed-variant": "#005236", "on-primary": "#3c2f00", "primary-container": "#d4af37", "surface-container-highest": "#343537", "secondary-fixed": "#ffe086", "inverse-primary": "#735c00", "surface-container-high": "#292a2c", "on-secondary-fixed-variant": "#574500", "on-secondary-fixed": "#231b00", "on-primary-fixed-variant": "#574500", "on-tertiary": "#003824", "tertiary": "#58e7aa", "on-background": "#e3e2e5", "surface-dim": "#121316", "secondary-container": "#705900", "tertiary-fixed-dim": "#4edea3", "error": "#ffb4ab", "outline": "#99907c", "outline-variant": "#4d4635", "on-primary-container": "#554300", "background": "#121316", "primary-fixed": "#ffe088", "on-secondary-container": "#f2d274", "surface-container": "#1f2022", "primary-fixed-dim": "#e9c349", "surface-tint": "#e9c349", "on-error-container": "#ffdad6" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xs": "0.25rem", "space-sm": "0.5rem", "margin": "1rem", "gutter": "1rem", "space-md": "0.75rem", "space-lg": "1rem", "space-xl": "1.5rem" }, fontFamily: { "headline-sm": ["Geist"], "caption": ["Geist"], "headline-lg-mobile": ["Geist"], "label-md": ["Geist"], "label-sm": ["Geist"], "body-lg": ["Geist"], "headline-md": ["Geist"], "body-sm": ["Geist"], "display-xl-mobile": ["Geist"], "stat-metric": ["Geist"], "stat-timer": ["Geist"], "body-md": ["Geist"], "headline-lg": ["Geist"], "display-xl": ["Geist"] }, fontSize: { "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "caption": ["10px", { "lineHeight": "12px", "letterSpacing": "0.05em", "fontWeight": "500" }], "headline-lg-mobile": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "label-md": ["13px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "400" }], "headline-md": ["20px", { "lineHeight": "26px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "body-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400" }], "display-xl-mobile": ["34px", { "lineHeight": "40px", "letterSpacing": "-0.025em", "fontWeight": "700" }], "stat-metric": ["28px", { "lineHeight": "32px", "letterSpacing": "-0.03em", "fontWeight": "700" }], "stat-timer": ["22px", { "lineHeight": "26px", "letterSpacing": "0.02em", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }], "headline-lg": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "display-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "700" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface antialiased min-h-screen flex flex-col"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_4px_20px_rgba(0,0,0,0.5)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><img alt="AURUS GYM Logo Monogram" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1XW2VS5urhOO-a791yIUvWRohdUfVLwN1-umUpWTE9StyDbob2nhtFxDlR_fkP3vdxDJeT1C-TGO1wUEnWJOmPbqFtuSuLCEJCbz1Lrz_-IrFg3sBwNo-2-YIAVYd_PeC0waBqYS9xTMC9XQ8ue31lrgMsq7IMjsNoMDKOo4BF_YXtrR1_yXV098CzEqSvqudPF-9T57VFBBg9HAH-EPk1ZTwDVC0NXbg0WtVNv_vd9zg"/><div class="flex flex-col"><span class="font-label-md text-label-md uppercase tracking-wider text-primary font-bold">AURUS GYM</span><span class="font-caption text-caption uppercase text-on-surface-variant tracking-widest">Treinar</span></div></div><div class="flex items-center gap-space-sm"><button aria-label="Notificações" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span></button><div class="flex items-center pl-space-xs"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCov3pIiQ5i0xKp9_v5l7W3jMudxtP-sGZ-V0x4bdCc2nSE1sxvmvOneifkhVggzRuA0VBi7LESHvdvugt-vcivP-TFLJLI4Fn_2I0PlqMdJC6AyNhQRWyizQ2RrrTYPx671BwOM1mqYL1cmRXtg-dbyHPP6sq0NQpqZSe7knxn0MQEmyvSuRxh4f4D9vINb1YymW3XBqXP8qnUHBCxYoquLwo28xH9tXmWdIJER6BK"/></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-28 bg-surface px-margin"><div class="flex flex-col w-full pb-6 space-y-space-lg select-none">
+<!-- HUD CABEÇALHO DO TREINO EM ANDAMENTO -->
+<section class="flex flex-col gap-space-md bg-surface-container p-space-lg rounded-xl shadow-md">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex flex-col">
+<span class="font-caption text-caption text-primary uppercase tracking-widest flex items-center gap-1">
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-tertiary-container animate-pulse"></span>
+          Sessão em Andamento • Arena
+        </span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-bold">
+          Treino A // Hipertrofia de Peitoral & Braço
+        </h2>
+</div>
+<button class="flex items-center gap-1 px-space-sm py-1 rounded-lg bg-surface-container-high text-primary hover:bg-surface-variant transition-colors" id="ai-replan-btn">
+<span class="material-symbols-outlined text-[16px]">auto_awesome</span>
+<span class="font-caption text-caption uppercase font-semibold">IA Ajustar</span>
+</button>
+</div>
+<!-- TIMER PRINCIPAL DE SESSÃO -->
+<div class="flex items-center justify-between bg-surface-container-lowest p-space-md rounded-xl">
+<div class="flex flex-col">
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Tempo Total</span>
+<span class="font-display-xl-mobile text-display-xl-mobile font-bold tracking-tight text-on-surface tabular-nums" id="session-timer">
+          00:24:18
+        </span>
+</div>
+<button class="h-11 px-space-lg rounded-xl bg-surface-container-high text-primary font-label-md text-label-md flex items-center gap-2 hover:bg-surface-bright active:scale-95 transition-all" id="toggle-session-btn">
+<span class="material-symbols-outlined text-[20px]" id="toggle-session-icon">pause</span>
+<span id="toggle-session-text">Pausar</span>
+</button>
+</div>
+<!-- MÉTRICAS DE TONELAGEM & PROGRESSO DE SÉRIES -->
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="flex flex-col bg-surface-container-low p-space-sm rounded-lg">
+<div class="flex items-center justify-between text-on-surface-variant mb-1">
+<span class="font-caption text-caption uppercase tracking-wider">Volume Total</span>
+<span class="material-symbols-outlined text-[15px] text-secondary">fitness_center</span>
+</div>
+<span class="font-stat-metric text-stat-metric text-primary font-bold tabular-nums" id="total-tonnage">
+          3.840 <span class="font-label-sm text-label-sm text-on-surface-variant font-normal">kg</span>
+</span>
+</div>
+<div class="flex flex-col bg-surface-container-low p-space-sm rounded-lg">
+<div class="flex items-center justify-between text-on-surface-variant mb-1">
+<span class="font-caption text-caption uppercase tracking-wider">Séries Feitas</span>
+<span class="material-symbols-outlined text-[15px] text-tertiary">check_circle</span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="font-stat-metric text-stat-metric text-tertiary-container font-bold tabular-nums" id="completed-sets-count">8</span>
+<span class="font-body-md text-body-md text-on-surface-variant">/ 17</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant ml-auto font-semibold">(47%)</span>
+</div>
+</div>
+</div>
+<!-- BARRA DE PROGRESSO COM CORTE DOURADO / VERDE -->
+<div class="w-full bg-surface-container-lowest h-2.5 rounded-full overflow-hidden flex">
+<div class="bg-tertiary-container h-full transition-all duration-500" id="progress-bar-completed" style="width: 47%;"></div>
+<div class="bg-primary/40 h-full w-[6%] animate-pulse"></div>
+</div>
+</section>
+<!-- BANNER FLUTUANTE DE DESCANSO ATIVO ENTRE SÉRIES (HUD REST TIMER) -->
+<aside class="sticky top-20 z-40 bg-surface-container-highest p-space-md rounded-xl shadow-xl flex items-center justify-between transition-all" id="rest-timer-card">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="relative flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-lowest text-primary">
+<svg class="w-11 h-11 -rotate-90" viewbox="0 0 36 36">
+<circle class="text-surface-variant" cx="18" cy="18" fill="none" r="15.5" stroke="currentColor" stroke-width="2.5"></circle>
+<circle class="text-primary transition-all duration-1000" cx="18" cy="18" fill="none" id="rest-ring" r="15.5" stroke="currentColor" stroke-dasharray="97.4" stroke-dashoffset="36.5" stroke-linecap="round" stroke-width="2.5"></circle>
+</svg>
+<span class="material-symbols-outlined text-[18px] absolute">timer</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-caption text-caption text-secondary uppercase font-semibold">Descanso Ativo</span>
+<div class="flex items-baseline gap-1">
+<span class="font-stat-timer text-stat-timer font-bold text-on-surface tabular-nums" id="rest-countdown">00:45</span>
+<span class="font-caption text-caption text-on-surface-variant">restantes</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<button class="h-9 px-space-sm bg-surface-bright hover:bg-surface-container rounded-lg text-primary font-label-sm text-label-sm active:scale-95 transition-all" id="add-rest-btn">
+        +30s
+      </button>
+<button class="h-9 px-space-sm bg-surface-container-low hover:bg-surface-container-lowest rounded-lg text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm active:scale-95 transition-all" id="skip-rest-btn">
+        Pular
+      </button>
+</div>
+</aside>
+<!-- LISTA DE EXERCÍCIOS DA SESSÃO -->
+<section class="flex flex-col space-y-space-md">
+<div class="flex items-center justify-between px-1">
+<span class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant font-bold">
+        Exercício Atual (1 de 5)
+      </span>
+<span class="font-caption text-caption text-primary uppercase font-semibold">
+        Hipertrofia Miótica
+      </span>
+</div>
+<!-- EXERCÍCIO 1: SUPINO RETO COM BARRA (EXPANDIDO / ATIVO) -->
+<article class="bg-surface-container-low rounded-xl p-space-md shadow-md flex flex-col gap-space-md">
+<!-- CABEÇALHO DO EXERCÍCIO -->
+<div class="flex items-start justify-between">
+<div class="flex flex-col gap-0.5">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="px-2 py-0.5 rounded-full bg-primary/10 text-primary font-caption text-caption uppercase font-bold tracking-wider">
+              Ativo Agora
+            </span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-caption text-caption">
+              Peitoral Maior • Barra Olímpica
+            </span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold mt-1">
+            Supino Reto com Barra
+          </h3>
+</div>
+<button aria-label="Mais opções de exercício" class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-on-surface">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+<!-- BADGE DE RECORD PESSOAL (PR) -->
+<div class="flex items-center gap-space-sm p-space-sm rounded-lg bg-surface-container-lowest">
+<span class="material-symbols-outlined text-primary text-[20px]">military_tech</span>
+<div class="flex flex-col">
+<span class="font-caption text-caption text-primary font-bold uppercase tracking-wider">Recorde Pessoal (PR)</span>
+<span class="font-body-sm text-body-sm text-on-surface">110 kg × 6 repetições • Setembro 2024</span>
+</div>
+</div>
+<!-- TABELA DE SÉRIES INTERATIVA -->
+<div class="flex flex-col gap-2">
+<div class="grid grid-cols-12 text-on-surface-variant font-caption text-caption uppercase tracking-wider px-2 py-1">
+<span class="col-span-2 text-center">Série</span>
+<span class="col-span-3 text-center">Anterior</span>
+<span class="col-span-3 text-center">Carga</span>
+<span class="col-span-2 text-center">Reps</span>
+<span class="col-span-2 text-center">Status</span>
+</div>
+<!-- SÉRIE 1: CONCLUÍDA -->
+<div class="grid grid-cols-12 items-center bg-surface-container-lowest p-space-sm rounded-lg text-on-surface">
+<span class="col-span-2 text-center font-label-md text-label-md font-bold text-on-surface-variant">1</span>
+<span class="col-span-3 text-center font-caption text-caption text-on-surface-variant">90 kg × 10</span>
+<span class="col-span-3 text-center font-label-md text-label-md font-bold">90 kg</span>
+<span class="col-span-2 text-center font-label-md text-label-md font-bold">10</span>
+<div class="col-span-2 flex justify-center">
+<div class="w-8 h-8 rounded-lg bg-tertiary-container flex items-center justify-center text-on-tertiary-container shadow-sm">
+<span class="material-symbols-outlined text-[18px] font-bold">check</span>
+</div>
+</div>
+</div>
+<!-- SÉRIE 2: CONCLUÍDA -->
+<div class="grid grid-cols-12 items-center bg-surface-container-lowest p-space-sm rounded-lg text-on-surface">
+<span class="col-span-2 text-center font-label-md text-label-md font-bold text-on-surface-variant">2</span>
+<span class="col-span-3 text-center font-caption text-caption text-on-surface-variant">100 kg × 8</span>
+<span class="col-span-3 text-center font-label-md text-label-md font-bold">100 kg</span>
+<span class="col-span-2 text-center font-label-md text-label-md font-bold">8</span>
+<div class="col-span-2 flex justify-center">
+<div class="w-8 h-8 rounded-lg bg-tertiary-container flex items-center justify-center text-on-tertiary-container shadow-sm">
+<span class="material-symbols-outlined text-[18px] font-bold">check</span>
+</div>
+</div>
+</div>
+<!-- SÉRIE 3: ATUAL / EM REGISTRO -->
+<div class="bg-surface-container p-space-md rounded-xl flex flex-col gap-space-md shadow-md" id="active-set-row">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+<span class="font-label-md text-label-md text-primary font-bold uppercase tracking-wider">
+                Série 3 de 4 (Atual)
+              </span>
+</div>
+<span class="font-caption text-caption text-on-surface-variant">Alvo: 8 reps @ RPE 9</span>
+</div>
+<!-- CONTROLES ERGONÔMICOS DE ENTRADA (CARGA E REPETIÇÕES) -->
+<div class="grid grid-cols-2 gap-space-md">
+<!-- INPUT ERGONÔMICO DE PESO (KG) -->
+<div class="flex flex-col gap-1 bg-surface-container-lowest p-space-sm rounded-xl">
+<span class="font-caption text-caption uppercase text-on-surface-variant tracking-wider text-center">Carga (kg)</span>
+<div class="flex items-center justify-between">
+<button class="w-11 h-11 rounded-lg bg-surface-container-high active:bg-surface-bright text-primary flex items-center justify-center active:scale-95 transition-all" id="weight-minus-btn">
+<span class="material-symbols-outlined text-[20px]">remove</span>
+</button>
+<span class="font-stat-metric text-stat-metric font-bold text-on-surface tabular-nums" id="current-weight-val">105</span>
+<button class="w-11 h-11 rounded-lg bg-surface-container-high active:bg-surface-bright text-primary flex items-center justify-center active:scale-95 transition-all" id="weight-plus-btn">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+</div>
+<!-- INPUT ERGONÔMICO DE REPS -->
+<div class="flex flex-col gap-1 bg-surface-container-lowest p-space-sm rounded-xl">
+<span class="font-caption text-caption uppercase text-on-surface-variant tracking-wider text-center">Repetições</span>
+<div class="flex items-center justify-between">
+<button class="w-11 h-11 rounded-lg bg-surface-container-high active:bg-surface-bright text-primary flex items-center justify-center active:scale-95 transition-all" id="reps-minus-btn">
+<span class="material-symbols-outlined text-[20px]">remove</span>
+</button>
+<span class="font-stat-metric text-stat-metric font-bold text-on-surface tabular-nums" id="current-reps-val">8</span>
+<button class="w-11 h-11 rounded-lg bg-surface-container-high active:bg-surface-bright text-primary flex items-center justify-center active:scale-95 transition-all" id="reps-plus-btn">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- BOTÃO GRANDE DE CONCLUSÃO DE SÉRIE -->
+<button class="w-full h-14 rounded-xl bg-primary text-on-primary font-headline-sm text-headline-sm font-bold flex items-center justify-center gap-space-sm shadow-lg active:scale-[0.98] transition-transform" id="confirm-set-btn">
+<span class="material-symbols-outlined text-[24px]">check_circle</span>
+<span id="confirm-btn-label">CONFIRMAR SÉRIE 3</span>
+</button>
+</div>
+<!-- SÉRIE 4: PENDENTE -->
+<div class="grid grid-cols-12 items-center bg-surface-container-lowest/60 p-space-sm rounded-lg text-on-surface-variant">
+<span class="col-span-2 text-center font-label-md text-label-md font-semibold">4</span>
+<span class="col-span-3 text-center font-caption text-caption">105 kg × 6</span>
+<span class="col-span-3 text-center font-label-md text-label-md">105 kg</span>
+<span class="col-span-2 text-center font-label-md text-label-md">6-8</span>
+<div class="col-span-2 flex justify-center">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">lock_clock</span>
+</div>
+</div>
+</div>
+</div>
+</article>
+<!-- EXERCÍCIO 2: SUPINO INCLINADO COM HALTERES (CARD COMPACTO RETRAÍDO) -->
+<article class="bg-surface-container-low rounded-xl p-space-md shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-primary shrink-0">
+<span class="font-label-md text-label-md font-bold">#2</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">
+            Supino Inclinado com Halteres
+          </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">
+            3 séries • 32 kg / halter • Banco 30°
+          </span>
+</div>
+</div>
+<button class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-primary active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[20px]">expand_more</span>
+</button>
+</article>
+<!-- EXERCÍCIO 3: CRUCIFIXO NO CROSSOVER (CARD COMPACTO RETRAÍDO) -->
+<article class="bg-surface-container-low rounded-xl p-space-md shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-on-surface-variant shrink-0">
+<span class="font-label-md text-label-md font-bold">#3</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">
+            Crucifixo no Crossover
+          </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">
+            4 séries • 25 kg / lado • Polia média
+          </span>
+</div>
+</div>
+<button class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-primary active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[20px]">expand_more</span>
+</button>
+</article>
+</section>
+<!-- BOTÕES DE GESTÃO DO TREINO (ZONA ERGONÔMICA INFERIOR) -->
+<footer class="flex flex-col gap-space-sm pt-2">
+<button class="w-full h-12 rounded-xl bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md flex items-center justify-center gap-2 active:scale-95 transition-all" id="add-exercise-btn">
+<span class="material-symbols-outlined text-[20px] text-primary">add_circle</span>
+<span>Adicionar Novo Exercício</span>
+</button>
+<div class="grid grid-cols-2 gap-space-sm">
+<button class="h-12 rounded-xl bg-error-container/20 text-error hover:bg-error-container/30 font-label-md text-label-md flex items-center justify-center gap-2 active:scale-95 transition-all" id="cancel-workout-btn">
+<span class="material-symbols-outlined text-[18px]">close</span>
+<span>Descartar</span>
+</button>
+<button class="h-12 rounded-xl bg-tertiary-container text-on-tertiary-container font-label-md text-label-md font-bold flex items-center justify-center gap-2 shadow-md active:scale-95 transition-all" id="finish-workout-btn">
+<span class="material-symbols-outlined text-[20px]">flag</span>
+<span>Finalizar Treino</span>
+</button>
+</div>
+</footer>
+</div>
+<script>
+  (function () {
+    // --- ESTADO LOCAL DO WORKOUT ---
+    let currentWeight = 105;
+    let currentReps = 8;
+    let totalTonnage = 3840;
+    let completedSets = 8;
+    const totalSets = 17;
+
+    let isSessionRunning = true;
+    let sessionSeconds = 24 * 60 + 18;
+    let restSeconds = 45;
+    const maxRestSeconds = 60;
+
+    // --- ELEMENTOS DO DOM ---
+    const sessionTimerEl = document.getElementById('session-timer');
+    const toggleSessionBtn = document.getElementById('toggle-session-btn');
+    const toggleSessionText = document.getElementById('toggle-session-text');
+    const toggleSessionIcon = document.getElementById('toggle-session-icon');
+
+    const restCountdownEl = document.getElementById('rest-countdown');
+    const restRingEl = document.getElementById('rest-ring');
+    const addRestBtn = document.getElementById('add-rest-btn');
+    const skipRestBtn = document.getElementById('skip-rest-btn');
+    const restCard = document.getElementById('rest-timer-card');
+
+    const weightValEl = document.getElementById('current-weight-val');
+    const repsValEl = document.getElementById('current-reps-val');
+    const weightMinusBtn = document.getElementById('weight-minus-btn');
+    const weightPlusBtn = document.getElementById('weight-plus-btn');
+    const repsMinusBtn = document.getElementById('reps-minus-btn');
+    const repsPlusBtn = document.getElementById('reps-plus-btn');
+
+    const confirmSetBtn = document.getElementById('confirm-set-btn');
+    const confirmBtnLabel = document.getElementById('confirm-btn-label');
+    const totalTonnageEl = document.getElementById('total-tonnage');
+    const completedSetsCountEl = document.getElementById('completed-sets-count');
+    const progressBarCompleted = document.getElementById('progress-bar-completed');
+
+    // --- FORMATAÇÃO DE TEMPO ---
+    function formatTime(totalSec) {
+      const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+      const s = String(totalSec % 60).padStart(2, '0');
+      return `${h}:${m}:${s}`;
+    }
+
+    function formatRestTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    // --- CRONÔMETRO PRINCIPAL ---
+    setInterval(() => {
+      if (isSessionRunning) {
+        sessionSeconds++;
+        sessionTimerEl.textContent = formatTime(sessionSeconds);
+      }
+    }, 1000);
+
+    toggleSessionBtn.addEventListener('click', () => {
+      isSessionRunning = !isSessionRunning;
+      if (isSessionRunning) {
+        toggleSessionText.textContent = 'Pausar';
+        toggleSessionIcon.textContent = 'pause';
+      } else {
+        toggleSessionText.textContent = 'Retomar';
+        toggleSessionIcon.textContent = 'play_arrow';
+      }
+    });
+
+    // --- CRONÔMETRO DE DESCANSO INTERATIVO ---
+    function updateRestRing() {
+      const circum = 97.4;
+      const progress = Math.max(0, restSeconds) / maxRestSeconds;
+      const offset = circum * (1 - progress);
+      restRingEl.style.strokeDashoffset = offset;
+    }
+
+    let restInterval = setInterval(() => {
+      if (restSeconds > 0) {
+        restSeconds--;
+        restCountdownEl.textContent = formatRestTime(restSeconds);
+        updateRestRing();
+      } else {
+        restCountdownEl.textContent = '00:00';
+      }
+    }, 1000);
+
+    addRestBtn.addEventListener('click', () => {
+      restSeconds += 30;
+      restCountdownEl.textContent = formatRestTime(restSeconds);
+      updateRestRing();
+    });
+
+    skipRestBtn.addEventListener('click', () => {
+      restSeconds = 0;
+      restCountdownEl.textContent = '00:00';
+      updateRestRing();
+      restCard.classList.add('opacity-40');
+      setTimeout(() => restCard.classList.remove('opacity-40'), 1500);
+    });
+
+    // --- AJUSTES RÁPIDOS DE CARGA E REPS ---
+    weightMinusBtn.addEventListener('click', () => {
+      if (currentWeight > 5) currentWeight -= 2.5;
+      weightValEl.textContent = currentWeight;
+    });
+
+    weightPlusBtn.addEventListener('click', () => {
+      currentWeight += 2.5;
+      weightValEl.textContent = currentWeight;
+    });
+
+    repsMinusBtn.addEventListener('click', () => {
+      if (currentReps > 1) currentReps -= 1;
+      repsValEl.textContent = currentReps;
+    });
+
+    repsPlusBtn.addEventListener('click', () => {
+      currentReps += 1;
+      repsValEl.textContent = currentReps;
+    });
+
+    // --- CONFIRMAÇÃO DE SÉRIE ---
+    confirmSetBtn.addEventListener('click', () => {
+      // Cálculo do novo volume
+      const setLoad = currentWeight * currentReps;
+      totalTonnage += setLoad;
+      totalTonnageEl.innerHTML = `${totalTonnage.toLocaleString('pt-BR')} <span class="font-label-sm text-label-sm text-on-surface-variant font-normal">kg</span>`;
+
+      // Atualização de séries
+      if (completedSets < totalSets) {
+        completedSets++;
+        completedSetsCountEl.textContent = completedSets;
+        const pct = Math.round((completedSets / totalSets) * 100);
+        progressBarCompleted.style.width = `${pct}%`;
+      }
+
+      // Reinício do timer de descanso
+      restSeconds = 60;
+      restCountdownEl.textContent = '01:00';
+      updateRestRing();
+
+      // Feedback háptico / visual no botão
+      confirmBtnLabel.textContent = 'SÉRIE REGISTRADA ✓';
+      confirmSetBtn.classList.remove('bg-primary', 'text-on-primary');
+      confirmSetBtn.classList.add('bg-tertiary-container', 'text-on-tertiary-container');
+
+      setTimeout(() => {
+        confirmBtnLabel.textContent = 'CONFIRMAR SÉRIE 4';
+        confirmSetBtn.classList.remove('bg-tertiary-container', 'text-on-tertiary-container');
+        confirmSetBtn.classList.add('bg-primary', 'text-on-primary');
+      }, 1400);
+    });
+
+    // Botões de navegação e cancelamento
+    document.getElementById('finish-workout-btn').addEventListener('click', () => {
+      alert('Treino concluído com sucesso! Tonelagem salva no seu histórico da Arena.');
+    });
+
+    document.getElementById('cancel-workout-btn').addEventListener('click', () => {
+      if (confirm('Deseja realmente descartar a sessão atual?')) {
+        location.reload();
+      }
+    });
+
+    document.getElementById('ai-replan-btn').addEventListener('click', () => {
+      alert('IA da Arena analisou a fadiga acumulada e manteve a periodização ideal.');
+    });
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-lowest/85 backdrop-blur-xl shadow-[0_-4px_24px_rgba(0,0,0,0.7)]" data-active-classes="text-primary font-bold"><div class="h-16 px-space-xs flex items-center justify-around"><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-0.5 text-on-surface-variant transition-colors" data-path="inicio" href="#"><span class="material-symbols-outlined text-[22px]">home</span><span class="font-caption text-caption tracking-wider uppercase">Início</span></a><a aria-current="page" class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-0.5 transition-colors text-primary font-bold" data-path="treinar" href="#"><span class="material-symbols-outlined text-[22px]">fitness_center</span><span class="font-caption text-caption tracking-wider uppercase">Treinar</span></a><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-0.5 text-on-surface-variant transition-colors" data-path="evolucao" href="#"><span class="material-symbols-outlined text-[22px]">trending_up</span><span class="font-caption text-caption tracking-wider uppercase">Evolução</span></a><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-0.5 text-on-surface-variant transition-colors" data-path="exercicios" href="#"><span class="material-symbols-outlined text-[22px]">menu_book</span><span class="font-caption text-caption tracking-wider uppercase">Exercícios</span></a><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-0.5 text-on-surface-variant transition-colors" data-path="perfil" href="#"><span class="material-symbols-outlined text-[22px]">person</span><span class="font-caption text-caption tracking-wider uppercase">Perfil</span></a></div></nav></body></html>

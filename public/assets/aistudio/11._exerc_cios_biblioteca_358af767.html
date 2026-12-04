@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-secondary-container": "#f2d274", "on-secondary-fixed": "#231b00", "on-tertiary-container": "#005035", "primary-fixed-dim": "#e9c349", "on-primary": "#3c2f00", "primary-fixed": "#ffe088", "on-background": "#e3e2e5", "error": "#ffb4ab", "surface-container-low": "#1b1c1e", "on-error-container": "#ffdad6", "error-container": "#93000a", "tertiary-fixed": "#6ffbbe", "surface-card": "#14161B", "background": "#121316", "on-error": "#690005", "surface-tint": "#e9c349", "secondary-container": "#705900", "surface-container-highest": "#343537", "on-primary-fixed": "#241a00", "surface-elevated": "#1B1E24", "on-secondary-fixed-variant": "#574500", "inverse-primary": "#735c00", "tertiary": "#58e7aa", "outline-variant": "#4d4635", "surface-bright": "#38393c", "primary-container": "#d4af37", "surface-container": "#1f2022", "on-tertiary": "#003824", "primary": "#f2ca50", "on-tertiary-fixed": "#002113", "surface-container-lowest": "#0d0e10", "secondary-fixed": "#ffe086", "text-primary": "#F5F1E8", "inverse-on-surface": "#2f3033", "secondary": "#e3c467", "inverse-surface": "#e3e2e5", "status-error": "#EF4444", "surface-variant": "#343537", "surface-dim": "#121316", "on-tertiary-fixed-variant": "#005236", "on-secondary": "#3c2f00", "on-primary-container": "#554300", "on-surface-variant": "#d0c5af", "on-primary-fixed-variant": "#574500", "text-secondary": "#9BA0AA", "outline": "#99907c", "tertiary-container": "#33ca90", "secondary-fixed-dim": "#e3c467", "surface": "#121316", "on-surface": "#e3e2e5", "surface-container-high": "#292a2c", "tertiary-fixed-dim": "#4edea3" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xs": "0.25rem", "space-xl": "1.5rem", "space-lg": "1rem", "space-sm": "0.5rem", "space-md": "0.75rem", "margin": "1rem", "gutter": "1rem" }, fontFamily: { "body-default": ["Manrope"], "headline-h2": ["Manrope"], "timer-display": ["IBM Plex Mono"], "title-card": ["Manrope"], "data-tabular": ["IBM Plex Mono"], "stat-metric": ["Manrope"], "label-ui": ["Manrope"], "text-secondary": ["Manrope"], "headline-h1": ["Manrope"], "body-medium": ["Manrope"] }, fontSize: { "body-default": ["15px", { "lineHeight": "22px", "fontWeight": "400" }], "headline-h2": ["20px", { "lineHeight": "26px", "letterSpacing": "-0.015em", "fontWeight": "700" }], "timer-display": ["44px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "title-card": ["17px", { "lineHeight": "22px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "data-tabular": ["14px", { "lineHeight": "18px", "fontWeight": "500" }], "stat-metric": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "800" }], "label-ui": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "text-secondary": ["13px", { "lineHeight": "18px", "fontWeight": "400" }], "headline-h1": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "body-medium": ["16px", { "lineHeight": "24px", "fontWeight": "500" }] } } } };</script><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-background font-body-default text-text-primary flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-background/85 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.4)]"><div class="h-16 px-gutter flex items-center justify-between"><div class="flex flex-col justify-center"><span class="font-label-ui text-label-ui text-primary uppercase tracking-widest">AURUS GYM</span><h1 class="font-title-card text-title-card text-text-primary tracking-tight">Exercícios</h1></div><div class="flex items-center gap-space-sm"><button aria-label="Notificações" class="w-11 h-11 flex items-center justify-center rounded-full text-text-secondary hover:text-text-primary transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-20 bg-background"><div class="flex flex-col w-full px-gutter pb-8 space-y-space-lg">
+<!-- Header Context & Quick Overview -->
+<section class="flex flex-col pt-space-sm">
+<div class="flex items-center justify-between">
+<div>
+<span class="font-label-ui text-label-ui text-primary uppercase tracking-wider">Catálogo Ativo</span>
+<h2 class="font-headline-h2 text-headline-h2 text-text-primary tracking-tight">Biblioteca Técnica</h2>
+</div>
+<div class="flex items-center gap-space-xs bg-surface-elevated px-3 py-1.5 rounded-full shadow-sm">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-ui text-label-ui text-text-primary" id="counter-display">142 movimentos</span>
+</div>
+</div>
+<p class="font-text-secondary text-text-secondary mt-1">Explore variações biomecânicas, registre PRs e monte suas rotinas de força.</p>
+</section>
+<!-- Search & Clear Interaction Field -->
+<section class="relative flex items-center">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-text-secondary pointer-events-none text-[20px]">search</span>
+<input class="w-full h-12 bg-surface-elevated text-text-primary font-body-default text-body-default pl-11 pr-11 rounded-xl shadow-sm focus:outline-none transition-all placeholder:text-text-secondary placeholder:text-body-default" id="exercise-search-input" placeholder="Buscar por nome, músculo ou máquina..." type="text"/>
+<button aria-label="Limpar busca" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-text-secondary hover:text-text-primary transition-colors" id="clear-search-btn">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+</section>
+<!-- Horizontal Filter Chips: Grupos Musculares -->
+<section class="flex flex-col space-y-space-xs -mx-gutter px-gutter">
+<div class="flex items-center justify-between pb-1">
+<span class="font-label-ui text-label-ui text-text-secondary uppercase tracking-wider">Músculo Alvo</span>
+<span class="font-label-ui text-label-ui text-primary">Deslize para ver todos</span>
+</div>
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5" id="muscle-chip-group">
+<button class="filter-chip-muscle shrink-0 px-4 h-9 rounded-full bg-primary font-label-ui text-label-ui text-on-primary font-semibold shadow-sm transition-all flex items-center gap-1.5" data-group="all">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">dataset</span>
+<span>Todos</span>
+</button>
+<button class="filter-chip-muscle shrink-0 px-4 h-9 rounded-full bg-surface-elevated font-label-ui text-label-ui text-text-secondary hover:text-text-primary transition-all flex items-center gap-1.5" data-group="peito">
+<span>Peito</span>
+</button>
+<button class="filter-chip-muscle shrink-0 px-4 h-9 rounded-full bg-surface-elevated font-label-ui text-label-ui text-text-secondary hover:text-text-primary transition-all flex items-center gap-1.5" data-group="costas">
+<span>Costas</span>
+</button>
+<button class="filter-chip-muscle shrink-0 px-4 h-9 rounded-full bg-surface-elevated font-label-ui text-label-ui text-text-secondary hover:text-text-primary transition-all flex items-center gap-1.5" data-group="pernas">
+<span>Pernas</span>
+</button>
+<button class="filter-chip-muscle shrink-0 px-4 h-9 rounded-full bg-surface-elevated font-label-ui text-label-ui text-text-secondary hover:text-text-primary transition-all flex items-center gap-1.5" data-group="ombros">
+<span>Ombros</span>
+</button>
+<button class="filter-chip-muscle shrink-0 px-4 h-9 rounded-full bg-surface-elevated font-label-ui text-label-ui text-text-secondary hover:text-text-primary transition-all flex items-center gap-1.5" data-group="bracos">
+<span>Braços</span>
+</button>
+<button class="filter-chip-muscle shrink-0 px-4 h-9 rounded-full bg-surface-elevated font-label-ui text-label-ui text-text-secondary hover:text-text-primary transition-all flex items-center gap-1.5" data-group="abdomen">
+<span>Abdômen</span>
+</button>
+</div>
+</section>
+<!-- Secondary Filter Row: Equipamentos -->
+<section class="flex flex-col space-y-space-xs -mx-gutter px-gutter">
+<div class="flex items-center justify-between pb-1">
+<span class="font-label-ui text-label-ui text-text-secondary uppercase tracking-wider">Aparelho &amp; Carga</span>
+<span class="font-label-ui text-label-ui text-text-secondary" id="applied-count">8 listados</span>
+</div>
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5" id="equipment-chip-group">
+<button class="filter-chip-eq shrink-0 px-3.5 h-8 rounded-lg bg-primary-container font-label-ui text-label-ui text-on-primary-container font-semibold transition-all" data-eq="all">
+        Todos equipamentos
+      </button>
+<button class="filter-chip-eq shrink-0 px-3.5 h-8 rounded-lg bg-surface-elevated font-label-ui text-label-ui text-text-secondary hover:text-text-primary transition-all" data-eq="barra">
+        Barra olímpica
+      </button>
+<button class="filter-chip-eq shrink-0 px-3.5 h-8 rounded-lg bg-surface-elevated font-label-ui text-label-ui text-text-secondary hover:text-text-primary transition-all" data-eq="halteres">
+        Halteres
+      </button>
+<button class="filter-chip-eq shrink-0 px-3.5 h-8 rounded-lg bg-surface-elevated font-label-ui text-label-ui text-text-secondary hover:text-text-primary transition-all" data-eq="cabo">
+        Polia / Cabo
+      </button>
+<button class="filter-chip-eq shrink-0 px-3.5 h-8 rounded-lg bg-surface-elevated font-label-ui text-label-ui text-text-secondary hover:text-text-primary transition-all" data-eq="maquinas">
+        Máquinas
+      </button>
+<button class="filter-chip-eq shrink-0 px-3.5 h-8 rounded-lg bg-surface-elevated font-label-ui text-label-ui text-text-secondary hover:text-text-primary transition-all" data-eq="livre">
+        Peso corporal
+      </button>
+</div>
+</section>
+<!-- Curated Technical Spotlight Card (Delight & High Craft Element) -->
+<section class="bg-surface-elevated rounded-2xl p-4 shadow-md relative overflow-hidden">
+<div class="flex items-start justify-between relative z-10">
+<div class="space-y-1">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary/15">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="font-label-ui text-label-ui text-primary uppercase">Biomecânica em Destaque</span>
+</div>
+<h3 class="font-headline-h2 text-headline-h2 text-text-primary pt-1">Cadeia Cinética Superior</h3>
+<p class="font-text-secondary text-text-secondary max-w-[240px]">Estabilização glenoumeral e ativação neural em movimentos multiarticulares.</p>
+</div>
+<div class="w-16 h-16 rounded-xl bg-surface-card flex items-center justify-center shadow-inner shrink-0">
+<svg class="w-10 h-10 text-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 48 48">
+<circle cx="24" cy="8" fill="currentColor" r="4"></circle>
+<path d="M12 18L24 16L36 18"></path>
+<path d="M24 16V30"></path>
+<path d="M14 42L24 30L34 42"></path>
+<path d="M8 26L12 18L18 24"></path>
+<path d="M40 26L36 18L30 24"></path>
+</svg>
+</div>
+</div>
+</section>
+<!-- Exercise Cards List -->
+<section class="flex flex-col space-y-space-md" id="exercise-list">
+<!-- Card 1 -->
+<article class="exercise-item bg-surface-card rounded-2xl p-4 shadow-sm hover:shadow-md transition-all active:scale-[0.99] cursor-pointer flex items-center justify-between group" data-eq="barra" data-group="peito" data-name="supino reto com barra">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-14 h-14 rounded-xl bg-surface-elevated shrink-0 overflow-hidden relative flex items-center justify-center">
+<img class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-300" data-alt="Athletic male athlete performing barbell bench press with strict form in an obsidian moody gym setting, rim lighting highlighting chest muscles, luxury athletic aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoy7nfATzBJnYmFjdTRcoKuLAKe9eNYgclgEJDiRM6FKO4kTQs4riiNuxuBtQuP2CIw3Pn1Pwr_RPzUW2DeK-qv08MzW_GF2eKAPluPSpu3bQDsRnyMZL3U_64jXdSm49B5YHYRGR83OH5Pw38I02g5gGLky8BLqAPbZ5Y4iR0fek0UzVx_34STlCXz-xW4YLBRVRneC9GjUjlbDxDbfP2AyBaucfzXuksy7tI1UdQ"/>
+<div class="absolute inset-0 bg-background/20"></div>
+<span class="material-symbols-outlined absolute text-[20px] text-primary opacity-80">fitness_center</span>
+</div>
+<div class="flex flex-col min-w-0 pr-2">
+<div class="flex items-center gap-2">
+<span class="font-label-ui text-[11px] text-primary bg-primary/10 px-2 py-0.5 rounded-full uppercase tracking-wider font-semibold">Composto</span>
+<span class="font-data-tabular text-[11px] text-text-secondary">PR: 124 kg</span>
+</div>
+<h4 class="font-title-card text-title-card text-text-primary truncate mt-0.5">Supino reto com barra</h4>
+<p class="font-text-secondary text-text-secondary truncate mt-0.5">Peitoral maior · Barra olímpica</p>
+</div>
+</div>
+<div class="w-9 h-9 rounded-full bg-surface-elevated shrink-0 flex items-center justify-center text-text-secondary group-hover:text-primary group-hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="exercise-item bg-surface-card rounded-2xl p-4 shadow-sm hover:shadow-md transition-all active:scale-[0.99] cursor-pointer flex items-center justify-between group" data-eq="barra" data-group="pernas" data-name="agachamento livre">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-14 h-14 rounded-xl bg-surface-elevated shrink-0 overflow-hidden relative flex items-center justify-center">
+<img class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-300" data-alt="Male lifter at the bottom position of a deep barbell back squat, intense focus, dark gym background with subtle warm gold highlights on muscular thighs." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMujcGyjmGEcgkE301wcvBn_t6eU4WmQqkp5YvtDVSiLS5CfTG7SQmGt_IJja6wiSL20Cp4O5DV02G5WNnWBmfvSm4sY3nq9XQT4oJKaruzSzl2KsjizWN5BWggLRc9XueytvgdMpydoF_4sR8puI-IcLQ4MkVVfRO89-9a-5N3Hf26bj41i80jdPRsnmBGWeLeXtX0KajG_z5pQ28-dviVHbOqZIIKM2MvW99ubK7"/>
+<div class="absolute inset-0 bg-background/20"></div>
+<span class="material-symbols-outlined absolute text-[20px] text-primary opacity-80">accessibility_new</span>
+</div>
+<div class="flex flex-col min-w-0 pr-2">
+<div class="flex items-center gap-2">
+<span class="font-label-ui text-[11px] text-primary bg-primary/10 px-2 py-0.5 rounded-full uppercase tracking-wider font-semibold">Composto</span>
+<span class="font-data-tabular text-[11px] text-text-secondary">PR: 160 kg</span>
+</div>
+<h4 class="font-title-card text-title-card text-text-primary truncate mt-0.5">Agachamento livre</h4>
+<p class="font-text-secondary text-text-secondary truncate mt-0.5">Quadríceps &amp; Glúteos · Barra olímpica</p>
+</div>
+</div>
+<div class="w-9 h-9 rounded-full bg-surface-elevated shrink-0 flex items-center justify-center text-text-secondary group-hover:text-primary group-hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="exercise-item bg-surface-card rounded-2xl p-4 shadow-sm hover:shadow-md transition-all active:scale-[0.99] cursor-pointer flex items-center justify-between group" data-eq="barra" data-group="costas" data-name="remada curvada / remada baixa">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-14 h-14 rounded-xl bg-surface-elevated shrink-0 overflow-hidden relative flex items-center justify-center">
+<img class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-300" data-alt="Athletic physique executing a bent-over barbell row, sculpted lats and rhomboid contraction highlighted with soft amber backlight in a dark training hall." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIWJPGgslM8KvawhDzjj7XGoV4MbFz4hQ76YhxxpGfvADT50asPi6VJ9VC_cxbZtlOqydKvo8JxtjrJhlW95Pgk8szCMWNnCFVw0cvIOTyK9GiOCQ6eubxNSsshPGNKnptcJ2nAFkknI_8CALEKg1DcpAbgkJbGyKfnE-K1abiMy2hzSJTEWsDNZITogHrM9-M4pxw11eyOTI-lpBxq2nn7xPTx1ZrZRpT_Fe_UIh9"/>
+<div class="absolute inset-0 bg-background/20"></div>
+<span class="material-symbols-outlined absolute text-[20px] text-primary opacity-80">rowing</span>
+</div>
+<div class="flex flex-col min-w-0 pr-2">
+<div class="flex items-center gap-2">
+<span class="font-label-ui text-[11px] text-text-secondary bg-surface-elevated px-2 py-0.5 rounded-full uppercase tracking-wider font-semibold">Costas &amp; Tração</span>
+<span class="font-data-tabular text-[11px] text-text-secondary">PR: 98 kg</span>
+</div>
+<h4 class="font-title-card text-title-card text-text-primary truncate mt-0.5">Remada curvada / Baixa</h4>
+<p class="font-text-secondary text-text-secondary truncate mt-0.5">Dorsal &amp; Romboides · Barra / Cabo</p>
+</div>
+</div>
+<div class="w-9 h-9 rounded-full bg-surface-elevated shrink-0 flex items-center justify-center text-text-secondary group-hover:text-primary group-hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</div>
+</article>
+<!-- Card 4 -->
+<article class="exercise-item bg-surface-card rounded-2xl p-4 shadow-sm hover:shadow-md transition-all active:scale-[0.99] cursor-pointer flex items-center justify-between group" data-eq="cabo" data-group="costas" data-name="puxada frontal">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-14 h-14 rounded-xl bg-surface-elevated shrink-0 flex items-center justify-center">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">vertical_align_bottom</span>
+</div>
+</div>
+<div class="flex flex-col min-w-0 pr-2">
+<div class="flex items-center gap-2">
+<span class="font-label-ui text-[11px] text-text-secondary bg-surface-elevated px-2 py-0.5 rounded-full uppercase tracking-wider font-semibold">Isolamento</span>
+<span class="font-data-tabular text-[11px] text-text-secondary">PR: 82 kg</span>
+</div>
+<h4 class="font-title-card text-title-card text-text-primary truncate mt-0.5">Puxada frontal</h4>
+<p class="font-text-secondary text-text-secondary truncate mt-0.5">Grande dorsal · Polia alta</p>
+</div>
+</div>
+<div class="w-9 h-9 rounded-full bg-surface-elevated shrink-0 flex items-center justify-center text-text-secondary group-hover:text-primary group-hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</div>
+</article>
+<!-- Card 5 -->
+<article class="exercise-item bg-surface-card rounded-2xl p-4 shadow-sm hover:shadow-md transition-all active:scale-[0.99] cursor-pointer flex items-center justify-between group" data-eq="halteres" data-group="ombros" data-name="desenvolvimento com halteres">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-14 h-14 rounded-xl bg-surface-elevated shrink-0 flex items-center justify-center">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">sports_martial_arts</span>
+</div>
+</div>
+<div class="flex flex-col min-w-0 pr-2">
+<div class="flex items-center gap-2">
+<span class="font-label-ui text-[11px] text-primary bg-primary/10 px-2 py-0.5 rounded-full uppercase tracking-wider font-semibold">Composto</span>
+<span class="font-data-tabular text-[11px] text-text-secondary">PR: 34 kg c/ lado</span>
+</div>
+<h4 class="font-title-card text-title-card text-text-primary truncate mt-0.5">Desenvolvimento com halteres</h4>
+<p class="font-text-secondary text-text-secondary truncate mt-0.5">Deltoide anterior &amp; lateral · Halteres</p>
+</div>
+</div>
+<div class="w-9 h-9 rounded-full bg-surface-elevated shrink-0 flex items-center justify-center text-text-secondary group-hover:text-primary group-hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</div>
+</article>
+<!-- Card 6 -->
+<article class="exercise-item bg-surface-card rounded-2xl p-4 shadow-sm hover:shadow-md transition-all active:scale-[0.99] cursor-pointer flex items-center justify-between group" data-eq="barra" data-group="bracos" data-name="rosca direta com barra w">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-14 h-14 rounded-xl bg-surface-elevated shrink-0 flex items-center justify-center">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">fitness_center</span>
+</div>
+</div>
+<div class="flex flex-col min-w-0 pr-2">
+<div class="flex items-center gap-2">
+<span class="font-label-ui text-[11px] text-text-secondary bg-surface-elevated px-2 py-0.5 rounded-full uppercase tracking-wider font-semibold">Isolamento</span>
+<span class="font-data-tabular text-[11px] text-text-secondary">PR: 42 kg</span>
+</div>
+<h4 class="font-title-card text-title-card text-text-primary truncate mt-0.5">Rosca direta com barra W</h4>
+<p class="font-text-secondary text-text-secondary truncate mt-0.5">Bíceps braquial · Barra W</p>
+</div>
+</div>
+<div class="w-9 h-9 rounded-full bg-surface-elevated shrink-0 flex items-center justify-center text-text-secondary group-hover:text-primary group-hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</div>
+</article>
+<!-- Card 7 -->
+<article class="exercise-item bg-surface-card rounded-2xl p-4 shadow-sm hover:shadow-md transition-all active:scale-[0.99] cursor-pointer flex items-center justify-between group" data-eq="halteres" data-group="ombros" data-name="elevação lateral">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-14 h-14 rounded-xl bg-surface-elevated shrink-0 flex items-center justify-center">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">expand</span>
+</div>
+</div>
+<div class="flex flex-col min-w-0 pr-2">
+<div class="flex items-center gap-2">
+<span class="font-label-ui text-[11px] text-text-secondary bg-surface-elevated px-2 py-0.5 rounded-full uppercase tracking-wider font-semibold">Hipertrofia</span>
+<span class="font-data-tabular text-[11px] text-text-secondary">PR: 18 kg c/ lado</span>
+</div>
+<h4 class="font-title-card text-title-card text-text-primary truncate mt-0.5">Elevação lateral</h4>
+<p class="font-text-secondary text-text-secondary truncate mt-0.5">Deltoide lateral · Halteres</p>
+</div>
+</div>
+<div class="w-9 h-9 rounded-full bg-surface-elevated shrink-0 flex items-center justify-center text-text-secondary group-hover:text-primary group-hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</div>
+</article>
+<!-- Card 8 -->
+<article class="exercise-item bg-surface-card rounded-2xl p-4 shadow-sm hover:shadow-md transition-all active:scale-[0.99] cursor-pointer flex items-center justify-between group" data-eq="cabo" data-group="bracos" data-name="tríceps corda">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-14 h-14 rounded-xl bg-surface-elevated shrink-0 flex items-center justify-center">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">cable</span>
+</div>
+</div>
+<div class="flex flex-col min-w-0 pr-2">
+<div class="flex items-center gap-2">
+<span class="font-label-ui text-[11px] text-text-secondary bg-surface-elevated px-2 py-0.5 rounded-full uppercase tracking-wider font-semibold">Isolamento</span>
+<span class="font-data-tabular text-[11px] text-text-secondary">PR: 36 kg</span>
+</div>
+<h4 class="font-title-card text-title-card text-text-primary truncate mt-0.5">Tríceps corda</h4>
+<p class="font-text-secondary text-text-secondary truncate mt-0.5">Tríceps braquial · Polia</p>
+</div>
+</div>
+<div class="w-9 h-9 rounded-full bg-surface-elevated shrink-0 flex items-center justify-center text-text-secondary group-hover:text-primary group-hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</div>
+</article>
+</section>
+<!-- Empty State Delight (Shown when search/filter yields 0 items) -->
+<section class="hidden flex flex-col items-center justify-center p-8 bg-surface-card rounded-2xl text-center space-y-3" id="empty-state-view">
+<div class="w-16 h-16 rounded-full bg-surface-elevated flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[32px]">manage_search</span>
+</div>
+<div class="space-y-1">
+<h3 class="font-title-card text-title-card text-text-primary">Nenhum exercício encontrado</h3>
+<p class="font-text-secondary text-text-secondary max-w-xs text-sm">Tente redefinir os filtros musculares ou buscar por termos mais amplos.</p>
+</div>
+<button class="h-10 px-5 rounded-xl bg-primary text-on-primary font-label-ui text-label-ui font-semibold shadow-sm hover:opacity-90 transition-opacity" id="reset-filters-btn">
+      Restaurar Todos
+    </button>
+</section>
+<!-- Floating Quick Action / Workout Tray Trigger -->
+<div class="sticky bottom-2 w-full pt-2">
+<div class="bg-surface-elevated/95 backdrop-blur-md rounded-2xl p-3 shadow-xl flex items-center justify-between">
+<div class="flex items-center gap-3 pl-1">
+<div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">add_circle</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-ui text-label-ui text-text-primary">Personalizar Treino</span>
+<span class="font-text-secondary text-text-secondary text-[12px]">Crie um exercício exclusivo</span>
+</div>
+</div>
+<button class="h-10 px-4 rounded-xl bg-primary text-on-primary font-label-ui text-label-ui font-semibold flex items-center gap-1.5 active:scale-95 transition-transform shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Novo</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+  (function() {
+    const searchInput = document.getElementById('exercise-search-input');
+    const clearBtn = document.getElementById('clear-search-btn');
+    const muscleChips = document.querySelectorAll('.filter-chip-muscle');
+    const eqChips = document.querySelectorAll('.filter-chip-eq');
+    const exerciseItems = document.querySelectorAll('.exercise-item');
+    const emptyView = document.getElementById('empty-state-view');
+    const resetBtn = document.getElementById('reset-filters-btn');
+    const counterDisplay = document.getElementById('counter-display');
+    const appliedCount = document.getElementById('applied-count');
+
+    let currentMuscle = 'all';
+    let currentEq = 'all';
+    let currentQuery = '';
+
+    function filterExercises() {
+      let visibleCount = 0;
+      exerciseItems.forEach(card => {
+        const name = card.getAttribute('data-name') || '';
+        const group = card.getAttribute('data-group') || '';
+        const eq = card.getAttribute('data-eq') || '';
+
+        const matchesQuery = !currentQuery || name.toLowerCase().includes(currentQuery.toLowerCase());
+        const matchesMuscle = (currentMuscle === 'all') || (group === currentMuscle);
+        const matchesEq = (currentEq === 'all') || (eq === currentEq);
+
+        if (matchesQuery && matchesMuscle && matchesEq) {
+          card.style.display = 'flex';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      if (visibleCount === 0) {
+        emptyView.classList.remove('hidden');
+      } else {
+        emptyView.classList.add('hidden');
+      }
+
+      appliedCount.textContent = `${visibleCount} listados`;
+      counterDisplay.textContent = `${visibleCount === 8 ? '142' : visibleCount} movimentos`;
+    }
+
+    // Search events
+    searchInput.addEventListener('input', (e) => {
+      currentQuery = e.target.value.trim();
+      if (currentQuery.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      filterExercises();
+    });
+
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      currentQuery = '';
+      clearBtn.classList.add('hidden');
+      filterExercises();
+      searchInput.focus();
+    });
+
+    // Muscle Chips logic
+    muscleChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        muscleChips.forEach(c => {
+          c.classList.remove('bg-primary', 'text-on-primary', 'font-semibold');
+          c.classList.add('bg-surface-elevated', 'text-text-secondary');
+        });
+        chip.classList.remove('bg-surface-elevated', 'text-text-secondary');
+        chip.classList.add('bg-primary', 'text-on-primary', 'font-semibold');
+
+        currentMuscle = chip.getAttribute('data-group');
+        filterExercises();
+      });
+    });
+
+    // Equipment Chips logic
+    eqChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        eqChips.forEach(c => {
+          c.classList.remove('bg-primary-container', 'text-on-primary-container', 'font-semibold');
+          c.classList.add('bg-surface-elevated', 'text-text-secondary');
+        });
+        chip.classList.remove('bg-surface-elevated', 'text-text-secondary');
+        chip.classList.add('bg-primary-container', 'text-on-primary-container', 'font-semibold');
+
+        currentEq = chip.getAttribute('data-eq');
+        filterExercises();
+      });
+    });
+
+    // Reset button in empty state
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        currentQuery = '';
+        clearBtn.classList.add('hidden');
+        
+        // Reset chips visually
+        muscleChips[0].click();
+        eqChips[0].click();
+      });
+    }
+
+    // Highlight bottom bar active tab
+    const navItems = document.querySelectorAll('nav a');
+    navItems.forEach(item => {
+      if (item.getAttribute('data-path') === 'exercicios') {
+        item.classList.add('text-primary');
+        item.classList.remove('text-text-secondary');
+      }
+    });
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-background/90 backdrop-blur-xl shadow-[0_-4px_16px_rgba(0,0,0,0.5)]" data-active-classes="text-primary-container font-semibold"><div class="flex items-center justify-around h-16 px-space-xs"><a class="flex flex-col items-center justify-center min-w-[56px] h-12 text-text-secondary hover:text-text-primary transition-colors" data-path="inicio" href="#"><span class="material-symbols-outlined text-[22px]">home</span><span class="font-label-ui text-label-ui text-[11px] mt-0.5">Início</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 text-text-secondary hover:text-text-primary transition-colors" data-path="treinar" href="#"><span class="material-symbols-outlined text-[22px]">fitness_center</span><span class="font-label-ui text-label-ui text-[11px] mt-0.5">Treinar</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 text-text-secondary hover:text-text-primary transition-colors" data-path="evolucao" href="#"><span class="material-symbols-outlined text-[22px]">trending_up</span><span class="font-label-ui text-label-ui text-[11px] mt-0.5">Evolução</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 text-text-secondary hover:text-text-primary transition-colors" data-path="exercicios" href="#"><span class="material-symbols-outlined text-[22px]">menu_book</span><span class="font-label-ui text-label-ui text-[11px] mt-0.5">Exercícios</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 text-text-secondary hover:text-text-primary transition-colors" data-path="perfil" href="#"><span class="material-symbols-outlined text-[22px]">person</span><span class="font-label-ui text-label-ui text-[11px] mt-0.5">Perfil</span></a></div></nav></body></html>

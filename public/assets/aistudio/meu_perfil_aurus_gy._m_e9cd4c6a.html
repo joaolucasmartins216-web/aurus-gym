@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#121316;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-surface": "#e3e2e5", "surface-elevated": "#1B1E24", "tertiary-container": "#33ca90", "tertiary-fixed": "#6ffbbe", "outline": "#99907c", "surface-container-lowest": "#0d0e10", "on-secondary": "#3c2f00", "on-tertiary-fixed": "#002113", "surface": "#121316", "surface-variant": "#343537", "on-error-container": "#ffdad6", "secondary-fixed-dim": "#e3c467", "inverse-primary": "#735c00", "inverse-on-surface": "#2f3033", "surface-container-high": "#292a2c", "outline-variant": "#4d4635", "on-background": "#e3e2e5", "secondary-fixed": "#ffe086", "text-primary": "#F5F1E8", "primary-fixed": "#ffe088", "surface-dim": "#121316", "on-tertiary": "#003824", "surface-bright": "#38393c", "on-primary-container": "#554300", "on-error": "#690005", "error": "#ffb4ab", "on-tertiary-fixed-variant": "#005236", "tertiary": "#58e7aa", "on-secondary-container": "#f2d274", "tertiary-fixed-dim": "#4edea3", "on-surface-variant": "#d0c5af", "surface-container": "#1f2022", "secondary": "#e3c467", "background": "#121316", "surface-container-highest": "#343537", "primary": "#f2ca50", "on-primary-fixed-variant": "#574500", "on-primary": "#3c2f00", "primary-container": "#d4af37", "primary-fixed-dim": "#e9c349", "inverse-surface": "#e3e2e5", "surface-container-low": "#1b1c1e", "on-primary-fixed": "#241a00", "on-tertiary-container": "#005035", "on-secondary-fixed": "#231b00", "surface-tint": "#e9c349", "secondary-container": "#705900", "on-secondary-fixed-variant": "#574500", "surface-card": "#14161B", "status-error": "#EF4444", "error-container": "#93000a", "text-secondary": "#9BA0AA" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "margin": "1rem", "gutter": "1rem", "space-lg": "1rem", "space-sm": "0.5rem", "space-xl": "1.5rem", "space-md": "0.75rem", "space-xs": "0.25rem" }, fontFamily: { "data-tabular": ["IBM Plex Mono"], "body-default": ["Manrope"], "label-ui": ["Manrope"], "title-card": ["Manrope"], "timer-display": ["IBM Plex Mono"], "text-secondary": ["Manrope"], "stat-metric": ["Manrope"], "headline-h2": ["Manrope"], "headline-h1": ["Manrope"], "body-medium": ["Manrope"] }, fontSize: { "data-tabular": ["14px", { lineHeight: "18px", fontWeight: "500" }], "body-default": ["15px", { lineHeight: "22px", fontWeight: "400" }], "label-ui": ["12px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "600" }], "title-card": ["17px", { lineHeight: "22px", letterSpacing: "-0.01em", fontWeight: "600" }], "timer-display": ["44px", { lineHeight: "48px", letterSpacing: "-0.02em", fontWeight: "600" }], "text-secondary": ["13px", { lineHeight: "18px", fontWeight: "400" }], "stat-metric": ["28px", { lineHeight: "34px", letterSpacing: "-0.02em", fontWeight: "800" }], "headline-h2": ["20px", { lineHeight: "26px", letterSpacing: "-0.015em", fontWeight: "700" }], "headline-h1": ["26px", { lineHeight: "32px", letterSpacing: "-0.02em", fontWeight: "700" }], "body-medium": ["16px", { lineHeight: "24px", fontWeight: "500" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body-default flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.35)] pt-safe"><div class="h-16 px-margin flex items-center justify-between"><div class="flex flex-col"><span class="font-label-ui text-label-ui uppercase tracking-widest text-primary-container font-semibold">AURUS GYM</span><h1 class="font-headline-h2 text-headline-h2 text-text-primary">Perfil</h1></div><div class="flex items-center gap-space-sm"><button aria-label="Notificações" class="w-11 h-11 flex items-center justify-center rounded-xl bg-surface-elevated text-on-surface-variant hover:text-text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full pb-10">
+<!-- Profile Header Hero Card -->
+<div class="px-margin pt-space-md pb-space-lg">
+<div class="bg-surface-card rounded-2xl p-space-lg shadow-xl relative overflow-hidden">
+<!-- Ambient Gold Glow Accent -->
+<div class="absolute -top-16 -right-16 w-44 h-44 rounded-full bg-primary/10 blur-3xl pointer-events-none"></div>
+<div class="flex items-start justify-between relative z-10 gap-space-md">
+<!-- Avatar Block with Active Ring & Status -->
+<div class="relative shrink-0">
+<div class="w-20 h-20 rounded-full bg-surface-elevated p-1 shadow-md flex items-center justify-center">
+<img class="w-full h-full rounded-full object-cover" data-alt="Portrait of a focused male athlete in dramatic low-key studio lighting with warm golden edge light, short groomed hair, wearing dark athletic apparel against an obsidian black background, cinematic tone." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8jySyDiR0RFkSLKp5lrmhCOh-RJtyoLLwFq6HIK4WZqyceG1S-Nh-0RWDafPWKXWWO7WOZGhmfNnni3GJxzvRFRNDc8jUTfSOez-BBxUf92dWcg3ce_vg4vooF96BX9ozIs_8CUAJ2SoT-g2tD_z9W28vxlgG64xNanJ79a85CBhLS7pOjyWyHbPbhly5XDFux279PiPxa-AZlC5n5FliNnE7Jxr3l6VROcqE-2W4"/>
+</div>
+<!-- Status Badge Indicator -->
+<div class="absolute bottom-0 right-0 w-6 h-6 rounded-full bg-surface-card flex items-center justify-center shadow-md">
+<div class="w-3.5 h-3.5 rounded-full bg-tertiary-container shadow-[0_0_8px_rgba(51,202,144,0.6)]"></div>
+</div>
+</div>
+<!-- Quick Stats Pill (Discreet luxury touch) -->
+<div class="flex items-center gap-space-xs bg-surface-elevated/80 px-3 py-1.5 rounded-full shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+<span class="font-label-ui text-label-ui text-text-primary">Membro Ouro</span>
+</div>
+</div>
+<!-- Athlete Identity & Discipline -->
+<div class="mt-space-md relative z-10">
+<div class="flex items-center gap-space-xs">
+<h2 class="font-headline-h1 text-headline-h1 text-text-primary tracking-tight">João Silva</h2>
+<span class="material-symbols-outlined text-[18px] text-primary-container" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<p class="font-body-default text-text-secondary mt-1">Intermediário · 4 treinos/semana · Hipertrofia</p>
+</div>
+<!-- Quick Metrics Ribbon (Micro numbers) -->
+<div class="grid grid-cols-3 gap-2 mt-space-md pt-space-md bg-surface-elevated/40 rounded-xl p-2.5">
+<div class="flex flex-col items-center justify-center text-center">
+<span class="font-data-tabular text-data-tabular text-text-primary font-semibold">24</span>
+<span class="font-label-ui text-[11px] text-text-secondary uppercase tracking-wider">Treinos</span>
+</div>
+<div class="flex flex-col items-center justify-center text-center">
+<span class="font-data-tabular text-data-tabular text-text-primary font-semibold">95,0<span class="text-[11px] text-text-secondary ml-0.5">kg</span></span>
+<span class="font-label-ui text-[11px] text-text-secondary uppercase tracking-wider">Peso</span>
+</div>
+<div class="flex flex-col items-center justify-center text-center">
+<span class="font-data-tabular text-data-tabular text-primary-container font-semibold">3 <span class="text-[11px] text-text-secondary">anos</span></span>
+<span class="font-label-ui text-[11px] text-text-secondary uppercase tracking-wider">Tempo</span>
+</div>
+</div>
+<!-- Edit Profile Action Button -->
+<div class="mt-space-md pt-space-xs relative z-10">
+<button class="w-full h-11 rounded-xl bg-surface-elevated text-text-primary hover:bg-surface-variant transition-all duration-200 flex items-center justify-center gap-space-xs shadow-sm active:scale-[0.99]" id="btn-edit-profile">
+<span class="material-symbols-outlined text-[18px] text-primary-container">edit</span>
+<span class="font-label-ui text-label-ui text-text-primary">Editar perfil</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Main Settings & Operations Groups -->
+<div class="px-margin flex flex-col gap-space-xl">
+<!-- Group 1: Treinamento -->
+<section class="flex flex-col gap-space-xs">
+<div class="px-1 flex items-center justify-between">
+<span class="font-label-ui text-label-ui uppercase tracking-wider text-text-secondary">Treinamento</span>
+<span class="font-label-ui text-[11px] text-primary-container">Prescrição Ativa</span>
+</div>
+<div class="bg-surface-card rounded-2xl overflow-hidden shadow-md">
+<!-- Item 1.1 -->
+<button class="w-full p-4 flex items-center justify-between text-left hover:bg-surface-elevated/70 active:bg-surface-elevated transition-colors group">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-surface-elevated flex items-center justify-center text-primary-container shrink-0 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[20px]">fitness_center</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-card text-title-card text-text-primary truncate">Minha rotina</span>
+<span class="font-text-secondary text-text-secondary truncate mt-0.5">Divisão ABC · Peito, Costas, Pernas</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[20px] text-text-secondary shrink-0 ml-2 group-hover:translate-x-0.5 transition-transform">chevron_right</span>
+</button>
+<!-- Subtle separator -->
+<div class="h-[1px] bg-surface-elevated mx-4"></div>
+<!-- Item 1.2 -->
+<button class="w-full p-4 flex items-center justify-between text-left hover:bg-surface-elevated/70 active:bg-surface-elevated transition-colors group">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-surface-elevated flex items-center justify-center text-primary-container shrink-0 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-card text-title-card text-text-primary truncate">Dias de treino</span>
+<span class="font-text-secondary text-text-secondary truncate mt-0.5">Seg, Ter, Qua, Sex (4 dias)</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[20px] text-text-secondary shrink-0 ml-2 group-hover:translate-x-0.5 transition-transform">chevron_right</span>
+</button>
+<div class="h-[1px] bg-surface-elevated mx-4"></div>
+<!-- Item 1.3 -->
+<button class="w-full p-4 flex items-center justify-between text-left hover:bg-surface-elevated/70 active:bg-surface-elevated transition-colors group">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-surface-elevated flex items-center justify-center text-primary-container shrink-0 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-card text-title-card text-text-primary truncate">Preferências de exercícios</span>
+<span class="font-text-secondary text-text-secondary truncate mt-0.5">Foco em compostos e pesos livres</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[20px] text-text-secondary shrink-0 ml-2 group-hover:translate-x-0.5 transition-transform">chevron_right</span>
+</button>
+<div class="h-[1px] bg-surface-elevated mx-4"></div>
+<!-- Item 1.4 -->
+<button class="w-full p-4 flex items-center justify-between text-left hover:bg-surface-elevated/70 active:bg-surface-elevated transition-colors group">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-surface-elevated flex items-center justify-center text-primary-container shrink-0 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[20px]">military_tech</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-card text-title-card text-text-primary truncate">Experiência com musculação</span>
+<span class="font-text-secondary text-text-secondary truncate mt-0.5">3 anos · Nível Intermediário</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[20px] text-text-secondary shrink-0 ml-2 group-hover:translate-x-0.5 transition-transform">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- Group 2: Acompanhamento -->
+<section class="flex flex-col gap-space-xs">
+<div class="px-1 flex items-center justify-between">
+<span class="font-label-ui text-label-ui uppercase tracking-wider text-text-secondary">Acompanhamento</span>
+</div>
+<div class="bg-surface-card rounded-2xl overflow-hidden shadow-md">
+<!-- Item 2.1 -->
+<button class="w-full p-4 flex items-center justify-between text-left hover:bg-surface-elevated/70 active:bg-surface-elevated transition-colors group">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-surface-elevated flex items-center justify-center text-primary-container shrink-0 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[20px]">history</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-card text-title-card text-text-primary truncate">Histórico de treinos</span>
+<span class="font-text-secondary text-text-secondary truncate mt-0.5">24 sessões concluídas</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[20px] text-text-secondary shrink-0 ml-2 group-hover:translate-x-0.5 transition-transform">chevron_right</span>
+</button>
+<div class="h-[1px] bg-surface-elevated mx-4"></div>
+<!-- Item 2.2 -->
+<button class="w-full p-4 flex items-center justify-between text-left hover:bg-surface-elevated/70 active:bg-surface-elevated transition-colors group">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-surface-elevated flex items-center justify-center text-primary-container shrink-0 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[20px]">straighten</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-card text-title-card text-text-primary truncate">Medidas e biometria</span>
+<span class="font-text-secondary text-text-secondary truncate mt-0.5">Última pesagem: 95,0 kg</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[20px] text-text-secondary shrink-0 ml-2 group-hover:translate-x-0.5 transition-transform">chevron_right</span>
+</button>
+<div class="h-[1px] bg-surface-elevated mx-4"></div>
+<!-- Item 2.3 -->
+<button class="w-full p-4 flex items-center justify-between text-left hover:bg-surface-elevated/70 active:bg-surface-elevated transition-colors group">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-surface-elevated flex items-center justify-center text-primary-container shrink-0 group-hover:scale-105 transition-transform relative">
+<span class="material-symbols-outlined text-[20px]">view_in_ar</span>
+<span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-tertiary-container"></span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-title-card text-title-card text-text-primary truncate">Scanner corporal 3D</span>
+<span class="bg-surface-elevated px-2 py-0.5 rounded-full text-[10px] font-label-ui uppercase tracking-wider text-tertiary">Novo</span>
+</div>
+<span class="font-text-secondary text-text-secondary truncate mt-0.5">Visualização anatômica ativa</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[20px] text-text-secondary shrink-0 ml-2 group-hover:translate-x-0.5 transition-transform">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- Group 3: Ferramentas -->
+<section class="flex flex-col gap-space-xs">
+<div class="px-1 flex items-center justify-between">
+<span class="font-label-ui text-label-ui uppercase tracking-wider text-text-secondary">Ferramentas</span>
+</div>
+<div class="bg-surface-card rounded-2xl overflow-hidden shadow-md">
+<!-- Item 3.1 -->
+<button class="w-full p-4 flex items-center justify-between text-left hover:bg-surface-elevated/70 active:bg-surface-elevated transition-colors group">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-surface-elevated flex items-center justify-center text-primary shrink-0 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-card text-title-card text-text-primary truncate">Coach IA</span>
+<span class="font-text-secondary text-text-secondary truncate mt-0.5">Assistente pessoal de rotina</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[20px] text-text-secondary shrink-0 ml-2 group-hover:translate-x-0.5 transition-transform">chevron_right</span>
+</button>
+<div class="h-[1px] bg-surface-elevated mx-4"></div>
+<!-- Item 3.2 -->
+<button class="w-full p-4 flex items-center justify-between text-left hover:bg-surface-elevated/70 active:bg-surface-elevated transition-colors group">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-surface-elevated flex items-center justify-center text-primary-container shrink-0 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[20px]">event_available</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-title-card text-title-card text-text-primary truncate">Google Agenda</span>
+<span class="w-2 h-2 rounded-full bg-tertiary-container inline-block"></span>
+</div>
+<span class="font-text-secondary text-text-secondary truncate mt-0.5">Conectado · Sincronização automática</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[20px] text-text-secondary shrink-0 ml-2 group-hover:translate-x-0.5 transition-transform">chevron_right</span>
+</button>
+<div class="h-[1px] bg-surface-elevated mx-4"></div>
+<!-- Item 3.3 -->
+<button class="w-full p-4 flex items-center justify-between text-left hover:bg-surface-elevated/70 active:bg-surface-elevated transition-colors group">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-surface-elevated flex items-center justify-center text-primary-container shrink-0 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[20px]">hub</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-card text-title-card text-text-primary truncate">Integrações</span>
+<span class="font-text-secondary text-text-secondary truncate mt-0.5">Serviços externos e dispositivos</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[20px] text-text-secondary shrink-0 ml-2 group-hover:translate-x-0.5 transition-transform">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- Group 4: Aplicativo -->
+<section class="flex flex-col gap-space-xs">
+<div class="px-1 flex items-center justify-between">
+<span class="font-label-ui text-label-ui uppercase tracking-wider text-text-secondary">Aplicativo</span>
+</div>
+<div class="bg-surface-card rounded-2xl overflow-hidden shadow-md">
+<!-- Item 4.1 -->
+<button class="w-full p-4 flex items-center justify-between text-left hover:bg-surface-elevated/70 active:bg-surface-elevated transition-colors group">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-surface-elevated flex items-center justify-center text-primary-container shrink-0 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-card text-title-card text-text-primary truncate">Configurações</span>
+<span class="font-text-secondary text-text-secondary truncate mt-0.5">Aparência, notificações e som</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[20px] text-text-secondary shrink-0 ml-2 group-hover:translate-x-0.5 transition-transform">chevron_right</span>
+</button>
+<div class="h-[1px] bg-surface-elevated mx-4"></div>
+<!-- Item 4.2 -->
+<button class="w-full p-4 flex items-center justify-between text-left hover:bg-surface-elevated/70 active:bg-surface-elevated transition-colors group">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-surface-elevated flex items-center justify-center text-primary-container shrink-0 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[20px]">cloud_sync</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-card text-title-card text-text-primary truncate">Dados e backup</span>
+<span class="font-text-secondary text-text-secondary truncate mt-0.5">Exportação e segurança local</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[20px] text-text-secondary shrink-0 ml-2 group-hover:translate-x-0.5 transition-transform">chevron_right</span>
+</button>
+<div class="h-[1px] bg-surface-elevated mx-4"></div>
+<!-- Item 4.3 -->
+<button class="w-full p-4 flex items-center justify-between text-left hover:bg-surface-elevated/70 active:bg-surface-elevated transition-colors group">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-surface-elevated flex items-center justify-center text-primary-container shrink-0 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[20px]">help_outline</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-card text-title-card text-text-primary truncate">Ajuda e suporte</span>
+<span class="font-text-secondary text-text-secondary truncate mt-0.5">Dúvidas frequentes e contato</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[20px] text-text-secondary shrink-0 ml-2 group-hover:translate-x-0.5 transition-transform">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- Footer Area: Versioning & Safe Sign Out -->
+<div class="flex flex-col items-center justify-center pt-space-md gap-space-sm text-center">
+<span class="font-data-tabular text-[12px] text-text-secondary opacity-70 tracking-wider">
+        AURUS GYM v2.4.0 · Base Científica
+      </span>
+<!-- Sign Out Trigger -->
+<button class="flex items-center gap-1.5 px-4 py-2 rounded-xl text-status-error/80 hover:text-status-error hover:bg-surface-elevated/60 transition-all font-body-default text-text-secondary" id="btn-logout-trigger">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+<span>Encerrar sessão</span>
+</button>
+</div>
+</div>
+<!-- Logout Confirmation Dialog Overlay (Hidden by default) -->
+<div class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-margin opacity-0 pointer-events-none transition-opacity duration-200" id="logout-modal">
+<div class="bg-surface-elevated rounded-2xl p-space-lg w-full max-w-sm flex flex-col gap-space-md shadow-2xl scale-95 transition-transform duration-200" id="logout-modal-content">
+<div class="w-12 h-12 rounded-full bg-status-error/10 text-status-error flex items-center justify-center mx-auto">
+<span class="material-symbols-outlined text-[26px]">logout</span>
+</div>
+<div class="text-center flex flex-col gap-1">
+<h3 class="font-headline-h2 text-headline-h2 text-text-primary">Encerrar sessão?</h3>
+<p class="font-body-default text-text-secondary">Seus dados locais estão sincronizados com a nuvem.</p>
+</div>
+<div class="flex flex-col gap-2 mt-2">
+<button class="w-full h-12 rounded-xl bg-status-error text-text-primary font-body-medium font-semibold hover:opacity-95 transition-opacity" id="btn-confirm-logout">
+          Sair da conta
+        </button>
+<button class="w-full h-12 rounded-xl bg-surface-variant text-text-primary font-body-medium hover:bg-surface-variant/80 transition-colors" id="btn-cancel-logout">
+          Cancelar
+        </button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  (function() {
+    const trigger = document.getElementById('btn-logout-trigger');
+    const modal = document.getElementById('logout-modal');
+    const modalContent = document.getElementById('logout-modal-content');
+    const cancel = document.getElementById('btn-cancel-logout');
+    const confirm = document.getElementById('btn-confirm-logout');
+    const editBtn = document.getElementById('btn-edit-profile');
+
+    function openModal() {
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+      modal.classList.add('opacity-100', 'pointer-events-auto');
+      modalContent.classList.remove('scale-95');
+      modalContent.classList.add('scale-100');
+    }
+
+    function closeModal() {
+      modal.classList.add('opacity-0', 'pointer-events-none');
+      modal.classList.remove('opacity-100', 'pointer-events-auto');
+      modalContent.classList.add('scale-95');
+      modalContent.classList.remove('scale-100');
+    }
+
+    if (trigger) trigger.addEventListener('click', openModal);
+    if (cancel) cancel.addEventListener('click', closeModal);
+    if (confirm) {
+      confirm.addEventListener('click', function() {
+        confirm.innerHTML = '<span class="material-symbols-outlined animate-spin text-[18px]">progress_activity</span>';
+        setTimeout(closeModal, 600);
+      });
+    }
+
+    if (modal) {
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal) closeModal();
+      });
+    }
+
+    if (editBtn) {
+      editBtn.addEventListener('click', function() {
+        this.classList.add('opacity-80');
+        setTimeout(() => this.classList.remove('opacity-80'), 150);
+      });
+    }
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-4px_16px_rgba(0,0,0,0.45)]" data-active-classes="text-primary-container font-semibold"><div class="flex justify-around items-center h-16 px-space-xs"><a class="flex flex-col items-center justify-center min-w-[56px] h-12 text-text-secondary hover:text-text-primary transition-colors" data-path="inicio" href="#"><span class="material-symbols-outlined text-[22px]">home</span><span class="font-label-ui text-label-ui">Início</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 text-text-secondary hover:text-text-primary transition-colors" data-path="treinar" href="#"><span class="material-symbols-outlined text-[22px]">fitness_center</span><span class="font-label-ui text-label-ui">Treinar</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 text-text-secondary hover:text-text-primary transition-colors" data-path="evolucao" href="#"><span class="material-symbols-outlined text-[22px]">monitoring</span><span class="font-label-ui text-label-ui">Evolução</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 text-text-secondary hover:text-text-primary transition-colors" data-path="exercicios" href="#"><span class="material-symbols-outlined text-[22px]">format_list_bulleted</span><span class="font-label-ui text-label-ui">Exercícios</span></a><a aria-current="page" class="flex flex-col items-center justify-center min-w-[56px] h-12 transition-colors text-primary-container font-semibold" data-path="perfil" href="#"><span class="material-symbols-outlined text-[22px]">account_circle</span><span class="font-label-ui text-label-ui">Perfil</span></a></div></nav></body></html>

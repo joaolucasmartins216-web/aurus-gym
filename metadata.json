@@ -1,0 +1,8 @@
+{
+  "name": "AUREUS // Forja Corporal 3D",
+  "description": "Sistema avançado de engenharia corporal baseado na Proporção Áurea (Φ = 1.618) e Fórmula de McCallum com Avatar 3D Holográfico, Modo Arena ao vivo e IA Biomecânica.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
