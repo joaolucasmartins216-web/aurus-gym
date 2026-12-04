@@ -79,7 +79,6 @@ interface EvolutionViewProps {
       | 'executar'
       | 'ia'
       | 'evolucao'
-      | 'workspace'
       | 'perfil'
   ) => void;
 }

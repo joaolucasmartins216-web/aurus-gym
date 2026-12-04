@@ -374,15 +374,6 @@ export function DashboardHomeView({
 
         <button
           type="button"
-          onClick={() => onNavigateTab('workspace')}
-          className="shrink-0 whitespace-nowrap min-h-[44px] flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#1A1D24] card-border text-[#F4F5F7] hover:text-[#D4AF37] transition-colors text-[13px] font-semibold cursor-pointer"
-        >
-          <Calendar className="w-[18px] h-[18px] text-[#9CA3AF] shrink-0" />
-          <span>Agenda</span>
-        </button>
-
-        <button
-          type="button"
           onClick={() => onNavigateTab('questionario')}
           className="shrink-0 whitespace-nowrap min-h-[44px] flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#1A1D24] card-border text-[#F4F5F7] hover:text-[#D4AF37] transition-colors text-[13px] font-semibold cursor-pointer"
         >

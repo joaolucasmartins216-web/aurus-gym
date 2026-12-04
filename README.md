@@ -1,20 +1,54 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# AURUS GYM
 
-# Run and deploy your AI Studio app
+App de musculação com análise de proporção áurea (Índice de Adonis e McCallum),
+treino guiado, evolução e scanner corporal 3D. Feito em React + TypeScript + Vite,
+empacotado para Android com Capacitor.
 
-This contains everything you need to run your app locally.
+**Funciona 100% offline:** todos os dados ficam salvos no próprio celular
+(`localStorage` espelhado no armazenamento nativo do Android via `@capacitor/preferences`).
 
-View your app in AI Studio: https://ai.studio/apps/75755843-0e99-4205-ad67-34c8e65ef487
+## Rodar no computador
 
-## Run Locally
+```powershell
+npm install
+npm run dev
+```
 
-**Prerequisites:**  Node.js
+Abra o endereço que aparecer (ex.: `http://localhost:5173`). Para ver como no celular,
+use o modo de dispositivo móvel do navegador (F12 → ícone de celular).
 
+O comando também mostra um endereço de rede (ex.: `http://192.168.x.x:5173`): abrindo-o
+no navegador do celular, na mesma rede Wi‑Fi, dá para testar sem gerar APK.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Verificar antes de gerar o APK
+
+```powershell
+npm run check
+```
+
+Roda a checagem de tipos, os testes e a compilação.
+
+## Gerar e instalar o APK (Android)
+
+Pré-requisito: [Android Studio](https://developer.android.com/studio) instalado
+(ele traz o Java e o Android SDK).
+
+```powershell
+npm run android:sync
+npm run android:open
+```
+
+No Android Studio: **Build → Build App Bundle(s) / APK(s) → Build APK(s)**, ou conecte o
+celular por USB (com depuração USB ativada) e clique em **Run**.
+
+## Estrutura
+
+| Pasta | Conteúdo |
+| --- | --- |
+| `src/components/` | Telas e componentes visuais |
+| `src/utils/` | Regras de negócio puras (cálculos, sessão de treino, evolução, catálogo) e seus testes |
+| `src/utils/storage.ts` | Camada de dados local — ponto único para plugar login/banco no futuro |
+| `src/utils/localCoachEngine.ts` | Coach offline (gera treinos, troca exercícios, responde dúvidas) |
+| `src/utils/capacitorBridge.ts` | Integração com o Android (botão voltar, teclado, barra de status, exportar arquivos) |
+| `android/` | Projeto nativo Android gerado pelo Capacitor |
+| `docs/` | Referências de design e capturas da versão do Google AI Studio (não entram no app) |

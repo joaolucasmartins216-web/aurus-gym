@@ -6,7 +6,6 @@ import {
   resolveAndroidBackAction,
   resolveApiEndpoint
 } from './capacitorBridge';
-import { getGoogleAuthEnvironmentStatus } from './googleAuth';
 
 const BASE_BACK_STATE: BackNavigationStateSnapshot = {
   activeTab: 'inicio',
@@ -119,7 +118,7 @@ test('resolveAndroidBackAction closes open modals first, then subviews, then tab
   });
 });
 
-test('isRunningInAndroidWebView and getGoogleAuthEnvironmentStatus detect Android WebView user agents', () => {
+test('isRunningInAndroidWebView detects Android WebView user agents', () => {
   const androidWebViewUA =
     'Mozilla/5.0 (Linux; Android 14; Pixel 8 Build/UQ1A.240205.004; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/122.0.6261.64 Mobile Safari/537.36';
   const chromeMobileUA =
@@ -127,13 +126,4 @@ test('isRunningInAndroidWebView and getGoogleAuthEnvironmentStatus detect Androi
 
   assert.equal(isRunningInAndroidWebView(androidWebViewUA), true);
   assert.equal(isRunningInAndroidWebView(chromeMobileUA), false);
-
-  const wvStatus = getGoogleAuthEnvironmentStatus(androidWebViewUA);
-  assert.equal(wvStatus.isAndroidWebView, true);
-  assert.equal(wvStatus.popupSupported, false);
-  assert.ok(wvStatus.warningMessage && wvStatus.warningMessage.includes('disallowed_useragent'));
-
-  const webStatus = getGoogleAuthEnvironmentStatus(chromeMobileUA);
-  assert.equal(webStatus.isAndroidWebView, false);
-  assert.equal(webStatus.popupSupported, true);
 });

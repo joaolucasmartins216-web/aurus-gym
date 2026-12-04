@@ -306,31 +306,3 @@ export interface BackupData {
   preferences?: AppPreferences;
 }
 
-export interface GoogleCalendarEvent {
-  id: string;
-  summary: string;
-  description?: string;
-  start: {
-    dateTime?: string;
-    date?: string;
-    timeZone?: string;
-  };
-  end: {
-    dateTime?: string;
-    date?: string;
-    timeZone?: string;
-  };
-  location?: string;
-  htmlLink?: string;
-}
-
-export interface GoogleGmailMessage {
-  id: string;
-  threadId: string;
-  snippet?: string;
-  subject?: string;
-  from?: string;
-  date?: string;
-  internalDate?: string;
-}
-

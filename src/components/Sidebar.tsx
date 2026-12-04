@@ -27,7 +27,6 @@ interface SidebarProps {
   onQuickReformulateWeek: () => void;
   isGeneratingAi: boolean;
   onOpenWizard: () => void;
-  googleUser?: any;
 }
 
 export function Sidebar({
@@ -41,8 +40,7 @@ export function Sidebar({
   onOpenDailyGuide,
   onQuickReformulateWeek,
   isGeneratingAi,
-  onOpenWizard,
-  googleUser
+  onOpenWizard
 }: SidebarProps) {
   const navItems = [
     {
@@ -84,13 +82,6 @@ export function Sidebar({
       sub: 'Mapeamento corporal e simetria',
       icon: Eye,
       badge: `${goldenAnalysis.redZones.length} Foco`
-    },
-    {
-      id: 'workspace',
-      label: 'Agenda e integrações',
-      sub: 'Google Agenda e notificações',
-      icon: CalendarDays,
-      badge: googleUser ? 'Conectado' : 'Google'
     }
   ];
 

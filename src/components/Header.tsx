@@ -25,7 +25,6 @@ export function Header({
     evolucao: 'Evolução',
     ia: 'Exercícios',
     scanner: 'Scanner 3D',
-    workspace: 'Agenda',
     perfil: 'Perfil',
     questionario: 'Medidas & Biometria'
   };

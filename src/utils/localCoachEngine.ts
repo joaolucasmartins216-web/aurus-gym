@@ -1,43 +1,10 @@
+/**
+ * Motor local (offline) do Coach AURUS: gera treinos, trocas de exercício e respostas
+ * sem depender de internet. Quando houver backend, um serviço remoto pode ser plugado
+ * por cima destas funções mantendo-as como fallback.
+ */
 import { BiometricMetrics, GoldenAnalysis, UserProfile, WorkoutDay, ExerciseItem } from '../types';
 import { ALL_WEEK_DAYS, HYBRID_WORKOUT_TEMPLATE } from './constants';
-import { resolveApiEndpoint } from './capacitorBridge';
-
-export async function requestGeminiApi(payload: any): Promise<string> {
-  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-    throw new Error('Dispositivo offline. Usando motor biomecânico local do AURUS GYM.');
-  }
-
-  const endpoint = resolveApiEndpoint('/api/gemini/generate');
-  if (!endpoint) {
-    throw new Error(
-      'VITE_API_BASE_URL remota não configurada para o APK. Usando recalibração biomecânica local.'
-    );
-  }
-
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 10000);
-
-  try {
-    const response = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-      signal: controller.signal
-    });
-
-    if (!response.ok) {
-      throw new Error(`Server returned HTTP ${response.status}`);
-    }
-
-    const data = await response.json();
-    if (data.fallback) {
-      throw new Error(data.text || 'Fallback mode');
-    }
-    return data.text || '';
-  } finally {
-    clearTimeout(timeoutId);
-  }
-}
 
 export function generateAlgorithmicWorkoutPlan(
   profile: UserProfile,

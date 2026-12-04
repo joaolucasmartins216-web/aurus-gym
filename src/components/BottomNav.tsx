@@ -44,7 +44,7 @@ export function BottomNav({
     },
     {
       id: 'perfil',
-      matchIds: ['perfil', 'questionario', 'workspace'],
+      matchIds: ['perfil', 'questionario'],
       label: 'Perfil',
       icon: User
     }

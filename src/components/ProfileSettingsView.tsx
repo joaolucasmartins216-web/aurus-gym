@@ -71,18 +71,11 @@ interface ProfileSettingsViewProps {
   onClearDemoCheckins: () => void;
   onResetWorkoutHistory: () => void;
   isSessionActive: boolean;
-  googleUser: {
-    name?: string;
-    email?: string;
-    photoURL?: string;
-  } | null;
-  onLogoutGoogle: () => void;
   onNavigateToRoutine: () => void;
   onNavigateToCoachIa: () => void;
   onNavigateToHistory: () => void;
   onNavigateToBiometrics: () => void;
   onNavigateToScanner3D: () => void;
-  onNavigateToWorkspace: () => void;
   onOpenOnboardingTour: () => void;
   onShowToast: (msg: string, type?: 'emerald' | 'rose' | 'gold') => void;
 }
@@ -143,14 +136,11 @@ export function ProfileSettingsView({
   onClearDemoCheckins,
   onResetWorkoutHistory,
   isSessionActive,
-  googleUser,
-  onLogoutGoogle,
   onNavigateToRoutine,
   onNavigateToCoachIa,
   onNavigateToHistory,
   onNavigateToBiometrics,
   onNavigateToScanner3D,
-  onNavigateToWorkspace,
   onOpenOnboardingTour,
   onShowToast
 }: ProfileSettingsViewProps) {
@@ -353,18 +343,9 @@ export function ProfileSettingsView({
         <section className="flex flex-col items-center pt-1 pb-2">
           <div className="relative">
             <div className="w-24 h-24 rounded-full p-[2px] bg-gradient-to-tr from-[#D4AF37] via-[#D4AF37]/40 to-[#1A1D24]">
-              {googleUser?.photoURL ? (
-                <img
-                  src={googleUser.photoURL}
-                  alt={draftName || 'Atleta'}
-                  className="w-full h-full rounded-full object-cover border-2 border-[#08090C]"
-                  referrerPolicy="no-referrer"
-                />
-              ) : (
-                <div className="w-full h-full rounded-full bg-[#13151A] border-2 border-[#08090C] flex items-center justify-center text-2xl font-extrabold text-[#D4AF37]">
-                  {initials}
-                </div>
-              )}
+              <div className="w-full h-full rounded-full bg-[#13151A] border-2 border-[#08090C] flex items-center justify-center text-2xl font-extrabold text-[#D4AF37]">
+                {initials}
+              </div>
             </div>
           </div>
           <p className="mt-3 text-sm font-bold text-[#F4F5F7]">
@@ -420,35 +401,6 @@ export function ProfileSettingsView({
               </div>
             </div>
 
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#9CA3AF]">
-                  Conta Google Workspace
-                </span>
-                <span className="text-[11px] text-[#9CA3AF]">
-                  {googleUser?.email ? 'Sincronizado' : 'Opcional'}
-                </span>
-              </div>
-              {googleUser?.email ? (
-                <div className="w-full h-12 bg-[#0E1015] border border-white/[0.04] rounded-xl px-4 flex items-center justify-between text-sm text-[#9CA3AF]">
-                  <span className="truncate">{googleUser.email}</span>
-                  <Shield className="w-4 h-4 text-[#D4AF37] shrink-0" />
-                </div>
-              ) : (
-                <div className="w-full bg-[#0E1015] border border-white/[0.05] rounded-xl p-3 flex items-center justify-between gap-2">
-                  <span className="text-xs text-[#9CA3AF]">
-                    Nenhuma conta Google conectada
-                  </span>
-                  <button
-                    type="button"
-                    onClick={onNavigateToWorkspace}
-                    className="px-3 py-1.5 rounded-lg bg-[#1A1D24] hover:bg-[#232732] text-xs font-bold text-[#D4AF37] transition-colors cursor-pointer shrink-0"
-                  >
-                    Conectar
-                  </button>
-                </div>
-              )}
-            </div>
           </section>
 
           {/* 2. Preferências de Treinamento */}
@@ -1314,18 +1266,9 @@ export function ProfileSettingsView({
         <div className="flex items-start justify-between gap-3">
           <div className="relative">
             <div className="w-20 h-20 rounded-full p-[2px] bg-gradient-to-tr from-[#D4AF37] via-[#D4AF37]/40 to-[#1A1D24]">
-              {googleUser?.photoURL ? (
-                <img
-                  src={googleUser.photoURL}
-                  alt={profile.nome}
-                  className="w-full h-full rounded-full object-cover border-2 border-[#08090C]"
-                  referrerPolicy="no-referrer"
-                />
-              ) : (
-                <div className="w-full h-full rounded-full bg-[#1A1D24] border-2 border-[#08090C] flex items-center justify-center text-xl font-extrabold text-[#D4AF37]">
-                  {initials}
-                </div>
-              )}
+              <div className="w-full h-full rounded-full bg-[#1A1D24] border-2 border-[#08090C] flex items-center justify-center text-xl font-extrabold text-[#D4AF37]">
+                {initials}
+              </div>
             </div>
             <span
               className="w-4 h-4 rounded-full bg-[#10B981] border-2 border-[#13151A] absolute bottom-0.5 right-0.5"
@@ -1500,21 +1443,16 @@ export function ProfileSettingsView({
             onClick={onNavigateToCoachIa}
           />
           <ProfileNavRow
-            icon={Calendar}
-            title="Google Agenda"
-            subtitle={
-              googleUser?.email
-                ? `Conectado · ${googleUser.email}`
-                : 'Desconectado · Agende seus treinos na nuvem'
+            icon={Shield}
+            title="Conta e sincronização"
+            subtitle="Seus dados ficam salvos neste aparelho · Login em breve"
+            badge="EM BREVE"
+            onClick={() =>
+              onShowToast(
+                'Login e sincronização na nuvem chegam numa próxima versão. Por enquanto, use Dados e backup.',
+                'gold'
+              )
             }
-            statusDot={googleUser ? 'emerald' : undefined}
-            onClick={onNavigateToWorkspace}
-          />
-          <ProfileNavRow
-            icon={BookOpen}
-            title="Integrações"
-            subtitle="Google Agenda e Gmail OAuth"
-            onClick={onNavigateToWorkspace}
           />
         </div>
       </section>
@@ -1554,17 +1492,6 @@ export function ProfileSettingsView({
         <div className="font-mono text-[11px] text-[#9CA3AF]">
           AURUS GYM • Base Biomecânica & Proporção Áurea
         </div>
-
-        {googleUser && (
-          <button
-            type="button"
-            onClick={onLogoutGoogle}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#13151A] hover:bg-rose-950/40 border border-white/[0.06] text-xs font-semibold text-[#9CA3AF] hover:text-rose-300 transition-colors cursor-pointer"
-          >
-            <LogOut className="w-3.5 h-3.5" />
-            <span>Desconectar conta Google</span>
-          </button>
-        )}
       </footer>
     </div>
   );

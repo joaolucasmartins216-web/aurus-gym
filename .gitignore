@@ -7,5 +7,10 @@ coverage/
 .env*
 !.env.example
 
+# Sobras do Google AI Studio (não usar mais)
 firebase-applet-config.json
 .aistudio/
+
+# APKs gerados
+*.apk
+*.aab

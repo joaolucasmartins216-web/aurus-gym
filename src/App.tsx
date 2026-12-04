@@ -57,9 +57,8 @@ import {
 import {
   generateAlgorithmicCoachReply,
   generateAlgorithmicExerciseSwap,
-  generateAlgorithmicWorkoutPlan,
-  requestGeminiApi
-} from './utils/geminiService';
+  generateAlgorithmicWorkoutPlan
+} from './utils/localCoachEngine';
 import { Sidebar } from './components/Sidebar';
 import { Header } from './components/Header';
 import { BiometricsWizard } from './components/BiometricsWizard';
@@ -68,7 +67,6 @@ import { ArenaView } from './components/ArenaView';
 import { ExercisesLibraryView } from './components/ExercisesLibraryView';
 import { EvolutionView } from './components/EvolutionView';
 import { DailyGuideModal } from './components/DailyGuideModal';
-import { GoogleWorkspaceView } from './components/GoogleWorkspaceView';
 import { BottomNav } from './components/BottomNav';
 import { DashboardHomeView } from './components/DashboardHomeView';
 import { WorkoutSummaryModal } from './components/WorkoutSummaryModal';
@@ -81,8 +79,6 @@ import {
   AiReformulateProtectionModal,
   BackupImportConfirmModal
 } from './components/ResumeSessionModal';
-import type { User } from 'firebase/auth';
-import { initAuth, logoutGoogle } from './utils/googleAuth';
 import { getWeekdayIdFromTimestamp, isDemoCheckin } from './utils/dashboardLogic';
 import {
   adjustRestTimerState,
@@ -115,23 +111,6 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [notification, setNotification] = useState<{ message: string; type: 'emerald' | 'rose' | 'gold' } | null>(null);
   const [showDailyGuideModal, setShowDailyGuideModal] = useState(false);
-
-  // Google Workspace Auth State (In-Memory Only, never stored in localStorage)
-  const [googleUser, setGoogleUser] = useState<User | null>(null);
-  const [googleAccessToken, setGoogleAccessToken] = useState<string | null>(null);
-
-  // Listen for Google Auth state changes
-  useEffect(() => {
-    const unsubscribe = initAuth((user, token) => {
-      setGoogleUser(user);
-      setGoogleAccessToken(token);
-    });
-    return () => {
-      if (typeof unsubscribe === 'function') {
-        unsubscribe();
-      }
-    };
-  }, []);
 
   // Profile & Biometrics
   const [profile, setProfile] = useState<UserProfile>(loadProfile);
@@ -1203,30 +1182,16 @@ export default function App() {
     );
 
     try {
-      const prompt = `Reformule o treino do atleta ${profile.nome} (${options.scope === 'day' ? 'apenas hoje' : 'semana toda'}). Pedido: ${options.customPrompt || 'Otimizar divisão biomecânica'}`;
-      const systemInstruction = 'Você é o Arquiteto Biomecânico do AUREUS (Proporção Áurea Phi = 1.618 e Fórmula de McCallum). Retorne um array JSON de treinos.';
-
-      const payload = {
-        contents: [{ role: 'user', parts: [{ text: prompt }] }],
-        systemInstruction: { parts: [{ text: systemInstruction }] },
-        generationConfig: { responseMimeType: 'application/json' }
-      };
-
-      let newWorkouts: WorkoutDay[];
-      try {
-        const text = await requestGeminiApi(payload);
-        newWorkouts = JSON.parse(text);
-      } catch {
-        newWorkouts = generateAlgorithmicWorkoutPlan(
-          profile,
-          metrics,
-          goldenAnalysis,
-          activeSelectedDays,
-          options.scope,
-          currentDayWorkout?.id,
-          options.customPrompt
-        );
-      }
+      // Motor local (offline). Ponto de extensão futuro: trocar por um serviço remoto.
+      const newWorkouts: WorkoutDay[] = generateAlgorithmicWorkoutPlan(
+        profile,
+        metrics,
+        goldenAnalysis,
+        activeSelectedDays,
+        options.scope,
+        currentDayWorkout?.id,
+        options.customPrompt
+      );
 
       const applied = applyAiReformulationWithSessionProtection({
         currentCustomWorkouts: customAiWorkouts,
@@ -1299,25 +1264,7 @@ export default function App() {
 
     setSwappingExerciseId(exercise.id);
     try {
-      const prompt = `Substitua o exercício ${exercise.name} (alvo: ${exercise.targetGroup}) por outro equivalente. Motivo: ${reason}`;
-      const payload = {
-        contents: [{ role: 'user', parts: [{ text: prompt }] }],
-        generationConfig: { responseMimeType: 'application/json' }
-      };
-
-      let newEx: ExerciseItem;
-      try {
-        const text = await requestGeminiApi(payload);
-        const data = JSON.parse(text);
-        newEx = {
-          ...exercise,
-          ...data,
-          id: `ex_swap_${Date.now()}`,
-          targetGroup: exercise.targetGroup
-        };
-      } catch {
-        newEx = generateAlgorithmicExerciseSwap(exercise, reason);
-      }
+      const newEx: ExerciseItem = generateAlgorithmicExerciseSwap(exercise, reason);
 
       const baseList = customAiWorkouts ? [...customAiWorkouts] : [...HYBRID_WORKOUT_TEMPLATE];
       const updatedList = baseList.map((day) => {
@@ -1359,23 +1306,7 @@ export default function App() {
     setIsAskingCoach(true);
 
     try {
-      const payload = {
-        contents: [{ role: 'user', parts: [{ text: question }] }],
-        systemInstruction: {
-          parts: [
-            {
-              text: `Você é o Coach Biomecânico do AUREUS (Proporção Áurea Phi = 1.618 e McCallum). Responda ao atleta ${profile.nome} em até 150 palavras com foco em simetria e técnica.`
-            }
-          ]
-        }
-      };
-
-      let reply: string;
-      try {
-        reply = await requestGeminiApi(payload);
-      } catch {
-        reply = generateAlgorithmicCoachReply(question, profile, metrics, goldenAnalysis);
-      }
+      const reply = generateAlgorithmicCoachReply(question, profile, metrics, goldenAnalysis);
 
       setAiCoachMessages((prev) => [...prev, { role: 'assistant', text: reply }]);
     } catch {
@@ -1761,7 +1692,6 @@ export default function App() {
           setActiveTab('questionario');
           setWizardStep(1);
         }}
-        googleUser={googleUser}
       />
 
       {/* DAILY GUIDE MODAL */}
@@ -1842,7 +1772,6 @@ export default function App() {
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
           onOpenDailyGuide={() => setShowDailyGuideModal(true)}
           userName={profile.nome}
-          userPhotoUrl={googleUser?.photoURL}
         />
 
         <main className="flex-1 px-4 sm:px-6 pt-4 pb-28 lg:pb-8 max-w-7xl w-full mx-auto space-y-5 sm:space-y-6">
@@ -1907,21 +1836,6 @@ export default function App() {
               isSessionActive={
                 stopwatch.status !== 'not_started' || activeSessionStats.completedSets > 0
               }
-              googleUser={
-                googleUser
-                  ? {
-                      name: googleUser.displayName || undefined,
-                      email: googleUser.email || undefined,
-                      photoURL: googleUser.photoURL || undefined
-                    }
-                  : null
-              }
-              onLogoutGoogle={async () => {
-                await logoutGoogle();
-                setGoogleUser(null);
-                setGoogleAccessToken(null);
-                showToast('Conta Google desconectada.', 'gold');
-              }}
               onNavigateToRoutine={() => {
                 setInitialExercisesSubView('routine');
                 setActiveTab('ia');
@@ -1940,9 +1854,6 @@ export default function App() {
               }}
               onNavigateToScanner3D={() => {
                 setActiveTab('scanner');
-              }}
-              onNavigateToWorkspace={() => {
-                setActiveTab('workspace');
               }}
               onOpenOnboardingTour={() => {
                 setShowOnboardingModal(true);
@@ -2126,32 +2037,6 @@ export default function App() {
               initialSubView={initialExercisesSubView}
               onClearInitialSubView={() => setInitialExercisesSubView(null)}
               onApplyPreviewWorkouts={handleApplyPreviewWorkouts}
-            />
-          )}
-
-          {/* TAB: GOOGLE WORKSPACE (CALENDAR & GMAIL) */}
-          {activeTab === 'workspace' && (
-            <GoogleWorkspaceView
-              user={googleUser}
-              accessToken={googleAccessToken}
-              onAuthSuccess={(user, token) => {
-                setGoogleUser(user);
-                setGoogleAccessToken(token);
-              }}
-              onLogout={() => {
-                setGoogleUser(null);
-                setGoogleAccessToken(null);
-              }}
-              profile={profile}
-              goldenAnalysis={goldenAnalysis}
-              dynamicWorkouts={dynamicWorkouts}
-              onShowToast={showToast}
-              preferences={preferences}
-              onUpdatePreferences={setPreferences}
-              onBackToProfile={() => {
-                setProfileSubView('profile_home');
-                setActiveTab('perfil');
-              }}
             />
           )}
 
