@@ -214,7 +214,7 @@ export function resolveAndroidBackAction(
 
 /**
  * Inicializa os recursos nativos do Capacitor no Android:
- * - StatusBar escura (#08090C)
+ * - StatusBar escura (#080807)
  * - SplashScreen auto-hide seguro
  * - Ajuste automático de scroll para inputs quando o teclado virtual abre
  * - Listeners de botão Voltar do Android e ciclo de vida (background/resume)
@@ -229,7 +229,7 @@ export function initCapacitorNativeShell(callbacks: {
   // Configuração de StatusBar e SplashScreen quando em dispositivo nativo
   if (isNativePlatform()) {
     StatusBar.setStyle({ style: Style.Dark }).catch(() => {});
-    StatusBar.setBackgroundColor({ color: '#08090C' }).catch(() => {});
+    StatusBar.setBackgroundColor({ color: '#080807' }).catch(() => {});
     SplashScreen.hide().catch(() => {});
   }
 

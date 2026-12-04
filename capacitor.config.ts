@@ -5,9 +5,9 @@ const config: CapacitorConfig = {
   appId: 'com.aurusgym.app',
   appName: 'AURUS GYM',
   webDir: 'dist',
-  backgroundColor: '#08090C',
+  backgroundColor: '#080807',
   android: {
-    backgroundColor: '#08090C',
+    backgroundColor: '#080807',
     allowMixedContent: false,
     captureInput: true,
     webContentsDebuggingEnabled: false
@@ -16,7 +16,7 @@ const config: CapacitorConfig = {
     SplashScreen: {
       launchShowDuration: 1200,
       launchAutoHide: true,
-      backgroundColor: '#08090C',
+      backgroundColor: '#080807',
       androidSplashResourceName: 'splash_dark',
       androidScaleType: 'CENTER_CROP',
       showSpinner: false,
@@ -25,7 +25,7 @@ const config: CapacitorConfig = {
     },
     StatusBar: {
       style: 'DARK',
-      backgroundColor: '#08090C',
+      backgroundColor: '#080807',
       overlaysWebView: false
     },
     Keyboard: {
