@@ -5,7 +5,7 @@ import { Keyboard } from '@capacitor/keyboard';
 import { SplashScreen } from '@capacitor/splash-screen';
 import { Filesystem, Directory, Encoding } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
-import { ProfileSubView } from '../components/ProfileSettingsView';
+import type { ProfileSubView } from '../components/ProfileSettingsView';
 
 /**
  * Detecta se o aplicativo está rodando dentro do container nativo Capacitor (Android/iOS).

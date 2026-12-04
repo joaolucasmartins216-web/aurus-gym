@@ -1,30 +1,18 @@
-import React, { useState, useEffect, useMemo, useRef, useCallback, ChangeEvent } from 'react';
-import { Flame, Sparkles } from 'lucide-react';
+import React, { Suspense, lazy, useState, useEffect, useMemo, useRef, useCallback, ChangeEvent } from 'react';
 import {
   ActiveWorkoutSession,
-  AppPreferences,
   BackupData,
   BiometricMetrics,
   BodyPartKey,
-  CatalogExercise,
-  CheckinRecord,
   CompletedWorkout,
   ExerciseItem,
-  RestTimerState,
   SetLog,
-  StopwatchState,
   UserProfile,
   WorkoutDay
 } from './types';
 import { calculateGoldenAnalysis } from './utils/goldenMath';
-import { ALL_WEEK_DAYS, DEFAULT_PROFILE, DEFAULT_METRICS, INITIAL_AI_WORKOUTS, HYBRID_WORKOUT_TEMPLATE } from './utils/constants';
+import { ALL_WEEK_DAYS, HYBRID_WORKOUT_TEMPLATE } from './utils/constants';
 import { exportFullBackupJSON, repository, validateBackupPayload } from './data';
-import {
-  BackNavigationStateSnapshot,
-  initCapacitorNativeShell,
-  minimizeNativeApp,
-  resolveAndroidBackAction
-} from './utils/capacitorBridge';
 import {
   buildExerciseCatalog,
   synthesizeCatalogEntryFromWorkoutItem
@@ -36,44 +24,55 @@ import {
 } from './utils/localCoachEngine';
 import { Sidebar } from './components/Sidebar';
 import { Header } from './components/Header';
-import { BiometricsWizard } from './components/BiometricsWizard';
-import { Scanner3DView } from './components/Scanner3DView';
 import { ArenaView } from './components/ArenaView';
-import { ExercisesLibraryView } from './components/ExercisesLibraryView';
-import { EvolutionView } from './components/EvolutionView';
 import { DailyGuideModal } from './components/DailyGuideModal';
 import { BottomNav } from './components/BottomNav';
 import { DashboardHomeView } from './components/DashboardHomeView';
 import { WorkoutSummaryModal } from './components/WorkoutSummaryModal';
-import {
-  ProfileSettingsView,
-  ProfileSubView
-} from './components/ProfileSettingsView';
+import type { ProfileSubView } from './components/ProfileSettingsView';
 import { OnboardingFlowModal } from './components/OnboardingFlowModal';
 import {
   AiReformulateProtectionModal,
   BackupImportConfirmModal
 } from './components/ResumeSessionModal';
-import { getWeekdayIdFromTimestamp, isDemoCheckin } from './utils/dashboardLogic';
+import { isDemoCheckin } from './utils/dashboardLogic';
 import {
-  adjustRestTimerState,
   applyAiReformulationWithSessionProtection,
   canSwapExerciseInSession,
   computeMainElapsedSec,
-  computeRestRemainingSec,
   countCompletedSetsInSession,
   createInitialRestTimerState,
   createInitialStopwatchState,
   createSessionId,
   finalizeWorkoutSessionIdempotent,
-  skipRestTimerState,
   startRestTimerState,
   startStopwatchState,
-  syncRestTimerState,
-  togglePauseRestTimerState,
   toggleSetCompletionPure,
   toggleStopwatchState
 } from './utils/sessionEngine';
+import { RestFinishedBanner, ToastBanner } from './app/AppBanners';
+import { useAndroidShell } from './app/useAndroidShell';
+import { usePersistedState } from './app/usePersistedState';
+import { useScreenWakeLock } from './app/useScreenWakeLock';
+import { useToast } from './app/useToast';
+import { useWorkoutClock } from './app/useWorkoutClock';
+import {
+  buildCheckinRecord,
+  buildDemoCheckins,
+  buildDynamicWorkouts,
+  buildFreshSetsForExercise,
+  pickInitialDayId,
+  resolveActiveDays
+} from './app/workoutPlan';
+
+// Telas abertas com menos frequência: carregadas só quando o usuário entra nelas.
+const lazyNamed = <T extends Record<string, any>, K extends keyof T>(loader: () => Promise<T>, name: K) =>
+  lazy(() => loader().then((m) => ({ default: m[name] })));
+const BiometricsWizard = lazyNamed(() => import('./components/BiometricsWizard'), 'BiometricsWizard');
+const Scanner3DView = lazyNamed(() => import('./components/Scanner3DView'), 'Scanner3DView');
+const ExercisesLibraryView = lazyNamed(() => import('./components/ExercisesLibraryView'), 'ExercisesLibraryView');
+const EvolutionView = lazyNamed(() => import('./components/EvolutionView'), 'EvolutionView');
+const ProfileSettingsView = lazyNamed(() => import('./components/ProfileSettingsView'), 'ProfileSettingsView');
 
 export default function App() {
   // Load persisted incomplete session once on boot
@@ -84,12 +83,12 @@ export default function App() {
     initialPersistedSession ? 'executar' : 'inicio'
   );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [notification, setNotification] = useState<{ message: string; type: 'emerald' | 'rose' | 'gold' } | null>(null);
+  const { notification, showToast } = useToast();
   const [showDailyGuideModal, setShowDailyGuideModal] = useState(false);
 
   // Profile & Biometrics
-  const [profile, setProfile] = useState<UserProfile>(() => repository.get('profile'));
-  const [metrics, setMetrics] = useState<BiometricMetrics>(() => repository.get('metrics'));
+  const [profile, setProfile] = usePersistedState('profile');
+  const [metrics, setMetrics] = usePersistedState('metrics');
   const [wizardStep, setWizardStep] = useState(1);
   const [onboardingCompleted, setOnboardingCompleted] = useState<boolean>(() => repository.get('onboardingDone'));
   const [isSavingMetrics, setIsSavingMetrics] = useState(false);
@@ -98,26 +97,12 @@ export default function App() {
   const [selectedPartKey, setSelectedPartKey] = useState<BodyPartKey>('ombros');
 
   // Workouts & Arena
-  const [customAiWorkouts, setCustomAiWorkouts] = useState<WorkoutDay[] | null>(() => repository.get('customWorkouts'));
-  const [selectedDayId, setSelectedDayId] = useState<string>(() => {
-    if (initialPersistedSession?.dayId) {
-      return initialPersistedSession.dayId;
-    }
-    const savedProfile = repository.get('profile');
-    const activeDays =
-      Array.isArray(savedProfile.diasSelecionados) && savedProfile.diasSelecionados.length > 0
-        ? savedProfile.diasSelecionados
-        : ['seg', 'ter', 'qua', 'qui', 'sex', 'sab'];
-    const todayId = getWeekdayIdFromTimestamp(Date.now());
-    if (activeDays.includes(todayId)) return todayId;
-    const order = ALL_WEEK_DAYS.map((d) => d.id);
-    const todayIdx = order.indexOf(todayId);
-    for (let offset = 1; offset <= 7; offset++) {
-      const candidate = order[(todayIdx + offset) % 7];
-      if (activeDays.includes(candidate)) return candidate;
-    }
-    return activeDays[0] || 'seg';
-  });
+  const [customAiWorkouts, setCustomAiWorkouts] = usePersistedState('customWorkouts');
+  const [selectedDayId, setSelectedDayId] = useState<string>(
+    () =>
+      initialPersistedSession?.dayId ||
+      pickInitialDayId(resolveActiveDays(repository.get('profile').diasSelecionados), Date.now())
+  );
   const [activeExerciseIndex, setActiveExerciseIndex] = useState<number>(
     () => initialPersistedSession?.activeExerciseIndex ?? 0
   );
@@ -141,7 +126,7 @@ export default function App() {
   const [sessionSets, setSessionSets] = useState<Record<string, SetLog[]>>(
     () => initialPersistedSession?.sessionSets ?? {}
   );
-  const [lastExerciseWeights, setLastExerciseWeights] = useState<Record<string, number>>(() => repository.get('lastWeights'));
+  const [lastExerciseWeights, setLastExerciseWeights] = usePersistedState('lastWeights');
   const [isSavingWorkout, setIsSavingWorkout] = useState(false);
   const [swappingExerciseId, setSwappingExerciseId] = useState<string | null>(null);
 
@@ -164,18 +149,6 @@ export default function App() {
   );
   const isFinishingRef = useRef<boolean>(false);
 
-  // Timestamp-driven Stopwatch & Rest Timer
-  const [stopwatch, setStopwatch] = useState<StopwatchState>(
-    () => initialPersistedSession?.stopwatch ?? createInitialStopwatchState()
-  );
-  const [restTimer, setRestTimer] = useState<RestTimerState>(
-    () => initialPersistedSession?.restTimer ?? createInitialRestTimerState(60)
-  );
-  const prevRestStatusRef = useRef<RestTimerState['status']>(
-    initialPersistedSession?.restTimer.status ?? 'idle'
-  );
-  const [nowMs, setNowMs] = useState<number>(() => Date.now());
-  const [timerFinishedAlert, setTimerFinishedAlert] = useState(false);
 
   // AI & Coach
   const [isGeneratingAiWorkout, setIsGeneratingAiWorkout] = useState(false);
@@ -188,10 +161,10 @@ export default function App() {
   ]);
 
   // History, Checkins & Custom Exercises Catalog
-  const [checkins, setCheckins] = useState<CheckinRecord[]>(() => repository.get('checkins'));
-  const [workoutHistory, setWorkoutHistory] = useState<CompletedWorkout[]>(() => repository.get('workoutHistory'));
-  const [customExercises, setCustomExercises] = useState<CatalogExercise[]>(() => repository.get('customExercises'));
-  const [preferences, setPreferences] = useState<AppPreferences>(() => repository.get('preferences'));
+  const [checkins, setCheckins] = usePersistedState('checkins');
+  const [workoutHistory, setWorkoutHistory] = usePersistedState('workoutHistory');
+  const [customExercises, setCustomExercises] = usePersistedState('customExercises');
+  const [preferences, setPreferences] = usePersistedState('preferences');
   const [profileSubView, setProfileSubView] = useState<ProfileSubView>('profile_home');
   const [initialEvolutionExerciseId, setInitialEvolutionExerciseId] = useState<string | null>(null);
   const [initialEvolutionSubView, setInitialEvolutionSubView] = useState<
@@ -209,46 +182,17 @@ export default function App() {
   });
   const [isSavingCheckin, setIsSavingCheckin] = useState(false);
 
-  // Toast Helper
-  const showToast = useCallback((message: string, type: 'emerald' | 'rose' | 'gold' = 'gold') => {
-    setNotification({ message, type });
-    setTimeout(() => {
-      setNotification((prev) => (prev?.message === message ? null : prev));
-    }, 4500);
-  }, []);
-
-  // Save changes to storage
-  useEffect(() => {
-    repository.set('profile', profile);
-  }, [profile]);
-
-  useEffect(() => {
-    repository.set('metrics', metrics);
-  }, [metrics]);
-
-  useEffect(() => {
-    repository.set('customWorkouts', customAiWorkouts);
-  }, [customAiWorkouts]);
-
-  useEffect(() => {
-    repository.set('lastWeights', lastExerciseWeights);
-  }, [lastExerciseWeights]);
-
-  useEffect(() => {
-    repository.set('checkins', checkins);
-  }, [checkins]);
-
-  useEffect(() => {
-    repository.set('workoutHistory', workoutHistory);
-  }, [workoutHistory]);
-
-  useEffect(() => {
-    repository.set('customExercises', customExercises);
-  }, [customExercises]);
-
-  useEffect(() => {
-    repository.set('preferences', preferences);
-  }, [preferences]);
+  // Relógios da sessão (cronômetro e descanso)
+  const clock = useWorkoutClock(initialPersistedSession, preferences);
+  const {
+    stopwatch,
+    setStopwatch,
+    restTimer,
+    setRestTimer,
+    setNowMs,
+    timerFinishedAlert,
+    setTimerFinishedAlert
+  } = clock;
 
   // Pure Golden Ratio calculation
   const goldenAnalysis = useMemo(() => {
@@ -256,79 +200,22 @@ export default function App() {
   }, [metrics]);
 
   // Active training days
-  const activeSelectedDays = useMemo(() => {
-    const list = profile.diasSelecionados;
-    if (Array.isArray(list) && list.length > 0) return list;
-    return ['seg', 'ter', 'qua', 'qui', 'sex', 'sab'];
-  }, [profile.diasSelecionados]);
+  const activeSelectedDays = useMemo(
+    () => resolveActiveDays(profile.diasSelecionados),
+    [profile.diasSelecionados]
+  );
 
   // Dynamic Workouts
-  const dynamicWorkouts = useMemo(() => {
-    const baseSource = customAiWorkouts || HYBRID_WORKOUT_TEMPLATE;
-    const { parts, needsFatLossProtocol } = goldenAnalysis;
-
-    const mergedDays = ALL_WEEK_DAYS.filter((d) => activeSelectedDays.includes(d.id)).map((dayMeta) => {
-      const foundInCustom = (baseSource || []).find((item) => item.id === dayMeta.id);
-      const foundInTemplate =
-        HYBRID_WORKOUT_TEMPLATE.find((item) => item.id === dayMeta.id) || HYBRID_WORKOUT_TEMPLATE[0];
-      return foundInCustom || foundInTemplate;
-    });
-
-    const activeSource = mergedDays.length > 0 ? mergedDays : baseSource;
-
-    return activeSource.map((day) => {
-      const adjustedExercises = (day.exercises || []).map((ex) => {
-        const partData = parts[ex.targetGroup] || parts.ombros;
-        const extraSets = customAiWorkouts ? 0 : partData.extraSets;
-        const totalSets = (Number(ex.baseSets) || 3) + extraSets;
-
-        return {
-          ...ex,
-          extraSets,
-          totalSets,
-          colorZone: partData.colorZone,
-          statusLabel: partData.statusLabel,
-          deltaValue: partData.delta,
-          partLabel: partData.shortLabel
-        };
-      });
-
-      const cardioBlock =
-        day.cardioBlock ||
-        (needsFatLossProtocol
-          ? {
-              mode: 'PROTOCOLO DEFINIÇÃO ÁUREA (ZONA VERMELHA CINTURA)',
-              badgeColor: 'text-rose-400 bg-rose-500/10 border-rose-500/30',
-              protocol:
-                day.id === 'ter' || day.id === 'qui'
-                  ? '15 min Caminhada Inclinada (12% inclinação, 5.5 km/h - Zona 2 Lipolítica)'
-                  : '12 min HIIT Metabólico (Bike/Esteira: 30s Sprint Forte / 60s Recuperação Ativa)',
-              caloriesEst: '190 - 250 kcal',
-              stretching:
-                '8 min Descompressão Lombar + Alongamento de Psoas e Cadeia Posterior + 4 séries de Stomach Vacuum.'
-            }
-          : {
-              mode: 'CONDICIONAMENTO ATLÉTICO & PERFORMANCE HÍBRIDA',
-              badgeColor: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30',
-              protocol:
-                day.id === 'ter' || day.id === 'qui'
-                  ? `12 min Mobilidade Ativa + Agilidade/Pliometria preventiva (${profile.esporteComplementar})`
-                  : '15 min Cardio Zona 2 Contínuo (Remo, Bike ou Corrida leve para VO2 Máx e recuperação)',
-              caloriesEst: '140 - 180 kcal',
-              stretching:
-                '8 min Alongamento Miofascial Global (Foco em Dorsiflexão, Isquiotibiais e Cápsula do Ombro).'
-            });
-
-      const totalDaySets = adjustedExercises.reduce((acc, e) => acc + (e.totalSets || 3), 0);
-
-      return {
-        ...day,
-        exercises: adjustedExercises,
-        cardioBlock,
-        totalDaySets
-      };
-    });
-  }, [customAiWorkouts, goldenAnalysis, profile.esporteComplementar, activeSelectedDays]);
+  const dynamicWorkouts = useMemo(
+    () =>
+      buildDynamicWorkouts({
+        customAiWorkouts,
+        goldenAnalysis,
+        esporteComplementar: profile.esporteComplementar,
+        activeSelectedDays
+      }),
+    [customAiWorkouts, goldenAnalysis, profile.esporteComplementar, activeSelectedDays]
+  );
 
   const currentDayWorkout = useMemo(() => {
     return dynamicWorkouts.find((d) => d.id === selectedDayId) || dynamicWorkouts[0];
@@ -347,157 +234,22 @@ export default function App() {
       let changed = false;
       const updated = { ...prev };
       currentDayWorkout.exercises.forEach((ex) => {
-        const savedWeight = lastExerciseWeights[ex.id] ?? ex.defaultWeight ?? 20;
-        const targetReps = parseInt(String(ex.reps).split('-')[1] || ex.reps, 10) || 10;
-        const totalSets = ex.totalSets || ex.baseSets || 3;
-
         if (!updated[ex.id] || updated[ex.id].length === 0) {
           changed = true;
-          updated[ex.id] = Array.from({ length: totalSets }, (_, idx) => ({
-            setNumber: idx + 1,
-            weight: savedWeight,
-            reps: targetReps,
-            rpe: 8,
-            completed: false
-          }));
+          updated[ex.id] = buildFreshSetsForExercise(ex, lastExerciseWeights);
         }
       });
       return changed ? updated : prev;
     });
   }, [currentDayWorkout, lastExerciseWeights]);
 
-  // Pure effect to trigger finished alert, sound beep, and vibration when restTimer transitions from running to completed
-  useEffect(() => {
-    if (prevRestStatusRef.current === 'running' && restTimer.status === 'completed') {
-      setTimerFinishedAlert(true);
-      if (preferences.vibrationEnabled && typeof navigator !== 'undefined' && navigator.vibrate) {
-        try {
-          navigator.vibrate([120, 60, 120]);
-        } catch {
-          // ignore
-        }
-      }
-      if (preferences.restSoundEnabled && typeof window !== 'undefined') {
-        try {
-          const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
-          if (AudioCtx) {
-            const ctx = new AudioCtx();
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = 'sine';
-            osc.frequency.value = 880;
-            gain.gain.value = 0.08;
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start();
-            osc.stop(ctx.currentTime + 0.18);
-          }
-        } catch {
-          // ignore
-        }
-      }
-    }
-    prevRestStatusRef.current = restTimer.status;
-  }, [restTimer.status, preferences.restSoundEnabled, preferences.vibrationEnabled]);
-
-  // Screen Wake Lock when Arena session is running and keepScreenAwake is enabled
-  useEffect(() => {
-    let wakeLockSentinel: any = null;
-    const isRunning = stopwatch.status === 'running' && activeTab === 'executar';
-    if (
-      preferences.keepScreenAwake &&
-      isRunning &&
-      typeof navigator !== 'undefined' &&
-      'wakeLock' in navigator
-    ) {
-      (navigator as any).wakeLock
-        .request('screen')
-        .then((sentinel: any) => {
-          wakeLockSentinel = sentinel;
-        })
-        .catch(() => {
-          // ignore if wakeLock permission not granted in iframe
-        });
-    }
-    return () => {
-      if (wakeLockSentinel && typeof wakeLockSentinel.release === 'function') {
-        wakeLockSentinel.release().catch(() => {});
-      }
-    };
-  }, [preferences.keepScreenAwake, stopwatch.status, activeTab]);
-
-  // Timestamp-driven ticker + visibilitychange / focus resync
-  useEffect(() => {
-    const syncClocks = () => {
-      const currentNow = Date.now();
-      setNowMs(currentNow);
-      setRestTimer((prev) => syncRestTimerState(prev, currentNow).nextState);
-    };
-
-    syncClocks();
-
-    const isAnyTimerRunning =
-      stopwatch.status === 'running' || restTimer.status === 'running';
-
-    let intervalId: any = null;
-    if (isAnyTimerRunning) {
-      intervalId = setInterval(syncClocks, 500);
-    }
-
-    const handleVisibility = () => {
-      if (document.visibilityState === 'visible') {
-        syncClocks();
-      }
-    };
-
-    document.addEventListener('visibilitychange', handleVisibility);
-    window.addEventListener('focus', syncClocks);
-
-    return () => {
-      if (intervalId) clearInterval(intervalId);
-      document.removeEventListener('visibilitychange', handleVisibility);
-      window.removeEventListener('focus', syncClocks);
-    };
-  }, [stopwatch.status, restTimer.status, restTimer.endTimeMs]);
-
-  // Expose deterministic time-advance hook on window for automated background/pause tests
-  useEffect(() => {
-    (window as any).__AURUS_SIMULATE_TIME_ADVANCE_MS__ = (deltaMs: number) => {
-      const shift = Math.max(0, Number(deltaMs) || 0);
-      const currentNow = Date.now();
-      setStopwatch((prev) => ({
-        ...prev,
-        startedAtMs: prev.startedAtMs !== null ? prev.startedAtMs - shift : null,
-        lastResumedAtMs:
-          prev.status === 'running' && prev.lastResumedAtMs !== null
-            ? prev.lastResumedAtMs - shift
-            : prev.lastResumedAtMs
-      }));
-      setRestTimer((prev) => {
-        if (prev.status === 'running' && prev.endTimeMs !== null) {
-          const shiftedEnd = prev.endTimeMs - shift;
-          return syncRestTimerState({ ...prev, endTimeMs: shiftedEnd }, currentNow).nextState;
-        }
-        return prev;
-      });
-      setNowMs(currentNow);
-    };
-    return () => {
-      delete (window as any).__AURUS_SIMULATE_TIME_ADVANCE_MS__;
-    };
-  }, []);
-
+  // Tela acesa durante o treino (se a preferência estiver ligada)
+  useScreenWakeLock(
+    preferences.keepScreenAwake && stopwatch.status === 'running' && activeTab === 'executar'
+  );
   // Compute live display values from timestamps
-  const workoutElapsedSec = useMemo(
-    () => computeMainElapsedSec(stopwatch, nowMs),
-    [stopwatch, nowMs]
-  );
+  const { workoutElapsedSec, timerSeconds } = clock;
   const workoutStopwatchRunning = stopwatch.status === 'running';
-
-  const timerSeconds = useMemo(
-    () => computeRestRemainingSec(restTimer, nowMs),
-    [restTimer, nowMs]
-  );
   const timerTarget = restTimer.targetSec;
   const timerRunning = restTimer.status === 'running';
 
@@ -546,22 +298,9 @@ export default function App() {
   // A restauração do backup nativo do Android acontece em main.tsx (initDataLayer),
   // ANTES desta tela montar — por isso os estados acima já nascem com os dados restaurados.
 
-  // Referência atualizada para navegação pelo botão Voltar do Android e ciclo de vida nativo
-  const backNavStateRef = useRef<BackNavigationStateSnapshot>({
-    activeTab,
-    profileSubView,
-    isMobileMenuOpen: mobileMenuOpen,
-    showGuideModal: showDailyGuideModal,
-    showOnboardingModal,
-    hasCompletedWorkoutSummary: Boolean(completedWorkoutSummary),
-    showDiscardModal,
-    hasPendingAiReformulation: Boolean(pendingAiReformulation),
-    hasPendingBackupImport: Boolean(pendingBackupImport),
-    isRestModalOpen: Boolean(restTimer.isModalOpen && restTimer.status !== 'idle')
-  });
-
-  useEffect(() => {
-    backNavStateRef.current = {
+  // Botão Voltar do Android, salvamento em segundo plano e ressincronia ao voltar
+  useAndroidShell({
+    backState: {
       activeTab,
       profileSubView,
       isMobileMenuOpen: mobileMenuOpen,
@@ -572,99 +311,25 @@ export default function App() {
       hasPendingAiReformulation: Boolean(pendingAiReformulation),
       hasPendingBackupImport: Boolean(pendingBackupImport),
       isRestModalOpen: Boolean(restTimer.isModalOpen && restTimer.status !== 'idle')
-    };
-  }, [
-    activeTab,
-    profileSubView,
-    mobileMenuOpen,
-    showDailyGuideModal,
-    showOnboardingModal,
-    completedWorkoutSummary,
-    showDiscardModal,
-    pendingAiReformulation,
-    pendingBackupImport,
-    restTimer.isModalOpen,
-    restTimer.status
-  ]);
-
-  const activeSessionRef = useRef<ActiveWorkoutSession | null>(activeSessionSnapshot);
-  useEffect(() => {
-    activeSessionRef.current = activeSessionSnapshot;
-  }, [activeSessionSnapshot]);
-
-  useEffect(() => {
-    const handleHardwareBack = () => {
-      const decision = resolveAndroidBackAction(backNavStateRef.current);
-      if (decision.action === 'close_modal') {
-        switch (decision.target) {
-          case 'rest_modal':
-            setRestTimer((prev) => ({ ...prev, isModalOpen: false }));
-            break;
-          case 'discard_modal':
-            setShowDiscardModal(false);
-            setPendingSwitchDayId(null);
-            break;
-          case 'ai_reformulation_modal':
-            setPendingAiReformulation(null);
-            break;
-          case 'backup_import_modal':
-            setPendingBackupImport(null);
-            break;
-          case 'workout_summary_modal':
-            setCompletedWorkoutSummary(null);
-            break;
-          case 'guide_modal':
-            setShowDailyGuideModal(false);
-            break;
-          case 'onboarding_modal':
-            setShowOnboardingModal(false);
-            break;
-          case 'mobile_menu':
-            setMobileMenuOpen(false);
-            break;
-        }
-        return decision;
-      }
-
-      if (decision.action === 'reset_profile_subview') {
-        setProfileSubView('profile_home');
-        return decision;
-      }
-
-      if (decision.action === 'navigate_home') {
-        setActiveTab('inicio');
-        return decision;
-      }
-
-      minimizeNativeApp();
-      return decision;
-    };
-
-    // Expõe hook determinístico para testes automatizados do botão Voltar do Android
-    (window as any).__AURUS_TRIGGER_ANDROID_BACK__ = handleHardwareBack;
-
-    const cleanupShell = initCapacitorNativeShell({
-      onHardwareBack: () => {
-        handleHardwareBack();
+    },
+    activeSession: activeSessionSnapshot,
+    actions: {
+      closeRestModal: () => setRestTimer((prev) => ({ ...prev, isModalOpen: false })),
+      closeDiscardModal: () => {
+        setShowDiscardModal(false);
+        setPendingSwitchDayId(null);
       },
-      onAppBackground: () => {
-        if (activeSessionRef.current) {
-          repository.set('activeSession', activeSessionRef.current);
-        }
-        void repository.flushDurableBackup();
-      },
-      onAppResume: () => {
-        const currentNow = Date.now();
-        setNowMs(currentNow);
-        setRestTimer((prev) => syncRestTimerState(prev, currentNow).nextState);
-      }
-    });
-
-    return () => {
-      delete (window as any).__AURUS_TRIGGER_ANDROID_BACK__;
-      cleanupShell();
-    };
-  }, []);
+      closeAiReformulationModal: () => setPendingAiReformulation(null),
+      closeBackupImportModal: () => setPendingBackupImport(null),
+      closeWorkoutSummary: () => setCompletedWorkoutSummary(null),
+      closeGuideModal: () => setShowDailyGuideModal(false),
+      closeOnboardingModal: () => setShowOnboardingModal(false),
+      closeMobileMenu: () => setMobileMenuOpen(false),
+      resetProfileSubView: () => setProfileSubView('profile_home'),
+      navigateHome: () => setActiveTab('inicio'),
+      onResume: clock.resyncClocks
+    }
+  });
 
   // Explicit helper to ensure session is started when user initiates workout or logs a set
   const ensureSessionStarted = useCallback(
@@ -779,21 +444,9 @@ export default function App() {
     [ensureSessionStarted, currentDayWorkout, activeExerciseIndex, sessionSets]
   );
 
-  const handleAdjustRestTimer = useCallback((deltaSec: number) => {
-    const currentNow = Date.now();
-    setRestTimer((prev) => adjustRestTimerState(prev, deltaSec, currentNow));
-    setNowMs(currentNow);
-  }, []);
-
-  const handleTogglePauseRestTimer = useCallback(() => {
-    const currentNow = Date.now();
-    setRestTimer((prev) => togglePauseRestTimerState(prev, currentNow));
-    setNowMs(currentNow);
-  }, []);
-
-  const handleResetRestTimer = useCallback(() => {
-    setRestTimer((prev) => skipRestTimerState(prev));
-  }, []);
+  const handleAdjustRestTimer = clock.adjustRestTimer;
+  const handleTogglePauseRestTimer = clock.togglePauseRestTimer;
+  const handleResetRestTimer = clock.resetRestTimer;
 
   const handleOpenRestModal = useCallback(() => {
     setRestTimer((prev) => {
@@ -809,9 +462,7 @@ export default function App() {
     });
   }, [currentDayWorkout, activeExerciseIndex]);
 
-  const handleMinimizeRestModal = useCallback(() => {
-    setRestTimer((prev) => ({ ...prev, isModalOpen: false }));
-  }, []);
+  const handleMinimizeRestModal = clock.minimizeRestModal;
 
   const resetActiveSessionState = useCallback(
     (targetDayWorkout?: WorkoutDay, weightsMap: Record<string, number> = lastExerciseWeights) => {
@@ -831,16 +482,7 @@ export default function App() {
       if (targetDayWorkout) {
         const freshSets: Record<string, SetLog[]> = {};
         targetDayWorkout.exercises.forEach((ex) => {
-          const savedWeight = weightsMap[ex.id] ?? ex.defaultWeight ?? 20;
-          const targetReps = parseInt(String(ex.reps).split('-')[1] || ex.reps, 10) || 10;
-          const totalSets = ex.totalSets || ex.baseSets || 3;
-          freshSets[ex.id] = Array.from({ length: totalSets }, (_, idx) => ({
-            setNumber: idx + 1,
-            weight: savedWeight,
-            reps: targetReps,
-            rpe: 8,
-            completed: false
-          }));
+          freshSets[ex.id] = buildFreshSetsForExercise(ex, weightsMap);
         });
         setSessionSets(freshSets);
       } else {
@@ -1220,16 +862,7 @@ export default function App() {
       setSessionSets((prev) => {
         const next = { ...prev };
         delete next[exercise.id];
-        const savedWeight = lastExerciseWeights[newEx.id] ?? newEx.defaultWeight ?? 20;
-        const targetReps = parseInt(String(newEx.reps).split('-')[1] || newEx.reps, 10) || 10;
-        const totalSets = newEx.totalSets || newEx.baseSets || 3;
-        next[newEx.id] = Array.from({ length: totalSets }, (_, idx) => ({
-          setNumber: idx + 1,
-          weight: savedWeight,
-          reps: targetReps,
-          rpe: 8,
-          completed: false
-        }));
+        next[newEx.id] = buildFreshSetsForExercise(newEx, lastExerciseWeights);
         return next;
       });
       showToast(`Exercício substituído por: ${newEx.name}`, 'emerald');
@@ -1267,25 +900,7 @@ export default function App() {
   const handleAddCheckin = (note: string) => {
     setIsSavingCheckin(true);
     const realCount = checkins.filter((c) => !isDemoCheckin(c)).length;
-    const newRecord: CheckinRecord = {
-      id: `chk_${Date.now()}`,
-      note: note.trim() || `Check-in Biométrico #${realCount + 1}`,
-      peso: metrics.peso,
-      ombros: metrics.ombros,
-      cintura: metrics.cintura,
-      peito: metrics.peito,
-      braco: metrics.braco,
-      coxa: metrics.coxa,
-      panturrilha: metrics.panturrilha,
-      indiceAdonis: goldenAnalysis.indiceAdonisAtual,
-      overallScore: goldenAnalysis.overallScore,
-      dateFormatted: new Date().toLocaleDateString('pt-BR', {
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric'
-      }),
-      timestamp: Date.now()
-    };
+    const newRecord = buildCheckinRecord({ note, realCount, metrics, goldenAnalysis, nowMs: Date.now() });
     setCheckins((prev) => [newRecord, ...prev]);
     setIsSavingCheckin(false);
     showToast('Check-in biométrico registrado na linha do tempo!', 'emerald');
@@ -1297,55 +912,7 @@ export default function App() {
   };
 
   const handleSeedDemoEvolution = () => {
-    const now = Date.now();
-    const dayMs = 86400 * 1000;
-    const demo: CheckinRecord[] = [
-      {
-        id: 'chk_demo_1',
-        note: 'Mês 1 // Ponto de Partida',
-        peso: 98.5,
-        ombros: 125.0,
-        cintura: 100.5,
-        peito: 94.0,
-        braco: 36.5,
-        coxa: 56.5,
-        panturrilha: 42.0,
-        indiceAdonis: +(125.0 / 100.5).toFixed(3),
-        overallScore: 84.5,
-        dateFormatted: '90 dias atrás',
-        timestamp: now - 90 * dayMs
-      },
-      {
-        id: 'chk_demo_2',
-        note: 'Mês 2 // Recalibração Híbrida',
-        peso: 96.8,
-        ombros: 127.2,
-        cintura: 98.0,
-        peito: 95.8,
-        braco: 37.4,
-        coxa: 57.2,
-        panturrilha: 42.6,
-        indiceAdonis: +(127.2 / 98.0).toFixed(3),
-        overallScore: 87.8,
-        dateFormatted: '45 dias atrás',
-        timestamp: now - 45 * dayMs
-      },
-      {
-        id: 'chk_demo_3',
-        note: 'Mês 3 // Medição Atual',
-        peso: metrics.peso,
-        ombros: metrics.ombros,
-        cintura: metrics.cintura,
-        peito: metrics.peito,
-        braco: metrics.braco,
-        coxa: metrics.coxa,
-        panturrilha: metrics.panturrilha,
-        indiceAdonis: goldenAnalysis.indiceAdonisAtual,
-        overallScore: goldenAnalysis.overallScore,
-        dateFormatted: 'Hoje',
-        timestamp: now
-      }
-    ];
+    const demo = buildDemoCheckins(Date.now(), metrics, goldenAnalysis);
     setCheckins((prev) => [...demo, ...prev.filter((c) => !isDemoCheckin(c))]);
     showToast('Simulação trimestral demonstrativa carregada separadamente!', 'gold');
   };
@@ -1561,23 +1128,8 @@ export default function App() {
         preferences.reducedMotion ? ' motion-reduce:transition-none' : ''
       }`}
     >
-      {/* FLOATING TOAST NOTIFICATION */}
-      {notification && (
-        <div className="fixed top-4 right-4 z-50 max-w-md">
-          <div
-            className={`flex items-center gap-3 px-4 py-3 rounded-xl border shadow-2xl backdrop-blur-md ${
-              notification.type === 'emerald'
-                ? 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200'
-                : notification.type === 'rose'
-                ? 'bg-rose-950/95 border-rose-500/50 text-rose-200'
-                : 'bg-surface/95 border-gold/50 text-amber-200'
-            }`}
-          >
-            <Sparkles className="w-5 h-5 shrink-0 text-gold" />
-            <span className="text-sm font-semibold">{notification.message}</span>
-          </div>
-        </div>
-      )}
+      {/* AVISO FLUTUANTE */}
+      <ToastBanner notification={notification} />
 
       {/* ONBOARDING FLOW MODAL (GRUPO 4) */}
       <OnboardingFlowModal
@@ -1596,23 +1148,8 @@ export default function App() {
         onCloseOrSkip={() => setShowOnboardingModal(false)}
       />
 
-      {/* REST TIMER FINISHED ALERT BANNER */}
-      {timerFinishedAlert && (
-        <div className="fixed inset-x-0 top-0 z-50 bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-stone-950 px-4 py-3 shadow-2xl flex items-center justify-between">
-          <div className="flex items-center gap-3 mx-auto">
-            <Flame className="w-6 h-6 animate-pulse" />
-            <span className="font-black tracking-wide text-xs sm:text-sm uppercase">
-              Recuperação Completa! Ataque a próxima série mantendo a cadência biomecânica!
-            </span>
-            <button
-              onClick={() => setTimerFinishedAlert(false)}
-              className="ml-3 px-3 py-1 bg-stone-950 text-amber-400 rounded-lg text-xs font-bold hover:bg-stone-900 transition"
-            >
-              PRONTO
-            </button>
-          </div>
-        </div>
-      )}
+      {/* AVISO DE FIM DE DESCANSO */}
+      <RestFinishedBanner visible={timerFinishedAlert} onDismiss={() => setTimerFinishedAlert(false)} />
 
       {/* SIDEBAR NAVIGATION */}
       <Sidebar
@@ -1716,6 +1253,7 @@ export default function App() {
         />
 
         <main className="flex-1 px-4 sm:px-6 pt-4 pb-28 lg:pb-8 max-w-7xl w-full mx-auto space-y-5 sm:space-y-6">
+          <Suspense fallback={<div className="min-h-[60vh]" aria-busy="true" />}>
           {/* TAB 0: DASHBOARD PRINCIPAL (INÍCIO) */}
           {activeTab === 'inicio' && (
             <DashboardHomeView
@@ -2003,6 +1541,7 @@ export default function App() {
               onNavigateTab={setActiveTab}
             />
           )}
+          </Suspense>
         </main>
 
         {/* FIXED BOTTOM NAVIGATION FOR MOBILE */}

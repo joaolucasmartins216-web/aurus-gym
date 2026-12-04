@@ -17,7 +17,7 @@ import {
   type BodyDimensions
 } from './avatar/bodyModel';
 
-interface HolographicBody3DProps {
+export interface HolographicBody3DProps {
   parts: Record<BodyPartKey, BodyPartAnalysis>;
   selectedPartKey?: BodyPartKey | null;
   onSelectPart?: (key: BodyPartKey) => void;

@@ -39,7 +39,7 @@ import {
   resolveWorkoutSchedule,
   splitCheckinsByOrigin
 } from '../utils/dashboardLogic';
-import { HolographicBody3D } from './HolographicBody3D';
+import { LazyHolographicBody3D } from './LazyHolographicBody3D';
 
 interface DashboardHomeViewProps {
   profile: UserProfile;
@@ -312,7 +312,7 @@ export function DashboardHomeView({
             </div>
 
             <div className="relative">
-              <HolographicBody3D
+              <LazyHolographicBody3D
                 variant="hero"
                 parts={goldenAnalysis.parts}
                 metrics={metrics}
