@@ -1,24 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Monograma AURUS GYM (mesmo desenho de src/components/AurusLogo.tsx), centralizado na área segura do ícone adaptativo -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Hexágono externo dourado AURUS GYM (zona segura central 108x108) -->
-    <path
-        android:fillColor="#14161B"
-        android:strokeColor="#D4AF37"
-        android:strokeWidth="2.4"
-        android:pathData="M54,24 L80,39 L80,69 L54,84 L28,69 L28,39 Z" />
-    <!-- Monograma 'A' geométrico em ouro metálico (#D4AF37) -->
-    <path
-        android:fillColor="#D4AF37"
-        android:pathData="M54,35 L69,70 L62.4,70 L59.2,62 L48.8,62 L45.6,70 L39,70 Z M56.8,55.6 L54,47.8 L51.2,55.6 Z" />
-    <!-- Barras laterais de haltere (#E6C76A) -->
-    <path
-        android:fillColor="#E6C76A"
-        android:pathData="M35,52.4 h6 v3.6 h-6 z" />
-    <path
-        android:fillColor="#E6C76A"
-        android:pathData="M67,52.4 h6 v3.6 h-6 z" />
+    <group
+        android:scaleX="1.6"
+        android:scaleY="1.6"
+        android:translateX="25.2"
+        android:translateY="25.2">
+        <!-- Moldura hexagonal -->
+        <path
+            android:pathData="M18,3L31,10.5V25.5L18,33L5,25.5V10.5L18,3Z"
+            android:fillColor="#121110"
+            android:strokeColor="#C9A961"
+            android:strokeAlpha="0.6"
+            android:strokeWidth="1.2"
+            android:strokeLineJoin="round" />
+        <!-- Letra A com degradê dourado -->
+        <path android:pathData="M18,8.5L25.5,26H22.2L20.6,22H15.4L13.8,26H10.5L18,8.5ZM19.4,18.8L18,14.9L16.6,18.8H19.4Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="18"
+                    android:startY="8.5"
+                    android:endX="18"
+                    android:endY="26"
+                    android:startColor="#E6CC8A"
+                    android:endColor="#A8873F" />
+            </aapt:attr>
+        </path>
+        <!-- Barra do haltere -->
+        <path
+            android:fillColor="#E6CC8A"
+            android:pathData="M9.4,17.2H10.6A0.9,0.9 0,0 1,10.6 19H9.4A0.9,0.9 0,0 1,9.4 17.2Z" />
+        <path
+            android:fillColor="#E6CC8A"
+            android:pathData="M25.4,17.2H26.6A0.9,0.9 0,0 1,26.6 19H25.4A0.9,0.9 0,0 1,25.4 17.2Z" />
+    </group>
 </vector>
