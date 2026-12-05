@@ -1,18 +1,7 @@
 import React from 'react';
-import {
-  Award,
-  CheckCircle2,
-  Dumbbell,
-  History,
-  Home,
-  ListOrdered,
-  Lock,
-  Timer,
-  X
-} from 'lucide-react';
+import { Check } from 'lucide-react';
 import { CompletedWorkout } from '../types';
 import { cleanDisplayText } from '../utils/dashboardLogic';
-import { formatArenaTimer } from '../utils/arenaLogic';
 
 interface WorkoutSummaryModalProps {
   completedWorkout: CompletedWorkout | null;
@@ -22,439 +11,132 @@ interface WorkoutSummaryModalProps {
   onGoHistory: () => void;
 }
 
-const RPE_DESCRIPTIONS: Record<string, string> = {
-  '6': '6.0 · Aquecimento robusto ou recuperação ativa',
-  '7': '7.0 · Moderado (3-4 repetições na reserva)',
-  '7.5': '7.5 · Carga moderada para alta (3 reps na reserva)',
-  '8': '8.0 · Intenso (2 repetições sólidas na reserva)',
-  '8.5': '8.5 · Intenso e controlado (1-2 reps na reserva)',
-  '9': '9.0 · Próximo da falha (1 repetição na reserva)',
-  '9.5': '9.5 · Esforço máximo com forma estrita',
-  '10': '10.0 · Esforço máximo na série'
-};
+/** "Como foi?" guarda o esforço no mesmo campo (RPE) de antes, só que em palavras. */
+const FEELINGS: Array<{ label: string; rpe: number }> = [
+  { label: 'Leve', rpe: 7 },
+  { label: 'Na medida', rpe: 8 },
+  { label: 'Pesado', rpe: 9.5 }
+];
+
+const fmtKg = (n: number) => String(+Number(n).toFixed(1)).replace('.', ',');
 
 export const WorkoutSummaryModal: React.FC<WorkoutSummaryModalProps> = ({
   completedWorkout,
-  workoutHistory,
   onUpdateSummaryMeta,
   onGoHome,
   onGoHistory
 }) => {
   if (!completedWorkout) return null;
 
-  const sessionNumber = Math.max(1, workoutHistory.length);
-  const cleanTitle = cleanDisplayText(completedWorkout.title);
   const durationMin = Math.max(1, Math.round((completedWorkout.durationSec || 60) / 60));
-
-  const endTimeStr = new Date(completedWorkout.timestamp).toLocaleTimeString('pt-BR', {
-    hour: '2-digit',
-    minute: '2-digit'
-  });
-  const startTimeStr = completedWorkout.startedAtTimestamp
-    ? new Date(completedWorkout.startedAtTimestamp).toLocaleTimeString('pt-BR', {
-        hour: '2-digit',
-        minute: '2-digit'
-      })
-    : null;
-
-  const adherencePct =
-    completedWorkout.totalSets > 0
-      ? Math.round((completedWorkout.completedSets / completedWorkout.totalSets) * 100)
-      : 100;
-
-  const executedExercises = completedWorkout.exercisesSummary.filter(
-    (ex) => ex.setsCompleted > 0
-  );
-
-  // Genuine Personal Record check (only when previousBestWeight existed and was exceeded)
-  const genuinePrItems = completedWorkout.exercisesSummary.filter(
+  const records = completedWorkout.exercisesSummary.filter(
     (ex) =>
       ex.isPersonalRecord &&
       typeof ex.previousBestWeight === 'number' &&
       ex.previousBestWeight > 0 &&
       ex.maxWeight > ex.previousBestWeight
   );
-  const topPr = genuinePrItems[0] || null;
-
-  // Genuine comparison with previous workout of the same dayId (if any exists in workoutHistory)
-  const previousSameDayWorkout = workoutHistory.find(
-    (wk) => wk.id !== completedWorkout.id && wk.dayId === completedWorkout.dayId && wk.tonnage > 0
-  );
-  const volumeDeltaPct =
-    previousSameDayWorkout && previousSameDayWorkout.tonnage > 0
-      ? Math.round(
-          ((completedWorkout.tonnage - previousSameDayWorkout.tonnage) /
-            previousSameDayWorkout.tonnage) *
-            100
-        )
-      : null;
-
-  const currentRpe: number | undefined =
+  const done = completedWorkout.exercisesSummary.filter((ex) => ex.setsCompleted > 0);
+  const currentRpe =
     typeof completedWorkout.sessionRpe === 'number' && !Number.isNaN(completedWorkout.sessionRpe)
       ? completedWorkout.sessionRpe
       : undefined;
-  const currentNotes = completedWorkout.sessionNotes ?? '';
+  const notes = completedWorkout.sessionNotes ?? '';
 
   return (
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Resumo do Treino Concluído"
-      className="fixed inset-0 z-50 bg-ink text-fg overflow-y-auto flex flex-col"
+      aria-label="Treino concluído"
+      className="fixed inset-0 z-50 bg-ink text-fg overflow-y-auto"
     >
-      {/* Top Header */}
-      <header className="sticky top-0 z-20 h-16 px-4 flex items-center justify-between bg-surface/90 border-b border-white/[0.06] backdrop-blur-md shrink-0">
-        <div className="flex items-center gap-2.5">
+      <div className="max-w-md mx-auto px-5 pt-safe pb-10 flex flex-col gap-6">
+        <div className="pt-10 flex flex-col gap-4">
+          <div className="w-14 h-14 rounded-full bg-gold text-[#12100D] flex items-center justify-center">
+            <Check className="w-8 h-8" strokeWidth={3} />
+          </div>
+          <div>
+            <h1 className="text-[30px] leading-9 font-extrabold">Treino concluído</h1>
+            <p className="mt-1 text-[16px] text-muted">{cleanDisplayText(completedWorkout.title)} · bom trabalho</p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-3 gap-2.5">
+          {[
+            { label: 'Tempo', value: `${durationMin} min` },
+            { label: 'Séries', value: String(completedWorkout.completedSets) },
+            { label: 'Recordes', value: String(records.length) }
+          ].map((s) => (
+            <div key={s.label} className="rounded-2xl border border-[#26221D] bg-surface p-3.5">
+              <p className="text-[13px] text-muted">{s.label}</p>
+              <p className="mt-1 text-[22px] font-extrabold tabular-nums">{s.value}</p>
+            </div>
+          ))}
+        </div>
+
+        {records.map((r) => (
+          <p key={r.exerciseId} className="rounded-2xl border border-[#26221D] bg-surface p-4 text-[16px] leading-6">
+            Novo recorde no <strong>{cleanDisplayText(r.name)}</strong>: {fmtKg(r.maxWeight)} kg
+            {r.bestSetReps ? ` × ${r.bestSetReps}` : ''}
+          </p>
+        ))}
+
+        {done.length > 0 && (
+          <section className="flex flex-col gap-2">
+            <h2 className="text-[18px] font-extrabold">O que você fez</h2>
+            <ul className="rounded-[20px] border border-[#26221D] bg-surface px-4">
+              {done.map((ex, i) => (
+                <li
+                  key={ex.exerciseId}
+                  className={`flex items-center justify-between gap-3 py-3 text-[15px] ${i > 0 ? 'border-t border-[#221F1B]' : ''}`}
+                >
+                  <span className="min-w-0">{cleanDisplayText(ex.name)}</span>
+                  <span className="shrink-0 text-muted tabular-nums">
+                    {ex.setsCompleted} × {ex.maxWeight > 0 ? `${fmtKg(ex.maxWeight)} kg` : 'peso do corpo'}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <section className="flex flex-col gap-2">
+          <h2 className="text-[18px] font-extrabold">Como foi?</h2>
+          <div className="grid grid-cols-3 gap-2">
+            {FEELINGS.map((f) => {
+              const selected = currentRpe === f.rpe;
+              return (
+                <button
+                  key={f.label}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => onUpdateSummaryMeta(completedWorkout.id, selected ? undefined : f.rpe, notes)}
+                  className={`min-h-[48px] rounded-[14px] text-[15px] font-bold cursor-pointer ${
+                    selected ? 'bg-fg text-[#12100D]' : 'bg-surface border border-[#26221D] text-muted'
+                  }`}
+                >
+                  {f.label}
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
+        <div className="flex flex-col gap-2.5 pt-2">
           <button
             type="button"
             onClick={onGoHome}
-            aria-label="Fechar resumo"
-            className="w-10 h-10 rounded-xl bg-raised border border-white/[0.06] flex items-center justify-center text-muted hover:text-fg transition-colors"
+            className="h-14 rounded-[14px] bg-gold text-[#12100D] text-[17px] font-extrabold cursor-pointer"
           >
-            <X className="w-5 h-5" />
+            Voltar ao início
           </button>
-          <h1 className="text-[17px] font-extrabold tracking-tight text-fg">
-            Resumo do Treino
-          </h1>
-        </div>
-
-        <span className="font-mono text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-raised border border-white/[0.06] text-gold">
-          AURUS GYM
-        </span>
-      </header>
-
-      <div className="flex-1 w-full max-w-md mx-auto pb-10">
-        {/* Hero Celebration Header */}
-        <div className="relative w-full overflow-hidden bg-surface px-4 py-6 border-b border-white/[0.06] shadow-md">
-          <div className="absolute -right-12 -top-12 w-44 h-44 rounded-full bg-gold/10 blur-3xl pointer-events-none" />
-          <div className="relative z-10 space-y-2.5">
-            <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-raised border border-gold/30 text-gold font-mono text-[11px] font-bold uppercase tracking-wider">
-                <Award className="w-3.5 h-3.5" />
-                Sessão #{sessionNumber} Finalizada
-              </span>
-              <span className="font-mono text-[11px] text-muted">
-                {completedWorkout.dateFormatted}
-              </span>
-            </div>
-
-            <div>
-              <h2 className="text-[24px] font-extrabold text-fg tracking-tight">
-                Treino concluído
-              </h2>
-              <p className="text-[14px] text-muted mt-0.5">
-                {cleanTitle} finalizado com sucesso.
-              </p>
-            </div>
-
-            {/* Real Personal Record Callout OR Factual First Record Notice */}
-            {topPr ? (
-              <div className="mt-2 flex items-center gap-3 p-3.5 rounded-xl bg-raised border border-gold/35">
-                <div className="w-10 h-10 rounded-lg bg-gold/15 flex items-center justify-center text-gold shrink-0">
-                  <Award className="w-5 h-5" />
-                </div>
-                <div className="min-w-0">
-                  <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="text-[11px] font-extrabold text-gold uppercase tracking-wider">
-                      Novo Recorde Pessoal
-                    </span>
-                    <span className="text-[11px] text-muted truncate">
-                      • {topPr.name}
-                    </span>
-                  </div>
-                  <p className="font-mono text-[13px] text-fg font-bold truncate">
-                    {topPr.maxWeight} kg × {topPr.bestSetReps || 1} repetições (+
-                    {Math.round((topPr.maxWeight - (topPr.previousBestWeight || 0)) * 10) / 10} kg)
-                  </p>
-                </div>
-              </div>
-            ) : (
-              <div className="mt-2 flex items-center gap-3 p-3.5 rounded-xl bg-raised border border-white/[0.06]">
-                <div className="w-10 h-10 rounded-lg bg-ok/15 flex items-center justify-center text-ok shrink-0">
-                  <CheckCircle2 className="w-5 h-5" />
-                </div>
-                <div className="min-w-0">
-                  <span className="block text-[11px] font-extrabold text-ok uppercase tracking-wider">
-                    Cargas Registradas com Sucesso
-                  </span>
-                  <p className="text-[12px] text-muted truncate">
-                    Suas marcas desta sessão foram salvas no histórico oficial.
-                  </p>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-
-        <div className="px-4 space-y-6 mt-5">
-          {/* Consolidated Metrics Grid (2x2) */}
-          <section className="space-y-2.5">
-            <div className="flex items-center justify-between px-0.5">
-              <span className="text-[11px] font-bold text-muted uppercase tracking-wider">
-                Métricas da Sessão
-              </span>
-              <span className="font-mono text-[11px] font-bold text-ok">
-                {adherencePct}% das séries concluídas
-              </span>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3">
-              {/* Duração Total */}
-              <div className="p-3.5 rounded-xl bg-surface border border-white/[0.06] flex flex-col justify-between">
-                <div className="flex items-center justify-between text-muted">
-                  <span className="text-[10px] font-bold uppercase tracking-wider">
-                    Duração Total
-                  </span>
-                  <Timer className="w-4 h-4 text-gold" />
-                </div>
-                <div className="mt-2">
-                  <span
-                    data-testid="summary-duration"
-                    className="font-mono text-[26px] font-bold text-fg tracking-tight"
-                  >
-                    {durationMin}
-                    <span className="text-[13px] font-sans font-normal text-muted ml-1">
-                      min
-                    </span>
-                  </span>
-                  <p className="font-mono text-[11px] text-muted mt-0.5">
-                    {startTimeStr ? `${startTimeStr} • ${endTimeStr}` : formatArenaTimer(completedWorkout.durationSec, true)}
-                  </p>
-                </div>
-              </div>
-
-              {/* Volume Movimentado */}
-              <div className="p-3.5 rounded-xl bg-surface border border-white/[0.06] flex flex-col justify-between">
-                <div className="flex items-center justify-between text-muted">
-                  <span className="text-[10px] font-bold uppercase tracking-wider">
-                    Volume Movimentado
-                  </span>
-                  <Dumbbell className="w-4 h-4 text-gold" />
-                </div>
-                <div className="mt-2">
-                  <span
-                    data-testid="summary-tonnage"
-                    className="font-mono text-[26px] font-bold text-gold tracking-tight"
-                  >
-                    {completedWorkout.tonnage.toLocaleString('pt-BR')}
-                    <span className="text-[13px] font-sans font-normal text-muted ml-1">
-                      kg
-                    </span>
-                  </span>
-                  <p className="text-[11px] text-ok mt-0.5 font-medium">
-                    {volumeDeltaPct !== null
-                      ? `${volumeDeltaPct >= 0 ? `+${volumeDeltaPct}%` : `${volumeDeltaPct}%`} vs última sessão`
-                      : 'Volume real contabilizado'}
-                  </p>
-                </div>
-              </div>
-
-              {/* Séries Concluídas */}
-              <div className="p-3.5 rounded-xl bg-surface border border-white/[0.06] flex flex-col justify-between">
-                <div className="flex items-center justify-between text-muted">
-                  <span className="text-[10px] font-bold uppercase tracking-wider">
-                    Séries Concluídas
-                  </span>
-                  <CheckCircle2 className="w-4 h-4 text-ok" />
-                </div>
-                <div className="mt-2">
-                  <span
-                    data-testid="summary-sets"
-                    className="font-mono text-[26px] font-bold text-fg tracking-tight"
-                  >
-                    {completedWorkout.completedSets}
-                    <span className="text-[14px] font-normal text-muted ml-0.5">
-                      /{completedWorkout.totalSets}
-                    </span>
-                  </span>
-                  <p className="text-[11px] text-muted mt-0.5">
-                    {adherencePct}% de conclusão
-                  </p>
-                </div>
-              </div>
-
-              {/* Exercícios */}
-              <div className="p-3.5 rounded-xl bg-surface border border-white/[0.06] flex flex-col justify-between">
-                <div className="flex items-center justify-between text-muted">
-                  <span className="text-[10px] font-bold uppercase tracking-wider">
-                    Exercícios
-                  </span>
-                  <ListOrdered className="w-4 h-4 text-gold" />
-                </div>
-                <div className="mt-2">
-                  <span className="font-mono text-[26px] font-bold text-fg tracking-tight">
-                    {executedExercises.length}
-                    <span className="text-[13px] font-sans font-normal text-muted ml-1">
-                      mov.
-                    </span>
-                  </span>
-                  <p className="text-[11px] text-muted mt-0.5 truncate">
-                    {completedWorkout.dayName}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* Registro de Execução (Exercise List) */}
-          <section className="space-y-2.5">
-            <div className="flex items-center justify-between px-0.5">
-              <span className="text-[11px] font-bold text-muted uppercase tracking-wider">
-                Registro de Execução
-              </span>
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-muted">
-                Melhor Carga
-              </span>
-            </div>
-
-            <div className="bg-surface rounded-2xl p-2.5 border border-white/[0.06] space-y-1.5">
-              {completedWorkout.exercisesSummary.map((item, idx) => (
-                <div
-                  key={item.exerciseId}
-                  className="p-3 rounded-xl bg-raised border border-white/[0.04] flex items-center justify-between gap-2"
-                >
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-7 h-7 rounded-lg bg-surface border border-white/[0.06] flex items-center justify-center font-mono text-[12px] font-bold text-muted shrink-0">
-                      {idx + 1}
-                    </div>
-                    <div className="min-w-0">
-                      <span className="block text-[13px] font-bold text-fg truncate">
-                        {item.name}
-                      </span>
-                      <span className="block font-mono text-[11px] text-muted">
-                        {item.setsCompleted} de {item.totalSets} séries concluídas
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-1.5 shrink-0 pl-2">
-                    {item.setsCompleted > 0 ? (
-                      <>
-                        <span className="font-mono text-[13px] font-bold text-fg">
-                          {item.maxWeight} kg
-                          {item.bestSetReps ? ` × ${item.bestSetReps}` : ''}
-                        </span>
-                        {item.isPersonalRecord && (
-                          <span className="px-1.5 py-0.5 rounded bg-gold/20 text-gold font-mono text-[10px] font-extrabold">
-                            PR
-                          </span>
-                        )}
-                      </>
-                    ) : (
-                      <span className="text-[11px] text-subtle">Não realizado</span>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* RPE (Perceived Exertion) Scale */}
-          <section className="p-4 rounded-2xl bg-surface border border-white/[0.06] space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <div>
-                <span className="block text-[10px] font-bold text-muted uppercase tracking-wider">
-                  Percepção de Esforço (RPE)
-                </span>
-                <span className="block text-[13px] font-semibold text-fg mt-0.5">
-                  {currentRpe !== undefined
-                    ? RPE_DESCRIPTIONS[String(currentRpe)] || `${currentRpe} · Esforço registrado`
-                    : 'Opcional · Selecione o esforço percebido na sessão'}
-                </span>
-              </div>
-              {currentRpe !== undefined ? (
-                <span
-                  data-testid="summary-rpe-badge"
-                  className="px-2.5 py-1 rounded-lg bg-gold text-ink font-mono text-[15px] font-extrabold"
-                >
-                  {currentRpe}
-                </span>
-              ) : (
-                <span
-                  data-testid="summary-rpe-badge"
-                  className="px-2.5 py-1 rounded-lg bg-raised border border-white/[0.06] text-muted font-mono text-[12px] font-semibold"
-                >
-                  Não informado
-                </span>
-              )}
-            </div>
-
-            <div className="grid grid-cols-8 gap-1 pt-1">
-              {[6, 7, 7.5, 8, 8.5, 9, 9.5, 10].map((val) => {
-                const isSelected = currentRpe === val;
-                return (
-                  <button
-                    key={val}
-                    type="button"
-                    aria-pressed={isSelected}
-                    onClick={() =>
-                      onUpdateSummaryMeta(
-                        completedWorkout.id,
-                        isSelected ? undefined : val,
-                        currentNotes
-                      )
-                    }
-                    className={`py-2 rounded-lg font-mono text-[11px] font-bold transition-all ${
-                      isSelected
-                        ? 'bg-gold text-ink shadow'
-                        : 'bg-raised text-muted hover:text-fg'
-                    }`}
-                  >
-                    {val}
-                  </button>
-                );
-              })}
-            </div>
-          </section>
-
-          {/* Optional Session Notes */}
-          <section className="space-y-1.5">
-            <label
-              htmlFor="workout-summary-notes"
-              className="block text-[10px] font-bold text-muted uppercase tracking-wider px-0.5"
-            >
-              Anotações da Sessão
-            </label>
-            <div className="rounded-2xl bg-surface border border-white/[0.06] p-3.5">
-              <textarea
-                id="workout-summary-notes"
-                rows={2}
-                value={currentNotes}
-                onChange={(e) =>
-                  onUpdateSummaryMeta(completedWorkout.id, currentRpe, e.target.value)
-                }
-                placeholder="Ex: Estabilidade articular excelente, progressão de carga mantida."
-                className="w-full bg-transparent text-[13px] text-fg placeholder-subtle resize-none focus:outline-none"
-              />
-              <div className="flex items-center justify-between mt-2 pt-2 border-t border-white/[0.05] text-[10px] text-muted">
-                <span className="flex items-center gap-1 text-gold font-semibold">
-                  <Lock className="w-3 h-3" /> Salvo automaticamente no histórico
-                </span>
-                <span className="font-mono">{currentNotes.length} caracteres</span>
-              </div>
-            </div>
-          </section>
-
-          {/* Bottom Action Buttons */}
-          <div className="flex flex-col gap-2.5 pt-2">
-            <button
-              type="button"
-              onClick={onGoHome}
-              className="w-full h-12 rounded-xl bg-gold hover:bg-gold-bright text-ink font-extrabold text-[15px] flex items-center justify-center gap-2 shadow-lg transition-all"
-            >
-              <Home className="w-4 h-4" />
-              <span>Voltar ao início</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={onGoHistory}
-              className="w-full h-12 rounded-xl bg-raised hover:bg-white/[0.08] border border-white/10 text-fg font-bold text-[14px] flex items-center justify-center gap-2 transition-all"
-            >
-              <History className="w-4 h-4 text-gold" />
-              <span>Ver histórico</span>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={onGoHistory}
+            className="min-h-[48px] text-[15px] font-bold text-muted cursor-pointer"
+          >
+            Ver meu progresso
+          </button>
         </div>
       </div>
     </div>

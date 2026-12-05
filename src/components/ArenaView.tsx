@@ -39,7 +39,7 @@ import {
 import { RestTimerModal } from './RestTimerModal';
 import { DiscardConfirmationModal, ResumeSessionBanner } from './ResumeSessionModal';
 
-interface ArenaViewProps {
+export interface ArenaViewProps {
   currentDayWorkout: WorkoutDay;
   dynamicWorkouts: WorkoutDay[];
   selectedDayId: string;

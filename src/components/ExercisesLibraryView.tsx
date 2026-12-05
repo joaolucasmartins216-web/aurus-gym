@@ -146,7 +146,7 @@ export function ExercisesLibraryView({
 
   useEffect(() => {
     if (initialSubView) {
-      setSubView(initialSubView);
+      setSubView(initialSubView === 'ai' ? 'routine' : initialSubView);
       onClearInitialSubView?.();
     }
   }, [initialSubView, onClearInitialSubView]);
@@ -328,7 +328,7 @@ export function ExercisesLibraryView({
       onUpdateWorkoutsAndSessionSets(
         customAiWorkouts || baseTemplateWorkouts,
         sessionSets,
-        `Não é possível remover "${cleanDisplayText(exerciseItem.name)}" pois já existem séries concluídas na sessão ativa.`,
+        `Não é possível remover "${cleanDisplayText(exerciseItem.name)}" porque ele já tem série feita no treino de agora.`,
         'rose'
       );
       return;
@@ -408,7 +408,7 @@ export function ExercisesLibraryView({
     <div
       role="navigation"
       aria-label="Subnavegação de Exercícios"
-      className="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-surface border border-white/[0.06]"
+      className="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-surface border border-white/[0.06]"
     >
       <button
         type="button"
@@ -435,22 +435,9 @@ export function ExercisesLibraryView({
         }`}
       >
         <ListChecks className="w-3.5 h-3.5" />
-        <span>Minha rotina</span>
+        <span>Meus treinos</span>
       </button>
 
-      <button
-        type="button"
-        onClick={() => setSubView('ai')}
-        aria-pressed={subView === 'ai'}
-        className={`h-10 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-          subView === 'ai'
-            ? 'bg-gold text-ink shadow-sm'
-            : 'text-muted hover:text-fg'
-        }`}
-      >
-        <Wand2 className="w-3.5 h-3.5" />
-        <span>Ajustar com IA</span>
-      </button>
     </div>
   );
 
@@ -491,7 +478,7 @@ export function ExercisesLibraryView({
 
           <div className="flex items-center gap-2">
             {selectedExercise.isCustom && (
-              <span className="px-2.5 py-1 rounded-full bg-gold/15 text-gold text-[11px] font-bold uppercase tracking-wider">
+              <span className="px-2.5 py-1 rounded-full bg-gold/15 text-gold text-[13px] font-bold">
                 Personalizado
               </span>
             )}
@@ -508,7 +495,7 @@ export function ExercisesLibraryView({
         {/* Cabeçalho do Exercício */}
         <section className="space-y-2.5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-raised text-gold text-[11px] font-bold uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-full bg-raised text-gold text-[13px] font-bold">
               {selectedExercise.biomechanicalSubtitle}
             </span>
             <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted">
@@ -569,13 +556,13 @@ export function ExercisesLibraryView({
             <div className="relative z-10 flex flex-wrap items-center gap-1.5">
               <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-ink/90 border border-white/[0.07] backdrop-blur-md">
                 <span className="w-2 h-2 rounded-full bg-gold" />
-                <span className="font-mono text-[11px] font-medium text-fg">
+                <span className="text-[13px] font-medium text-fg">
                   {selectedExercise.angleCue}
                 </span>
               </div>
               <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-ink/90 border border-white/[0.07] backdrop-blur-md">
                 <CheckCircle2 className="w-3.5 h-3.5 text-ok" />
-                <span className="font-mono text-[11px] font-medium text-muted">
+                <span className="text-[13px] font-medium text-muted">
                   {selectedExercise.postureCue}
                 </span>
               </div>
@@ -588,19 +575,10 @@ export function ExercisesLibraryView({
               </div>
             </div>
 
-            {/* Base: Cadência + Atalho para o Scanner 3D Corporal existente */}
-            <div className="relative z-10 flex items-center justify-between gap-2">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-gold">
-                Cadência: {selectedExercise.defaultCadence} · {selectedExercise.defaultRestSec}s
+            <div className="relative z-10">
+              <span className="text-[14px] text-muted">
+                Descanso entre séries: {selectedExercise.defaultRestSec} s
               </span>
-              <button
-                type="button"
-                onClick={() => onOpenScanner3D(selectedExercise.targetGroup)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-raised/95 hover:bg-raised-2 border border-white/[0.08] text-xs font-semibold text-fg shadow-lg transition-colors cursor-pointer shrink-0"
-              >
-                <Sparkles className="w-3.5 h-3.5 text-gold" />
-                <span>Scanner 3D Corporal</span>
-              </button>
             </div>
           </div>
 
@@ -609,16 +587,13 @@ export function ExercisesLibraryView({
             <div className="flex items-center gap-4 text-xs text-muted">
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-sm bg-gold" />
-                Motor Primário
+                Músculo principal
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-sm bg-[#343844]" />
-                Sinergistas
+                Músculos que ajudam
               </span>
             </div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-gold">
-              {selectedExercise.kinematicChainLabel}
-            </span>
           </div>
         </section>
 
@@ -630,7 +605,7 @@ export function ExercisesLibraryView({
                 <Award className="w-5 h-5" />
               </div>
               <div className="min-w-0">
-                <span className="block text-[11px] font-bold uppercase tracking-wider text-muted">
+                <span className="block text-[13px] font-bold text-muted">
                   Histórico Pessoal
                 </span>
                 <span className="block text-xs text-fg font-semibold truncate">
@@ -655,7 +630,7 @@ export function ExercisesLibraryView({
             <>
               <div className="flex items-baseline justify-between pt-1">
                 <div className="flex items-baseline gap-1.5">
-                  <span className="font-mono text-3xl font-bold text-gold tracking-tight">
+                  <span className="text-3xl font-bold text-gold tracking-tight">
                     {hist.bestWeightKg}
                   </span>
                   <span className="text-base font-bold text-muted">kg</span>
@@ -669,7 +644,7 @@ export function ExercisesLibraryView({
                 <div className="text-right">
                   {hist.progressionDeltaKg !== null && hist.progressionDeltaKg !== 0 ? (
                     <span
-                      className={`inline-flex items-center gap-1 text-xs font-mono font-semibold ${
+                      className={`inline-flex items-center gap-1 text-xs font-semibold ${
                         hist.progressionDeltaKg > 0 ? 'text-ok' : 'text-muted'
                       }`}
                     >
@@ -679,7 +654,7 @@ export function ExercisesLibraryView({
                         : `${hist.progressionDeltaKg} kg`}
                     </span>
                   ) : (
-                    <span className="text-xs font-mono text-muted">
+                    <span className="text-xs text-muted">
                       {hist.sessionsCount}{' '}
                       {hist.sessionsCount === 1 ? 'sessão' : 'sessões'}
                     </span>
@@ -697,7 +672,7 @@ export function ExercisesLibraryView({
                     </strong>
                   </span>
                 </div>
-                <span className="font-mono font-semibold text-fg">
+                <span className="font-semibold text-fg">
                   {hist.lastWeightKg} kg
                   {hist.lastReps !== null ? ` × ${hist.lastReps} reps` : ''}
                 </span>
@@ -750,7 +725,7 @@ export function ExercisesLibraryView({
                 key={idx}
                 className="flex items-start gap-3 p-3.5 rounded-xl bg-raised/80 border border-white/[0.04]"
               >
-                <div className="w-7 h-7 rounded-lg bg-surface border border-gold/30 flex items-center justify-center shrink-0 font-mono text-xs font-bold text-gold">
+                <div className="w-7 h-7 rounded-lg bg-surface border border-gold/30 flex items-center justify-center shrink-0 text-xs font-bold text-gold">
                   {idx + 1}
                 </div>
                 <div className="space-y-0.5">
@@ -896,7 +871,7 @@ export function ExercisesLibraryView({
 
         <div className="flex items-center justify-between pt-1 gap-2">
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-widest text-gold">
+            <span className="text-[13px] font-bold text-gold">
               PROGRAMAÇÃO SEMANAL
             </span>
             <h1 className="text-2xl font-extrabold text-fg tracking-tight">
@@ -922,15 +897,6 @@ export function ExercisesLibraryView({
             >
               <Edit3 className="w-3.5 h-3.5" />
               <span>{isEditingRoutine ? 'Concluir' : 'Editar rotina'}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setSubView('ai')}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-raised hover:bg-raised-2 border border-gold/30 text-xs font-bold text-gold transition-colors cursor-pointer"
-            >
-              <Wand2 className="w-3.5 h-3.5" />
-              <span>Ajustar IA</span>
             </button>
           </div>
         </div>
@@ -958,7 +924,7 @@ export function ExercisesLibraryView({
                 }`}
               >
                 <div className="flex items-center gap-1.5">
-                  <span className="text-xs font-extrabold uppercase">{day.shortDay}</span>
+                  <span className="text-xs font-extrabold">{day.shortDay}</span>
                   {isRunningDay && (
                     <span
                       className={`w-2 h-2 rounded-full ${
@@ -968,7 +934,7 @@ export function ExercisesLibraryView({
                   )}
                 </div>
                 <div
-                  className={`text-[11px] mt-0.5 ${
+                  className={`text-[13px] mt-0.5 ${
                     isSelected ? 'text-ink/80 font-semibold' : 'text-muted'
                   }`}
                 >
@@ -985,7 +951,7 @@ export function ExercisesLibraryView({
             {isEditingRoutine ? (
               <div className="p-3.5 rounded-xl bg-raised border border-gold/30 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-gold">
+                  <span className="text-[13px] font-bold text-gold">
                     Editar Identificação • {activeDay.dayName}
                   </span>
                 </div>
@@ -1023,7 +989,7 @@ export function ExercisesLibraryView({
                       {activeDay.dayName}
                     </span>
                     {isSessionActive && activeSessionDayId === activeDay.id && (
-                      <span className="px-2 py-0.5 rounded-full bg-ok/15 text-ok text-[10px] font-bold uppercase">
+                      <span className="px-2 py-0.5 rounded-full bg-ok/15 text-ok text-[13px] font-bold">
                         Sessão Ativa
                       </span>
                     )}
@@ -1061,7 +1027,7 @@ export function ExercisesLibraryView({
                       className="min-w-0 flex-1 cursor-pointer"
                     >
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-xs font-bold text-gold">
+                        <span className="text-xs font-bold text-gold">
                           #{idx + 1}
                         </span>
                         <h3 className="text-sm font-bold text-fg truncate">
@@ -1069,7 +1035,7 @@ export function ExercisesLibraryView({
                         </h3>
                       </div>
                       <div className="flex flex-wrap items-center gap-2 mt-1 text-xs text-muted">
-                        <span className="font-mono text-fg font-semibold">
+                        <span className="text-fg font-semibold">
                           {ex.totalSets || ex.baseSets} séries × {ex.reps}
                         </span>
                         <span>·</span>
@@ -1106,7 +1072,7 @@ export function ExercisesLibraryView({
                         <button
                           type="button"
                           onClick={() => handleOpenAddSheet(catalogMatch, activeDay.id)}
-                          className="px-2.5 py-1.5 rounded-lg bg-surface hover:bg-raised-2 text-[11px] font-semibold text-gold transition-colors cursor-pointer"
+                          className="px-2.5 py-1.5 rounded-lg bg-surface hover:bg-raised-2 text-[13px] font-semibold text-gold transition-colors cursor-pointer"
                         >
                           Editar
                         </button>
@@ -1179,7 +1145,7 @@ export function ExercisesLibraryView({
       <section className="pt-1 space-y-1">
         <div className="flex items-center justify-between gap-2">
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-widest text-gold">
+            <span className="text-[13px] font-bold text-gold">
               CATÁLOGO ATIVO
             </span>
             <h1 className="text-2xl font-extrabold text-fg tracking-tight">
@@ -1189,7 +1155,7 @@ export function ExercisesLibraryView({
 
           <div className="inline-flex items-center gap-1.5 bg-raised border border-white/[0.06] px-3 py-1.5 rounded-full">
             <span className="w-2 h-2 rounded-full bg-gold" />
-            <span className="font-mono text-xs font-bold text-fg">
+            <span className="text-xs font-bold text-fg">
               {fullCatalog.length} exercícios
             </span>
           </div>
@@ -1228,10 +1194,10 @@ export function ExercisesLibraryView({
       {/* Filtros Horizontais: Grupo Muscular */}
       <section className="space-y-1.5">
         <div className="flex items-center justify-between">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-muted">
+          <span className="text-[13px] font-bold text-muted">
             Músculo Alvo
           </span>
-          <span className="text-[11px] font-semibold text-gold">
+          <span className="text-[13px] font-semibold text-gold">
             Deslize para ver todos
           </span>
         </div>
@@ -1265,10 +1231,10 @@ export function ExercisesLibraryView({
       {/* Filtros Horizontais: Equipamento */}
       <section className="space-y-1.5">
         <div className="flex items-center justify-between">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-muted">
+          <span className="text-[13px] font-bold text-muted">
             Aparelho & Carga
           </span>
-          <span className="font-mono text-xs font-semibold text-muted">
+          <span className="text-xs font-semibold text-muted">
             {filteredCatalog.length}{' '}
             {filteredCatalog.length === 1 ? 'listado' : 'listados'}
           </span>
@@ -1305,7 +1271,7 @@ export function ExercisesLibraryView({
         <div className="space-y-1 min-w-0">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gold/15">
             <Sparkles className="w-3.5 h-3.5 text-gold" />
-            <span className="text-[11px] font-bold text-gold uppercase tracking-wider">
+            <span className="text-[13px] font-bold text-gold">
               Rotina Atual: {currentDayWorkout?.shortDay || 'SEG'}
             </span>
           </div>
@@ -1324,13 +1290,6 @@ export function ExercisesLibraryView({
             className="px-3 py-1.5 rounded-xl bg-surface hover:bg-raised-2 border border-white/[0.08] text-xs font-bold text-fg transition-colors cursor-pointer"
           >
             Ver rotina
-          </button>
-          <button
-            type="button"
-            onClick={() => setSubView('ai')}
-            className="px-3 py-1.5 rounded-xl bg-gold/15 hover:bg-gold/25 text-xs font-bold text-gold transition-colors cursor-pointer"
-          >
-            Coach IA
           </button>
         </div>
       </section>
@@ -1393,16 +1352,16 @@ export function ExercisesLibraryView({
 
                   <div className="flex flex-col min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gold/12 text-gold">
+                      <span className="text-[13px] font-bold px-2 py-0.5 rounded-full bg-gold/12 text-gold">
                         {exercise.categoryLabel}
                       </span>
                       {exercise.isCustom && (
-                        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-raised text-muted">
+                        <span className="text-[13px] font-bold px-2 py-0.5 rounded-full bg-raised text-muted">
                           Personalizado
                         </span>
                       )}
                       {hasPR && (
-                        <span className="font-mono text-[11px] font-semibold text-ok">
+                        <span className="text-[13px] font-semibold text-ok">
                           PR: {hist!.bestWeightKg} kg
                         </span>
                       )}
@@ -1478,7 +1437,6 @@ export function ExercisesLibraryView({
       {subView === 'library' && renderLibraryView()}
       {subView === 'details' && renderExerciseDetailsView()}
       {subView === 'routine' && renderMyRoutineView()}
-      {subView === 'ai' && renderAiCoachView()}
 
       {/* ==================================================================== */}
       {/* BOTTOM SHEET: ADICIONAR AO TREINO (13._exerc_cios_adicionar_rotina)  */}
@@ -1506,7 +1464,7 @@ export function ExercisesLibraryView({
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5 mb-1">
                   <ListChecks className="w-4 h-4 text-gold" />
-                  <span className="text-[11px] font-bold uppercase tracking-widest text-gold">
+                  <span className="text-[13px] font-bold text-gold">
                     ROTINAS & CICLOS
                   </span>
                 </div>
@@ -1561,12 +1519,12 @@ export function ExercisesLibraryView({
                           {cleanDisplayText(day.title)}
                         </span>
                         {day.id === currentDayWorkout?.id && (
-                          <span className="px-2 py-0.5 rounded-full bg-gold/15 text-gold text-[10px] font-bold uppercase">
+                          <span className="px-2 py-0.5 rounded-full bg-gold/15 text-gold text-[13px] font-bold">
                             Ativo
                           </span>
                         )}
                         {existingInRoutine && (
-                          <span className="px-2 py-0.5 rounded-full bg-ok/15 text-ok text-[10px] font-bold uppercase">
+                          <span className="px-2 py-0.5 rounded-full bg-ok/15 text-ok text-[13px] font-bold">
                             Já na rotina
                           </span>
                         )}
@@ -1582,7 +1540,7 @@ export function ExercisesLibraryView({
                       </div>
 
                       {isSelected && (
-                        <div className="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-ink text-[11px] font-medium text-muted">
+                        <div className="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-ink text-[13px] font-medium text-muted">
                           <Clock className="w-3.5 h-3.5 text-gold" />
                           <span>
                             Previsão: {plannedSets} séries de trabalho ({plannedReps} reps)
@@ -1591,7 +1549,7 @@ export function ExercisesLibraryView({
                       )}
 
                       {isSelected && isCurrentActiveSessionDay && (
-                        <div className="mt-1.5 text-[11px] text-ok flex items-center gap-1">
+                        <div className="mt-1.5 text-[13px] text-ok flex items-center gap-1">
                           <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                           <span>
                             Sessão em andamento protegida: suas séries já concluídas serão preservadas.
@@ -1618,7 +1576,7 @@ export function ExercisesLibraryView({
             <div className="px-4 pt-2 space-y-2.5">
               <div className="grid grid-cols-2 gap-2.5">
                 <div className="p-3 rounded-xl bg-raised border border-white/[0.05] space-y-1.5">
-                  <span className="block text-[10px] font-bold uppercase tracking-wider text-muted">
+                  <span className="block text-[13px] font-bold text-muted">
                     Séries Planejadas
                   </span>
                   <div className="flex items-center gap-1">
@@ -1627,7 +1585,7 @@ export function ExercisesLibraryView({
                         key={num}
                         type="button"
                         onClick={() => setPlannedSets(num)}
-                        className={`flex-1 h-8 rounded-lg font-mono text-xs font-bold transition-colors cursor-pointer ${
+                        className={`flex-1 h-8 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                           plannedSets === num
                             ? 'bg-gold text-ink'
                             : 'bg-surface text-muted hover:text-fg'
@@ -1640,7 +1598,7 @@ export function ExercisesLibraryView({
                 </div>
 
                 <div className="p-3 rounded-xl bg-raised border border-white/[0.05] space-y-1.5">
-                  <span className="block text-[10px] font-bold uppercase tracking-wider text-muted">
+                  <span className="block text-[13px] font-bold text-muted">
                     Faixa de Reps
                   </span>
                   <div className="grid grid-cols-2 gap-1">
@@ -1649,7 +1607,7 @@ export function ExercisesLibraryView({
                         key={rep}
                         type="button"
                         onClick={() => setPlannedReps(rep)}
-                        className={`h-8 rounded-lg font-mono text-[11px] font-bold transition-colors cursor-pointer ${
+                        className={`h-8 rounded-lg text-[13px] font-bold transition-colors cursor-pointer ${
                           plannedReps === rep
                             ? 'bg-gold text-ink'
                             : 'bg-surface text-muted hover:text-fg'
@@ -1665,7 +1623,7 @@ export function ExercisesLibraryView({
               {/* Posição na Rotina */}
               <div className="p-3 rounded-xl bg-raised border border-white/[0.05] flex items-center justify-between gap-2">
                 <div>
-                  <span className="block text-[10px] font-bold uppercase tracking-wider text-muted">
+                  <span className="block text-[13px] font-bold text-muted">
                     Ordem de Execução
                   </span>
                   <span className="text-xs font-semibold text-fg">
@@ -1778,7 +1736,7 @@ export function ExercisesLibraryView({
           >
             <div className="flex items-center justify-between">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-widest text-gold">
+                <span className="text-[13px] font-bold text-gold">
                   CATÁLOGO PERMANENTE
                 </span>
                 <h2 className="text-lg font-extrabold text-fg">

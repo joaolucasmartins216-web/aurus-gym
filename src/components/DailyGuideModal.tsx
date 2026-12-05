@@ -37,7 +37,7 @@ export function DailyGuideModal({
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
           <div className="bg-[#0B0D10] border border-fg/[0.08] rounded-xl p-4 space-y-2">
-            <div className="text-gold font-bold uppercase">
+            <div className="text-gold font-bold">
               1. Acesso Rápido na Academia
             </div>
             <p className="text-fg leading-relaxed">
@@ -51,7 +51,7 @@ export function DailyGuideModal({
           </div>
 
           <div className="bg-ink-2 border border-stone-800 rounded-xl p-4 space-y-2">
-            <div className="text-emerald-400 font-black uppercase">
+            <div className="text-emerald-400 font-black">
               2. Transformar em App na Tela Inicial
             </div>
             <p className="text-stone-300 leading-relaxed">

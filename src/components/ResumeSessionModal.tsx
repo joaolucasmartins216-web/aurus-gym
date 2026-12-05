@@ -75,12 +75,12 @@ export const ResumeSessionBanner: React.FC<ResumeSessionBannerProps> = ({
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold opacity-75" />
             <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-gold" />
           </span>
-          <span className="text-[11px] font-extrabold uppercase tracking-wider text-gold">
+          <span className="text-[13px] font-extrabold text-gold">
             Treino em andamento
           </span>
         </div>
 
-        <div className="flex items-center gap-1.5 bg-raised border border-white/[0.06] px-2.5 py-1 rounded-lg text-muted font-mono text-[12px] font-bold">
+        <div className="flex items-center gap-1.5 bg-raised border border-white/[0.06] px-2.5 py-1 rounded-lg text-muted text-[12px] font-bold">
           <Timer className="w-3.5 h-3.5 text-gold" />
           <span>{formatArenaTimer(elapsedSec, false)}</span>
         </div>
@@ -93,7 +93,7 @@ export const ResumeSessionBanner: React.FC<ResumeSessionBannerProps> = ({
         </h2>
         <p className="text-[12px] text-muted mt-0.5">
           Você tem um treino que ainda não foi finalizado · Iniciado às{' '}
-          <span className="font-mono text-fg">{startedTimeFormatted}</span>
+          <span className="text-fg">{startedTimeFormatted}</span>
         </p>
       </div>
 
@@ -101,10 +101,10 @@ export const ResumeSessionBanner: React.FC<ResumeSessionBannerProps> = ({
       <div className="space-y-1.5">
         <div className="flex items-center justify-between text-[12px]">
           <span className="text-muted font-medium">
-            <strong className="font-mono text-fg">{completedSets}</strong> de{' '}
-            <strong className="font-mono text-fg">{totalSets}</strong> séries concluídas
+            <strong className="text-fg">{completedSets}</strong> de{' '}
+            <strong className="text-fg">{totalSets}</strong> séries concluídas
           </span>
-          <span className="font-mono font-bold text-gold">{progressPct}%</span>
+          <span className="font-bold text-gold">{progressPct}%</span>
         </div>
         <div className="w-full bg-ink h-2 rounded-full overflow-hidden p-[1px]">
           <div
@@ -117,22 +117,22 @@ export const ResumeSessionBanner: React.FC<ResumeSessionBannerProps> = ({
       {/* Quick Stats Grid */}
       <div className="grid grid-cols-2 gap-2.5">
         <div className="bg-raised p-3 rounded-xl border border-white/[0.05]">
-          <span className="block text-[10px] font-bold text-muted uppercase tracking-wider">
+          <span className="block text-[13px] font-bold text-muted">
             Volume Acumulado
           </span>
-          <span className="font-mono text-[18px] font-bold text-fg mt-0.5 block">
+          <span className="text-[18px] font-bold text-fg mt-0.5 block">
             {tonnage.toLocaleString('pt-BR')}{' '}
-            <span className="text-[11px] font-normal text-muted">kg</span>
+            <span className="text-[13px] font-normal text-muted">kg</span>
           </span>
         </div>
 
         <div className="bg-raised p-3 rounded-xl border border-white/[0.05]">
-          <span className="block text-[10px] font-bold text-muted uppercase tracking-wider">
+          <span className="block text-[13px] font-bold text-muted">
             Exercícios Concluídos
           </span>
-          <span className="font-mono text-[18px] font-bold text-ok mt-0.5 block">
+          <span className="text-[18px] font-bold text-ok mt-0.5 block">
             {fullyDoneExercises.length}{' '}
-            <span className="text-[11px] font-normal text-muted">
+            <span className="text-[13px] font-normal text-muted">
               de {exercises.length}
             </span>
           </span>
@@ -143,10 +143,10 @@ export const ResumeSessionBanner: React.FC<ResumeSessionBannerProps> = ({
       {nextActiveItem && (
         <div className="space-y-2 pt-1">
           <div className="flex items-center justify-between px-0.5">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-muted">
+            <span className="text-[13px] font-bold text-muted">
               Progresso dos Exercícios
             </span>
-            <span className="text-[11px] font-mono font-semibold text-gold">
+            <span className="text-[13px] font-semibold text-gold">
               {fullyDoneExercises.length} concluídos •{' '}
               {Math.max(0, exercises.length - fullyDoneExercises.length)} na fila
             </span>
@@ -165,7 +165,7 @@ export const ResumeSessionBanner: React.FC<ResumeSessionBannerProps> = ({
                   <span className="block text-[13px] font-bold text-fg truncate">
                     {item.exercise.name}
                   </span>
-                  <span className="block font-mono text-[11px] text-muted">
+                  <span className="block text-[13px] text-muted">
                     {item.doneCount} de {item.totalCount} séries finalizadas •{' '}
                     {item.exVolume.toLocaleString('pt-BR')} kg
                   </span>
@@ -185,11 +185,11 @@ export const ResumeSessionBanner: React.FC<ResumeSessionBannerProps> = ({
                   <span className="text-[13px] font-bold text-fg truncate">
                     {nextActiveItem.exercise.name}
                   </span>
-                  <span className="bg-gold/20 text-gold text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded shrink-0">
+                  <span className="bg-gold/20 text-gold text-[9px] font-extrabold px-1.5 py-0.5 rounded shrink-0">
                     Próximo
                   </span>
                 </div>
-                <span className="block font-mono text-[11px] text-gold">
+                <span className="block text-[13px] text-gold">
                   Série { Math.min(nextActiveItem.doneCount + 1, nextActiveItem.totalCount) } de{' '}
                   {nextActiveItem.totalCount} pendente
                 </span>
@@ -261,7 +261,7 @@ export const DiscardConfirmationModal: React.FC<DiscardConfirmationModalProps> =
             <AlertTriangle className="w-6 h-6" />
           </div>
           <div>
-            <span className="block text-[10px] font-extrabold uppercase tracking-widest text-bad">
+            <span className="block text-[13px] font-extrabold text-bad">
               Confirmação de Segurança
             </span>
             <h3 className="text-[20px] font-extrabold text-fg tracking-tight">
@@ -278,11 +278,11 @@ export const DiscardConfirmationModal: React.FC<DiscardConfirmationModalProps> =
           {completedSets > 0 ? (
             <p className="text-[14px] text-muted leading-relaxed">
               Você já registrou{' '}
-              <strong className="font-mono font-bold text-fg">
+              <strong className="font-bold text-fg">
                 {completedSets} {completedSets === 1 ? 'série' : 'séries'}
               </strong>{' '}
               e{' '}
-              <strong className="font-mono font-bold text-gold">
+              <strong className="font-bold text-gold">
                 {tonnage.toLocaleString('pt-BR')} kg
               </strong>{' '}
               de volume nesta sessão.
@@ -290,7 +290,7 @@ export const DiscardConfirmationModal: React.FC<DiscardConfirmationModalProps> =
           ) : (
             <p className="text-[14px] text-muted leading-relaxed">
               Você tem uma sessão ativa com tempo decorrido de{' '}
-              <strong className="font-mono font-bold text-fg">
+              <strong className="font-bold text-fg">
                 {formatArenaTimer(elapsedSec, false)}
               </strong>
               .
@@ -367,7 +367,7 @@ export const AiReformulateProtectionModal: React.FC<AiReformulateProtectionModal
             <AlertTriangle className="w-6 h-6" />
           </div>
           <div>
-            <span className="block text-[10px] font-extrabold uppercase tracking-widest text-gold">
+            <span className="block text-[13px] font-extrabold text-gold">
               Proteção de Sessão Ativa
             </span>
             <h3 className="text-[19px] font-extrabold text-fg tracking-tight">
@@ -382,11 +382,11 @@ export const AiReformulateProtectionModal: React.FC<AiReformulateProtectionModal
         <div className="bg-surface p-4 rounded-xl border border-white/[0.06] space-y-2">
           <p className="text-[13px] text-muted leading-relaxed">
             Você possui uma sessão ativa com{' '}
-            <strong className="font-mono font-bold text-fg">
+            <strong className="font-bold text-fg">
               {completedSets} {completedSets === 1 ? 'série concluída' : 'séries concluídas'}
             </strong>{' '}
             e{' '}
-            <strong className="font-mono font-bold text-gold">
+            <strong className="font-bold text-gold">
               {tonnage.toLocaleString('pt-BR')} kg
             </strong>{' '}
             de volume registrado.
@@ -407,7 +407,7 @@ export const AiReformulateProtectionModal: React.FC<AiReformulateProtectionModal
             className="w-full h-[52px] bg-gold hover:bg-gold-bright text-ink rounded-xl font-extrabold text-[14px] flex items-center justify-center gap-2 shadow-lg active:scale-[0.99] transition-all"
           >
             <CheckCircle2 className="w-5 h-5" />
-            <span>Preservar sessão ativa e atualizar rotina</span>
+            <span>Manter o treino de agora e atualizar</span>
           </button>
 
           <button
@@ -416,7 +416,7 @@ export const AiReformulateProtectionModal: React.FC<AiReformulateProtectionModal
             className="w-full h-11 bg-bad/15 hover:bg-bad/25 border border-bad/30 text-bad rounded-xl font-bold text-[13px] flex items-center justify-center gap-2 transition-colors"
           >
             <Trash2 className="w-4 h-4" />
-            <span>Descartar sessão ativa e substituir tudo</span>
+            <span>Descartar o treino de agora e trocar tudo</span>
           </button>
 
           <button
@@ -468,7 +468,7 @@ export const BackupImportConfirmModal: React.FC<BackupImportConfirmModalProps> =
             <AlertTriangle className="w-6 h-6" />
           </div>
           <div>
-            <span className="block text-[10px] font-extrabold uppercase tracking-widest text-gold">
+            <span className="block text-[13px] font-extrabold text-gold">
               Sessão em Andamento Detectada
             </span>
             <h3 className="text-[19px] font-extrabold text-fg tracking-tight">
@@ -483,19 +483,19 @@ export const BackupImportConfirmModal: React.FC<BackupImportConfirmModalProps> =
         <div className="bg-surface p-4 rounded-xl border border-white/[0.06] space-y-2">
           <p className="text-[13px] text-muted leading-relaxed">
             Há um treino ativo no dispositivo com{' '}
-            <strong className="font-mono font-bold text-fg">
+            <strong className="font-bold text-fg">
               {completedSets} {completedSets === 1 ? 'série' : 'séries'}
             </strong>{' '}
             e{' '}
-            <strong className="font-mono font-bold text-gold">
+            <strong className="font-bold text-gold">
               {tonnage.toLocaleString('pt-BR')} kg
             </strong>{' '}
             acumulados.
           </p>
           <p className="text-[12px] text-muted">
             {hasActiveSessionInBackup
-              ? 'O arquivo de backup também contém um rascunho de sessão ativa salvo.'
-              : 'O arquivo de backup contém apenas histórico e configurações (sem rascunho de sessão ativa).'}
+              ? 'A cópia também tem um treino que estava em andamento.'
+              : 'A cópia tem seu histórico e suas configurações.'}
           </p>
         </div>
 

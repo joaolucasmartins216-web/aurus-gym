@@ -89,19 +89,19 @@ const DAY_PILLS: Array<{ id: string; label: string }> = [
 const OBJECTIVE_OPTIONS = [
   {
     id: 'Hipertrofia & Proporção Áurea',
-    shortLabel: 'Hipertrofia'
+    shortLabel: 'Ganhar músculo'
   },
   {
     id: 'Ganho de Força Bruta',
-    shortLabel: 'Ganho de força'
+    shortLabel: 'Ficar mais forte'
   },
   {
     id: 'Condicionamento Híbrido',
-    shortLabel: 'Condicionamento'
+    shortLabel: 'Fôlego e esporte'
   },
   {
     id: 'Definição & Recomposição',
-    shortLabel: 'Resistência & Definição'
+    shortLabel: 'Perder gordura'
   }
 ];
 
@@ -368,7 +368,7 @@ export function ProfileSettingsView({
                 <User className="w-4 h-4 text-gold" />
                 <h2 className="text-sm font-bold text-fg">Dados Pessoais</h2>
               </div>
-              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-ok">
+              <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-ok">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 {onboardingCompleted ? 'Confirmado' : 'Editável'}
               </span>
@@ -377,7 +377,7 @@ export function ProfileSettingsView({
             <div className="space-y-1.5">
               <label
                 htmlFor="profile-name-input"
-                className="block text-[11px] font-bold uppercase tracking-wider text-muted"
+                className="block text-[13px] font-bold text-muted"
               >
                 Nome Completo
               </label>
@@ -410,7 +410,7 @@ export function ProfileSettingsView({
 
             {/* Objetivo Principal */}
             <div className="space-y-2">
-              <span className="block text-[11px] font-bold uppercase tracking-wider text-muted">
+              <span className="block text-[13px] font-bold text-muted">
                 Objetivo Principal
               </span>
               <div className="grid grid-cols-2 gap-2">
@@ -439,7 +439,7 @@ export function ProfileSettingsView({
 
             {/* Nível de Experiência */}
             <div className="space-y-2">
-              <span className="block text-[11px] font-bold uppercase tracking-wider text-muted">
+              <span className="block text-[13px] font-bold text-muted">
                 Nível de Experiência
               </span>
               <div className="grid grid-cols-3 gap-2">
@@ -465,7 +465,7 @@ export function ProfileSettingsView({
 
             {/* Modalidades Praticadas */}
             <div className="space-y-2">
-              <span className="block text-[11px] font-bold uppercase tracking-wider text-muted">
+              <span className="block text-[13px] font-bold text-muted">
                 Modalidades Praticadas
               </span>
               <div className="flex flex-wrap gap-2">
@@ -502,10 +502,10 @@ export function ProfileSettingsView({
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-muted">
+                <span className="text-[13px] font-bold text-muted">
                   Dias de Treino por Semana
                 </span>
-                <span className="font-mono text-xs font-bold text-gold">
+                <span className="text-xs font-bold text-gold">
                   {draftDays.length} {draftDays.length === 1 ? 'dia ativo' : 'dias ativos'}
                 </span>
               </div>
@@ -532,7 +532,7 @@ export function ProfileSettingsView({
             </div>
 
             <div className="space-y-2">
-              <span className="block text-[11px] font-bold uppercase tracking-wider text-muted">
+              <span className="block text-[13px] font-bold text-muted">
                 Duração Média Desejada
               </span>
               <div className="grid grid-cols-4 gap-2">
@@ -543,7 +543,7 @@ export function ProfileSettingsView({
                       key={min}
                       type="button"
                       onClick={() => setDraftDurationMin(min)}
-                      className={`h-10 rounded-xl font-mono text-xs font-bold transition-all cursor-pointer ${
+                      className={`h-10 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                         isSelected
                           ? 'bg-gold text-ink'
                           : 'bg-raised border border-white/[0.06] text-muted hover:text-fg'
@@ -559,7 +559,7 @@ export function ProfileSettingsView({
             <div className="space-y-1.5">
               <label
                 htmlFor="profile-notes-textarea"
-                className="block text-[11px] font-bold uppercase tracking-wider text-muted"
+                className="block text-[13px] font-bold text-muted"
               >
                 Observações Físicas & Articulações
               </label>
@@ -647,17 +647,13 @@ export function ProfileSettingsView({
               </p>
             </div>
           </div>
-
-          <span className="px-2.5 py-1 rounded-full bg-gold/15 border border-gold/30 text-[10px] font-bold uppercase tracking-wider text-gold shrink-0">
-            • ATIVO
-          </span>
         </section>
 
         {/* 1. Aparência */}
         <section className="space-y-2">
           <div className="flex items-center gap-2 px-1">
             <Palette className="w-3.5 h-3.5 text-gold" />
-            <h2 className="text-[11px] font-bold uppercase tracking-widest text-muted">
+            <h2 className="text-[13px] font-bold text-muted">
               Aparência
             </h2>
           </div>
@@ -667,7 +663,7 @@ export function ProfileSettingsView({
               <div>
                 <div className="text-sm font-bold text-fg">Tema visual</div>
                 <div className="text-xs text-muted">
-                  Modo escuro profundo ativo (otimizado para AMOLED)
+                  O app usa sempre o tema escuro
                 </div>
               </div>
               <span className="px-3 py-1.5 rounded-xl bg-raised border border-white/[0.08] text-xs font-bold text-fg">
@@ -697,7 +693,7 @@ export function ProfileSettingsView({
         <section className="space-y-2">
           <div className="flex items-center gap-2 px-1">
             <Volume2 className="w-3.5 h-3.5 text-gold" />
-            <h2 className="text-[11px] font-bold uppercase tracking-widest text-muted">
+            <h2 className="text-[13px] font-bold text-muted">
               Treino e Sons
             </h2>
           </div>
@@ -762,7 +758,7 @@ export function ProfileSettingsView({
                     key={unit}
                     type="button"
                     onClick={() => handleTogglePref('weightUnit', unit)}
-                    className={`px-3 py-1 rounded-lg font-mono text-xs font-bold transition-all cursor-pointer ${
+                    className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                       preferences.weightUnit === unit
                         ? 'bg-gold text-ink'
                         : 'text-muted hover:text-fg'
@@ -780,7 +776,7 @@ export function ProfileSettingsView({
         <section className="space-y-2">
           <div className="flex items-center gap-2 px-1">
             <Bell className="w-3.5 h-3.5 text-gold" />
-            <h2 className="text-[11px] font-bold uppercase tracking-widest text-muted">
+            <h2 className="text-[13px] font-bold text-muted">
               Notificações e Rotina
             </h2>
           </div>
@@ -821,7 +817,7 @@ export function ProfileSettingsView({
                   onChange={(e) =>
                     handleTogglePref('preferredWorkoutTime', e.target.value || '18:00')
                   }
-                  className="bg-transparent font-mono text-xs font-bold text-fg focus:outline-none"
+                  className="bg-transparent text-xs font-bold text-fg focus:outline-none"
                 />
               </div>
             </div>
@@ -848,7 +844,7 @@ export function ProfileSettingsView({
         <section className="space-y-2">
           <div className="flex items-center gap-2 px-1">
             <Activity className="w-3.5 h-3.5 text-gold" />
-            <h2 className="text-[11px] font-bold uppercase tracking-widest text-muted">
+            <h2 className="text-[13px] font-bold text-muted">
               Acessibilidade
             </h2>
           </div>
@@ -906,7 +902,7 @@ export function ProfileSettingsView({
         <section className="space-y-2">
           <div className="flex items-center gap-2 px-1">
             <Shield className="w-3.5 h-3.5 text-gold" />
-            <h2 className="text-[11px] font-bold uppercase tracking-widest text-muted">
+            <h2 className="text-[13px] font-bold text-muted">
               Privacidade
             </h2>
           </div>
@@ -931,10 +927,10 @@ export function ProfileSettingsView({
         </section>
 
         <footer className="text-center pt-2 space-y-1">
-          <div className="text-[11px] font-mono font-bold text-gold">
+          <div className="text-[13px] font-bold text-gold">
             • AURUS GYM • ARQUITETURA DE ALTA PERFORMANCE
           </div>
-          <p className="text-[11px] text-muted">
+          <p className="text-[13px] text-muted">
             Preferências persistidas localmente com integridade imediata
           </p>
         </footer>
@@ -981,7 +977,7 @@ export function ProfileSettingsView({
           </div>
         </div>
 
-        {/* Status de Armazenamento Local Real */}
+        {/* Seus dados Local Real */}
         <section className="bg-surface border border-white/[0.06] rounded-2xl p-4 space-y-4">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-3">
@@ -990,13 +986,13 @@ export function ProfileSettingsView({
               </div>
               <div>
                 <h2 className="text-sm font-bold text-fg">
-                  Status de Armazenamento
+                  Seus dados
                 </h2>
-                <p className="text-xs text-muted">Persistência Local no Navegador</p>
+                <p className="text-xs text-muted">Ficam salvos só neste celular</p>
               </div>
             </div>
 
-            <span className="px-2.5 py-1 rounded-full bg-ok/15 border border-ok/30 text-[10px] font-bold text-ok">
+            <span className="px-2.5 py-1 rounded-full bg-ok/15 border border-ok/30 text-[13px] font-bold text-ok">
               • íntegro
             </span>
           </div>
@@ -1010,33 +1006,33 @@ export function ProfileSettingsView({
               <Clock className="w-3.5 h-3.5 text-gold" />
               Último backup exportado:
             </span>
-            <span className="font-mono font-bold text-fg">{lastBackupLabel}</span>
+            <span className="font-bold text-fg">{lastBackupLabel}</span>
           </div>
 
           <div className="grid grid-cols-3 gap-2.5">
             <div className="p-3 rounded-xl bg-surface-2 border border-white/[0.05] text-center">
-              <div className="font-mono text-sm font-extrabold text-fg">
+              <div className="text-sm font-extrabold text-fg">
                 {storageStats.formattedSize}
               </div>
-              <div className="text-[10px] font-bold uppercase tracking-wider text-muted mt-0.5">
+              <div className="text-[13px] font-bold text-muted mt-0.5">
                 Memória
               </div>
             </div>
             <div className="p-3 rounded-xl bg-surface-2 border border-white/[0.05] text-center">
-              <div className="font-mono text-sm font-extrabold text-fg">
+              <div className="text-sm font-extrabold text-fg">
                 {workoutHistory.length}{' '}
                 <span className="text-xs font-normal text-muted">sessões</span>
               </div>
-              <div className="text-[10px] font-bold uppercase tracking-wider text-muted mt-0.5">
+              <div className="text-[13px] font-bold text-muted mt-0.5">
                 Histórico
               </div>
             </div>
             <div className="p-3 rounded-xl bg-surface-2 border border-white/[0.05] text-center">
-              <div className="font-mono text-sm font-extrabold text-gold">
+              <div className="text-sm font-extrabold text-gold">
                 {catalogCount}{' '}
                 <span className="text-xs font-normal text-muted">exerc.</span>
               </div>
-              <div className="text-[10px] font-bold uppercase tracking-wider text-muted mt-0.5">
+              <div className="text-[13px] font-bold text-muted mt-0.5">
                 Catálogo
               </div>
             </div>
@@ -1047,7 +1043,7 @@ export function ProfileSettingsView({
         <section className="space-y-2.5">
           <div className="flex items-center gap-2 px-1">
             <Download className="w-3.5 h-3.5 text-gold" />
-            <h2 className="text-[11px] font-bold uppercase tracking-widest text-muted">
+            <h2 className="text-[13px] font-bold text-muted">
               Exportar Dados
             </h2>
           </div>
@@ -1063,19 +1059,19 @@ export function ProfileSettingsView({
               className="w-full h-12 rounded-xl bg-gold hover:bg-gold-bright text-ink font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-lg transition-transform active:scale-[0.99] cursor-pointer"
             >
               <FileJson className="w-4 h-4 stroke-[2.3]" />
-              <span>Exportar backup completo (.json)</span>
+              <span>Salvar uma cópia dos meus dados</span>
             </button>
 
             <button
               type="button"
               onClick={() => {
                 exportWorkoutHistoryCSV(workoutHistory, checkins);
-                onShowToast('Planilha CSV exportada com sucesso!', 'emerald');
+                onShowToast('Planilha salva.', 'emerald');
               }}
               className="w-full h-11 rounded-xl bg-raised hover:bg-raised-2 border border-white/[0.07] text-fg font-bold text-xs inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
               <FileSpreadsheet className="w-4 h-4 text-gold" />
-              <span>Exportar para planilha (.csv)</span>
+              <span>Baixar treinos em planilha</span>
             </button>
           </div>
         </section>
@@ -1084,7 +1080,7 @@ export function ProfileSettingsView({
         <section className="space-y-2.5">
           <div className="flex items-center gap-2 px-1">
             <Upload className="w-3.5 h-3.5 text-gold" />
-            <h2 className="text-[11px] font-bold uppercase tracking-widest text-muted">
+            <h2 className="text-[13px] font-bold text-muted">
               Importar e Restaurar
             </h2>
           </div>
@@ -1109,14 +1105,14 @@ export function ProfileSettingsView({
               <span className="text-xs font-bold text-fg">
                 Selecionar arquivo de backup
               </span>
-              <span className="text-[11px] text-muted">
+              <span className="text-[13px] text-muted">
                 Suporta arquivos .json gerados pelo AURUS GYM
               </span>
             </button>
 
             <div className="p-3 rounded-xl bg-gold/10 border border-gold/25 flex items-start gap-2.5">
               <Info className="w-4 h-4 text-gold shrink-0 mt-0.5" />
-              <p className="text-[11px] text-muted leading-relaxed">
+              <p className="text-[13px] text-muted leading-relaxed">
                 O arquivo será validado antes da restauração. Se houver uma sessão ativa na Arena, você poderá optar por preservá-la.
               </p>
             </div>
@@ -1127,7 +1123,7 @@ export function ProfileSettingsView({
         <section className="space-y-2.5">
           <div className="flex items-center gap-2 px-1">
             <ShieldAlert className="w-3.5 h-3.5 text-rose-400" />
-            <h2 className="text-[11px] font-bold uppercase tracking-widest text-rose-400">
+            <h2 className="text-[13px] font-bold text-rose-400">
               Zona de Segurança
             </h2>
           </div>
@@ -1139,7 +1135,7 @@ export function ProfileSettingsView({
                   <div className="text-xs font-bold text-fg">
                     Remover check-ins demonstrativos
                   </div>
-                  <div className="text-[11px] text-muted">
+                  <div className="text-[13px] text-muted">
                     Limpa apenas a simulação trimestral mantendo seus dados reais
                   </div>
                 </div>
@@ -1157,7 +1153,7 @@ export function ProfileSettingsView({
               <div className="text-xs font-bold text-fg">
                 Redefinir histórico de treinos
               </div>
-              <p className="text-[11px] text-muted leading-relaxed">
+              <p className="text-[13px] text-muted leading-relaxed">
                 Remove todas as sessões concluídas e cargas salvas neste dispositivo. Exporte um backup antes de prosseguir.
               </p>
               <button
@@ -1220,7 +1216,7 @@ export function ProfileSettingsView({
                   value={resetConfirmationText}
                   onChange={(e) => setResetConfirmationText(e.target.value)}
                   placeholder="Digite EXCLUIR"
-                  className="w-full h-11 bg-raised border border-white/[0.08] focus:border-rose-400 rounded-xl px-3.5 text-sm font-mono font-bold text-fg focus:outline-none"
+                  className="w-full h-11 bg-raised border border-white/[0.08] focus:border-rose-400 rounded-xl px-3.5 text-sm font-bold text-fg focus:outline-none"
                 />
               </div>
 
@@ -1254,105 +1250,42 @@ export function ProfileSettingsView({
   // ============================================================================
   // SUBVIEW 1 (DEFAULT): MEU PERFIL (meu_perfil_aurus_gy._m)
   // ============================================================================
+  const displayName = (() => {
+    const n = (profile.nome || 'Atleta').trim() || 'Atleta';
+    return n === n.toUpperCase() && n.length > 1
+      ? n.toLowerCase().split(/\s+/).map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')
+      : n;
+  })();
+
   return (
-    <div className="max-w-lg mx-auto space-y-6 pb-20">
-      {/* Hero Card do Perfil */}
-      <section className="relative bg-surface border border-white/[0.06] rounded-2xl p-5 overflow-hidden shadow-xl">
-        {/* Badge de Status Real */}
-        <div className="flex items-start justify-between gap-3">
-          <div className="relative">
-            <div className="w-20 h-20 rounded-full p-[2px] bg-gradient-to-tr from-gold via-gold/40 to-raised">
-              <div className="w-full h-full rounded-full bg-raised border-2 border-ink flex items-center justify-center text-xl font-extrabold text-gold">
-                {initials}
-              </div>
-            </div>
-            <span
-              className="w-4 h-4 rounded-full bg-ok border-2 border-surface absolute bottom-0.5 right-0.5"
-              title="Perfil Ativo"
-            />
-          </div>
-
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-raised border border-gold/30 text-[11px] font-bold text-gold">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>{onboardingCompleted ? 'Perfil Ativo' : 'Perfil Inicial'}</span>
-          </span>
+    <div className="flex flex-col gap-7 pb-4 text-fg">
+      <section className="flex items-center gap-4">
+        <div className="w-16 h-16 rounded-full bg-raised border border-[#2E2A24] flex items-center justify-center text-[22px] font-extrabold shrink-0">
+          {initials}
         </div>
-
-        {/* Nome & Resumo */}
-        <div className="mt-4 space-y-1">
-          <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-extrabold text-fg tracking-tight">
-              {profile.nome}
-            </h1>
-            {onboardingCompleted && (
-              <CheckCircle2 className="w-5 h-5 text-gold shrink-0" />
-            )}
-          </div>
-          <p className="text-xs sm:text-[13px] text-muted">
-            {profile.experiencia} · {profile.diasSelecionados.length} treinos/semana ·{' '}
-            {cleanDisplayText(profile.objetivoPrincipal)}
+        <div className="min-w-0">
+          <h1 className="text-[26px] leading-8 font-extrabold truncate">{displayName}</h1>
+          <p className="text-[15px] text-muted">
+            {profile.experiencia} · {profile.diasSelecionados.length} dias por semana
           </p>
         </div>
-
-        {/* Faixa de 3 Métricas Reais */}
-        <div className="mt-5 grid grid-cols-3 divide-x divide-white/[0.06] bg-surface-2 border border-white/[0.05] rounded-xl py-3">
-          <div className="text-center px-2">
-            <div className="font-mono text-lg font-extrabold text-fg">
-              {workoutHistory.length}
-            </div>
-            <div className="text-[10px] font-bold uppercase tracking-wider text-muted mt-0.5">
-              Treinos
-            </div>
-          </div>
-
-          <div className="text-center px-2">
-            <div className="font-mono text-lg font-extrabold text-fg">
-              {preferences.privateHistoryMode ? '•••' : formattedWeight}
-              <span className="text-xs font-normal text-muted ml-0.5">
-                {preferences.weightUnit}
-              </span>
-            </div>
-            <div className="text-[10px] font-bold uppercase tracking-wider text-muted mt-0.5">
-              {isDemoValues ? 'Peso (Padrão)' : 'Peso'}
-            </div>
-          </div>
-
-          <div className="text-center px-2">
-            <div className="font-mono text-lg font-extrabold text-gold">
-              {profile.diasSelecionados.length}
-              <span className="text-xs font-normal text-muted ml-1">dias/sem</span>
-            </div>
-            <div className="text-[10px] font-bold uppercase tracking-wider text-muted mt-0.5">
-              Frequência
-            </div>
-          </div>
-        </div>
-
-        {/* Botão Editar Perfil */}
-        <button
-          type="button"
-          onClick={openEditProfile}
-          className="mt-4 w-full h-11 rounded-xl bg-raised hover:bg-raised-2 border border-white/[0.08] text-xs font-bold text-fg inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
-        >
-          <Edit3 className="w-4 h-4 text-gold" />
-          <span>Editar perfil</span>
-        </button>
       </section>
 
-      {/* SEÇÃO 1: TREINAMENTO */}
-      <section className="space-y-2">
-        <div className="flex items-center justify-between px-1">
-          <span className="text-[11px] font-bold uppercase tracking-widest text-muted">
-            Treinamento
-          </span>
-          <span className="text-[11px] font-bold text-gold">Prescrição Ativa</span>
-        </div>
+      <button
+        type="button"
+        onClick={openEditProfile}
+        className="-mt-2 h-12 rounded-[14px] border border-[#2E2A24] bg-raised text-[16px] font-bold cursor-pointer"
+      >
+        Editar perfil
+      </button>
 
-        <div className="bg-surface border border-white/[0.06] rounded-2xl divide-y divide-white/[0.05] overflow-hidden">
+      <section className="flex flex-col gap-2">
+        <h2 className="text-[15px] font-semibold text-muted px-1">Treino</h2>
+        <div className="rounded-[20px] border border-[#26221D] bg-surface overflow-hidden">
           <ProfileNavRow
             icon={Dumbbell}
-            title="Minha rotina"
-            subtitle={`${dynamicWorkouts.length} divisões ativas · Peito, Costas, Pernas e Ombros`}
+            title="Meus treinos"
+            subtitle={`${dynamicWorkouts.length} treinos na semana · trocar exercícios`}
             onClick={onNavigateToRoutine}
           />
           <ProfileNavRow
@@ -1362,133 +1295,41 @@ export function ProfileSettingsView({
             onClick={openEditProfile}
           />
           <ProfileNavRow
-            icon={Layers}
-            title="Preferências de exercícios"
-            subtitle={
-              profile.preferenciaExercicios || 'Foco em compostos e pesos livres'
-            }
-            onClick={openEditProfile}
-          />
-          <ProfileNavRow
-            icon={Activity}
-            title="Experiência com musculação"
-            subtitle={`Nível ${profile.experiencia} · Sessões de ~${
-              profile.duracaoMediaMin || 60
-            } min`}
-            onClick={openEditProfile}
-          />
-        </div>
-      </section>
-
-      {/* SEÇÃO 2: ACOMPANHAMENTO */}
-      <section className="space-y-2">
-        <div className="px-1">
-          <span className="text-[11px] font-bold uppercase tracking-widest text-muted">
-            Acompanhamento
-          </span>
-        </div>
-
-        <div className="bg-surface border border-white/[0.06] rounded-2xl divide-y divide-white/[0.05] overflow-hidden">
-          <ProfileNavRow
-            icon={History}
-            title="Histórico de treinos"
-            subtitle={
-              workoutHistory.length > 0
-                ? `${workoutHistory.length} ${
-                    workoutHistory.length === 1
-                      ? 'sessão concluída'
-                      : 'sessões concluídas'
-                  }`
-                : 'Nenhuma sessão concluída ainda'
-            }
-            onClick={onNavigateToHistory}
-          />
-          <ProfileNavRow
             icon={Ruler}
-            title="Medidas e biometria"
+            title="Minhas medidas"
             subtitle={
               isDemoValues
-                ? `Valores iniciais (${formattedWeight} ${preferences.weightUnit}) · Toque para calibrar`
-                : `Peso registrado: ${formattedWeight} ${preferences.weightUnit} · Proporções e circunferências`
+                ? 'Ainda não colocadas'
+                : `Peso: ${formattedWeight} ${preferences.weightUnit}`
             }
             onClick={onNavigateToBiometrics}
           />
-          <ProfileNavRow
-            icon={Eye}
-            title="Scanner corporal 3D"
-            subtitle="Visualização anatômica e simetria"
-            badge="ATIVO"
-            onClick={onNavigateToScanner3D}
-          />
         </div>
       </section>
 
-      {/* SEÇÃO 3: FERRAMENTAS */}
-      <section className="space-y-2">
-        <div className="px-1">
-          <span className="text-[11px] font-bold uppercase tracking-widest text-muted">
-            Ferramentas
-          </span>
-        </div>
-
-        <div className="bg-surface border border-white/[0.06] rounded-2xl divide-y divide-white/[0.05] overflow-hidden">
-          <ProfileNavRow
-            icon={Wand2}
-            title="Coach IA"
-            subtitle="Assistente pessoal de rotina e ajustes"
-            onClick={onNavigateToCoachIa}
-          />
-          <ProfileNavRow
-            icon={Shield}
-            title="Conta e sincronização"
-            subtitle="Seus dados ficam salvos neste aparelho · Login em breve"
-            badge="EM BREVE"
-            onClick={() =>
-              onShowToast(
-                'Login e sincronização na nuvem chegam numa próxima versão. Por enquanto, use Dados e backup.',
-                'gold'
-              )
-            }
-          />
-        </div>
-      </section>
-
-      {/* SEÇÃO 4: APLICATIVO */}
-      <section className="space-y-2">
-        <div className="px-1">
-          <span className="text-[11px] font-bold uppercase tracking-widest text-muted">
-            Aplicativo
-          </span>
-        </div>
-
-        <div className="bg-surface border border-white/[0.06] rounded-2xl divide-y divide-white/[0.05] overflow-hidden">
+      <section className="flex flex-col gap-2">
+        <h2 className="text-[15px] font-semibold text-muted px-1">Aplicativo</h2>
+        <div className="rounded-[20px] border border-[#26221D] bg-surface overflow-hidden">
           <ProfileNavRow
             icon={Settings}
             title="Configurações"
-            subtitle="Aparência, notificações e som"
+            subtitle="Som, vibração e unidades"
             onClick={() => onChangeSubView('settings')}
           />
           <ProfileNavRow
             icon={Database}
-            title="Dados e backup"
-            subtitle="Exportação JSON/CSV e armazenamento local"
+            title="Cópia de segurança"
+            subtitle="Guardar ou recuperar seus dados"
             onClick={() => onChangeSubView('backup')}
           />
           <ProfileNavRow
             icon={RefreshCw}
-            title="Configuração inicial (Onboarding)"
-            subtitle="Rever apresentação e assistente de boas-vindas"
+            title="Ver a apresentação de novo"
+            subtitle="Como o app funciona"
             onClick={onOpenOnboardingTour}
           />
         </div>
       </section>
-
-      {/* Rodapé do Perfil */}
-      <footer className="pt-2 text-center space-y-3">
-        <div className="font-mono text-[11px] text-muted">
-          AURUS GYM • Base Biomecânica & Proporção Áurea
-        </div>
-      </footer>
     </div>
   );
 }
@@ -1500,8 +1341,6 @@ function ProfileNavRow({
   icon: Icon,
   title,
   subtitle,
-  badge,
-  statusDot,
   onClick
 }: {
   icon: React.ComponentType<{ className?: string }>;
@@ -1515,29 +1354,16 @@ function ProfileNavRow({
     <button
       type="button"
       onClick={onClick}
-      className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-raised/70 transition-colors cursor-pointer"
+      className="w-full min-h-[64px] px-4 py-3 flex items-center justify-between gap-3 text-left border-t border-[#221F1B] first:border-t-0 cursor-pointer active:bg-raised"
     >
       <div className="flex items-center gap-3.5 min-w-0">
-        <div className="w-10 h-10 rounded-xl bg-raised border border-white/[0.05] flex items-center justify-center text-gold shrink-0">
-          <Icon className="w-4 h-4" />
-        </div>
+        <Icon className="w-5 h-5 text-muted shrink-0" />
         <div className="min-w-0">
-          <div className="flex items-center gap-2">
-            <span className="text-sm font-bold text-fg truncate">{title}</span>
-            {statusDot === 'emerald' && (
-              <span className="w-2 h-2 rounded-full bg-ok shrink-0" />
-            )}
-            {badge && (
-              <span className="px-2 py-0.5 rounded-md bg-ok/15 text-ok text-[10px] font-bold uppercase tracking-wider shrink-0">
-                {badge}
-              </span>
-            )}
-          </div>
-          <p className="text-xs text-muted truncate mt-0.5">{subtitle}</p>
+          <p className="text-[16px] font-bold truncate">{title}</p>
+          <p className="text-[14px] text-muted truncate">{subtitle}</p>
         </div>
       </div>
-
-      <ChevronRight className="w-4 h-4 text-muted shrink-0" />
+      <ChevronRight className="w-5 h-5 text-subtle shrink-0" />
     </button>
   );
 }

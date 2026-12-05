@@ -96,7 +96,7 @@ export function generateAlgorithmicExerciseSwap(
       { name: 'Panturrilha com Halter em Pé', tip: 'Carga direta mantendo postura atlética ereta.' }
     ],
     cintura: [
-      { name: 'Stomach Vacuum em 4 Apoios', tip: 'Controle respiratório do transverso do abdômen.' },
+      { name: 'Vácuo abdominal de quatro apoios', tip: 'Controle respiratório do transverso do abdômen.' },
       { name: 'Prancha Lateral Estática', tip: 'Estabilidade de oblíquos sem hipertrofiar a linha de cintura.' }
     ],
     pescoco: [

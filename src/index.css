@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
 /* ============================================================================
-   AURUS — Sistema visual "Ônix & Ouro"
+   AURUS — Visual simples: ônix + um único dourado (ver AGENTS.md)
    Paleta central: mude aqui e o app inteiro acompanha (classes bg-ink, text-gold...).
    ============================================================================ */
 @theme {
   --font-sans: 'Manrope Variable', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
-  --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-display: 'Manrope Variable', 'Manrope', -apple-system, sans-serif;
 
   /* Pretos quentes (fundo → superfícies elevadas) */
-  --color-ink: #080807;
+  --color-ink: #0B0A09;
   --color-ink-2: #0C0B0A;
-  --color-surface: #121110;
+  --color-surface: #151311;
   --color-surface-2: #0F0E0D;
-  --color-raised: #1A1816;
+  --color-raised: #1C1916;
   --color-raised-2: #24211D;
 
   /* Ouro champanhe */
@@ -24,8 +24,8 @@
 
   /* Texto */
   --color-fg: #F3EEE4;
-  --color-muted: #9A9286;
-  --color-subtle: #6B655C;
+  --color-muted: #A39B8E;
+  --color-subtle: #8C8478;
 
   /* Estados (tons sóbrios para combinar com o ouro) */
   --color-ok: #5FB38A;
@@ -42,8 +42,8 @@
     --brand-gold: var(--color-gold);
     --text-primary: var(--color-fg);
     --text-secondary: var(--color-muted);
-    --lux-hairline: rgba(230, 204, 138, 0.09);
-    --lux-hairline-strong: rgba(230, 204, 138, 0.22);
+    --lux-hairline: #26221D;
+    --lux-hairline-strong: #2E2A24;
     --lux-gold-gradient: linear-gradient(135deg, #F1DCA3 0%, #C9A961 42%, #A3843F 78%, #D9BF7A 100%);
   }
 
@@ -58,11 +58,6 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  body {
-    /* Brilho dourado muito sutil no topo, como luz de vitrine */
-    background-image: radial-gradient(120% 60% at 50% -10%, rgba(201, 169, 97, 0.07), transparent 60%);
-    background-attachment: fixed;
-  }
 
   button,
   a,
@@ -82,60 +77,44 @@
    Componentes de marca
    --------------------------------------------------------------------------- */
 
-/* Título serifado de destaque */
+/* Título forte (mesma fonte do resto, só mais pesada) */
 .font-display {
   font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  font-variant-numeric: lining-nums;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
-/* Texto em ouro com brilho metálico */
+/* Destaque em dourado (cor lisa, sem brilho) */
 .text-gold-gradient {
-  background: var(--lux-gold-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--color-gold);
 }
 
-/* Botão principal em ouro escovado */
+/* Botão principal: dourado liso */
 .btn-gold {
-  background: var(--lux-gold-gradient);
-  color: #14110B;
-  box-shadow: 0 8px 24px -10px rgba(201, 169, 97, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  background: var(--color-gold);
+  color: #12100D;
 }
 .btn-gold:active {
   transform: scale(0.98);
 }
 
-/* Cartão de luxo: superfície quente, filete dourado e luz interna no topo */
-.lux-card {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 40%), var(--color-surface);
-  border: 1px solid var(--lux-hairline);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 18px 40px -28px rgba(0, 0, 0, 0.9);
-}
-
+/* Cartão: superfície lisa com borda discreta */
+.lux-card,
 .lux-card-gold {
-  background:
-    radial-gradient(140% 90% at 100% 0%, rgba(201, 169, 97, 0.12), transparent 55%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 40%),
-    var(--color-surface);
-  border: 1px solid var(--lux-hairline-strong);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 24px 50px -30px rgba(201, 169, 97, 0.35);
+  background: var(--color-surface);
+  border: 1px solid var(--lux-hairline);
 }
 
-/* Filete fino dourado (divisores) */
+/* Divisor */
 .hairline-gold {
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(201, 169, 97, 0.45), transparent);
+  background: var(--lux-hairline);
 }
 
-/* Rótulo pequeno em versalete espaçado */
+/* Rótulo pequeno acima de um título */
 .eyebrow {
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 600;
   color: var(--color-muted);
 }
 

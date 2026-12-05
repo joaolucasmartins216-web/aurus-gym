@@ -1061,7 +1061,7 @@ export const BASE_EXERCISE_CATALOG: CatalogExercise[] = [
   },
   {
     id: 'e22',
-    name: 'Stomach Vacuum (Vácuo Abdominal Clássico)',
+    name: 'Vácuo abdominal',
     targetGroup: 'cintura',
     muscleFilter: 'abdomen',
     primaryMuscleLabel: 'Transverso do abdômen',

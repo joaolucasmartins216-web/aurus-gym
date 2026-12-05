@@ -22,9 +22,8 @@ import {
   generateAlgorithmicExerciseSwap,
   generateAlgorithmicWorkoutPlan
 } from './utils/localCoachEngine';
-import { Sidebar } from './components/Sidebar';
 import { Header } from './components/Header';
-import { ArenaView } from './components/ArenaView';
+import { WorkoutView } from './components/WorkoutView';
 import { DailyGuideModal } from './components/DailyGuideModal';
 import { BottomNav } from './components/BottomNav';
 import { DashboardHomeView } from './components/DashboardHomeView';
@@ -69,9 +68,8 @@ import {
 const lazyNamed = <T extends Record<string, any>, K extends keyof T>(loader: () => Promise<T>, name: K) =>
   lazy(() => loader().then((m) => ({ default: m[name] })));
 const BiometricsWizard = lazyNamed(() => import('./components/BiometricsWizard'), 'BiometricsWizard');
-const Scanner3DView = lazyNamed(() => import('./components/Scanner3DView'), 'Scanner3DView');
 const ExercisesLibraryView = lazyNamed(() => import('./components/ExercisesLibraryView'), 'ExercisesLibraryView');
-const EvolutionView = lazyNamed(() => import('./components/EvolutionView'), 'EvolutionView');
+const ProgressView = lazyNamed(() => import('./components/ProgressView'), 'ProgressView');
 const ProfileSettingsView = lazyNamed(() => import('./components/ProfileSettingsView'), 'ProfileSettingsView');
 
 export default function App() {
@@ -349,7 +347,7 @@ export default function App() {
   const handleStartSessionExplicit = useCallback(() => {
     ensureSessionStarted();
     setShowResumeBanner(false);
-    showToast('Sessão de treino iniciada! Bom treino!', 'emerald');
+    showToast('Bom treino!', 'emerald');
   }, [ensureSessionStarted, showToast]);
 
   const handleStartWorkoutFromDashboard = useCallback(
@@ -395,7 +393,7 @@ export default function App() {
       if (newDayId === selectedDayId) return;
       if (stopwatch.status !== 'not_started') {
         showToast(
-          'Há um treino em andamento na Arena. Continue ou descarte a sessão atual antes de trocar de dia.',
+          'Você tem um treino em andamento. Termine ou descarte antes de trocar de dia.',
           'gold'
         );
         setShowResumeBanner(true);
@@ -501,7 +499,7 @@ export default function App() {
       dynamicWorkouts.find((d) => d.id === targetDayId) || currentDayWorkout;
     resetActiveSessionState(targetDay, lastExerciseWeights);
 
-    showToast('Sessão descartada. Nenhum dado foi salvo no histórico.', 'gold');
+    showToast('Treino descartado.', 'gold');
   }, [
     pendingSwitchDayId,
     selectedDayId,
@@ -536,7 +534,7 @@ export default function App() {
     let nextDays: string[];
     if (currentDays.includes(dayId)) {
       if (currentDays.length <= 1) {
-        showToast('Mantenha pelo menos 1 dia de treino selecionado na semana!', 'rose');
+        showToast('Deixe pelo menos 1 dia de treino marcado.', 'rose');
         return;
       }
       nextDays = currentDays.filter((d) => d !== dayId);
@@ -552,14 +550,20 @@ export default function App() {
     setProfile(updated);
   };
 
-  const handleSaveAndFinishWizard = (goToTab = 'scanner') => {
+  const handleSaveAndFinishWizard = (goToTab = 'evolucao') => {
     setIsSavingMetrics(true);
     repository.set('metrics', metrics);
     repository.set('profile', profile);
     repository.set('onboardingDone', true);
     setOnboardingCompleted(true);
+    // Cada vez que as medidas são salvas, guarda uma foto delas com a data (para comparar depois)
+    const realCount = checkins.filter((c) => !isDemoCheckin(c)).length;
+    setCheckins((prev) => [
+      buildCheckinRecord({ note: 'Medidas atualizadas', realCount, metrics, goldenAnalysis, nowMs: Date.now() }),
+      ...prev
+    ]);
     setIsSavingMetrics(false);
-    showToast('Diagnóstico Biométrico salvo! Avatar 3D calibrado.', 'emerald');
+    showToast('Medidas salvas.', 'emerald');
     setActiveTab(goToTab);
   };
 
@@ -620,7 +624,7 @@ export default function App() {
       });
       return { ...prev, [exerciseId]: list };
     });
-    showToast('Série extra adicionada ao exercício!', 'gold');
+    showToast('Série a mais adicionada.', 'gold');
   };
 
   const handleToggleSetCompleted = (exercise: ExerciseItem, setIndex: number) => {
@@ -672,7 +676,7 @@ export default function App() {
       return [synthesized, ...prev];
     });
     setActiveExerciseIndex(currentDayWorkout.exercises.length);
-    showToast('Exercício adicionado à fila de hoje e reconhecido no catálogo!', 'emerald');
+    showToast('Exercício adicionado ao treino de hoje.', 'emerald');
   };
 
   const handleFinishWorkout = () => {
@@ -684,7 +688,7 @@ export default function App() {
     );
 
     if (completedSets === 0) {
-      showToast('Conclua pelo menos uma série na Arena antes de finalizar!', 'rose');
+      showToast('Faça pelo menos uma série antes de terminar.', 'rose');
       return;
     }
 
@@ -721,7 +725,7 @@ export default function App() {
       // Open the Stitch Workout Summary screen
       setCompletedWorkoutSummary(result.completedWorkout);
       showToast(
-        `Treino finalizado com sucesso! Tonelagem total: ${result.completedWorkout.tonnage.toLocaleString('pt-BR')} kg.`,
+        'Treino salvo. Bom trabalho!',
         'emerald'
       );
     } finally {
@@ -759,8 +763,8 @@ export default function App() {
     setIsGeneratingAiWorkout(true);
     showToast(
       options.scope === 'day'
-        ? `A IA está reformulando o treino de ${currentDayWorkout?.dayName}...`
-        : `A IA está montando sua divisão nos ${activeSelectedDays.length} dias selecionados...`,
+        ? `Montando o treino de ${currentDayWorkout?.dayName}...`
+        : `Montando seus treinos para ${activeSelectedDays.length} dias...`,
       'gold'
     );
 
@@ -796,22 +800,22 @@ export default function App() {
         resetActiveSessionState(nextCurrentDay, lastExerciseWeights);
         showToast(
           options.scope === 'day'
-            ? `Treino de ${currentDayWorkout?.dayName} reformulado com sucesso!`
-            : `Divisão de ${activeSelectedDays.length} dias reformulada com sucesso!`,
+            ? `Treino de ${currentDayWorkout?.dayName} atualizado.`
+            : `Treinos dos ${activeSelectedDays.length} dias atualizados.`,
           'emerald'
         );
       } else {
         setSessionSets(applied.updatedSessionSets);
         showToast(
           applied.preservedCompletedExercisesCount > 0
-            ? `Rotina atualizada! Seus ${applied.preservedCompletedExercisesCount} exercício(s) com séries concluídas hoje foram preservados.`
-            : 'Rotina atualizada preservando sua sessão ativa em andamento!',
+            ? 'Treinos atualizados. O que você já fez hoje foi mantido.'
+            : 'Treinos atualizados. Seu treino de agora foi mantido.',
           'emerald'
         );
       }
     } catch (e) {
       console.error('Error reformulating workout:', e);
-      showToast('A IA aplicou a reformulação algorítmica direta.', 'gold');
+      showToast('Treinos atualizados.', 'gold');
     } finally {
       setIsGeneratingAiWorkout(false);
     }
@@ -839,7 +843,7 @@ export default function App() {
     if (!swapPermission.allowed) {
       showToast(
         swapPermission.reason ||
-          'Não é possível substituir um exercício que já possui séries concluídas nesta sessão.',
+          'Não dá para trocar um exercício que já tem série feita.',
         'rose'
       );
       return;
@@ -865,9 +869,9 @@ export default function App() {
         next[newEx.id] = buildFreshSetsForExercise(newEx, lastExerciseWeights);
         return next;
       });
-      showToast(`Exercício substituído por: ${newEx.name}`, 'emerald');
+      showToast(`Trocado por: ${newEx.name}`, 'emerald');
     } catch {
-      showToast('Não foi possível trocar no momento.', 'rose');
+      showToast('Não deu para trocar agora.', 'rose');
     } finally {
       setSwappingExerciseId(null);
     }
@@ -903,23 +907,23 @@ export default function App() {
     const newRecord = buildCheckinRecord({ note, realCount, metrics, goldenAnalysis, nowMs: Date.now() });
     setCheckins((prev) => [newRecord, ...prev]);
     setIsSavingCheckin(false);
-    showToast('Check-in biométrico registrado na linha do tempo!', 'emerald');
+    showToast('Medidas salvas.', 'emerald');
   };
 
   const handleDeleteCheckin = (id: string) => {
     setCheckins((prev) => prev.filter((c) => c.id !== id));
-    showToast('Check-in removido.', 'gold');
+    showToast('Medida apagada.', 'gold');
   };
 
   const handleSeedDemoEvolution = () => {
     const demo = buildDemoCheckins(Date.now(), metrics, goldenAnalysis);
     setCheckins((prev) => [...demo, ...prev.filter((c) => !isDemoCheckin(c))]);
-    showToast('Simulação trimestral demonstrativa carregada separadamente!', 'gold');
+    showToast('Medidas de exemplo carregadas.', 'gold');
   };
 
   const handleClearDemoCheckins = () => {
     setCheckins((prev) => prev.filter((c) => !isDemoCheckin(c)));
-    showToast('Registros de simulação removidos.', 'gold');
+    showToast('Medidas de exemplo apagadas.', 'gold');
   };
 
   // Backup Export & Import
@@ -964,7 +968,7 @@ export default function App() {
           }
         }
         showToast(
-          'Backup importado com sucesso! Sua sessão ativa atual foi preservada.',
+          'Cópia recuperada. Seu treino de agora foi mantido.',
           'emerald'
         );
         return;
@@ -991,12 +995,12 @@ export default function App() {
         setShowResumeBanner(true);
         setActiveTab('executar');
         showToast(
-          'Backup e rascunho de sessão ativa restaurados com sucesso!',
+          'Cópia recuperada, com o treino que estava em andamento.',
           'emerald'
         );
       } else {
         resetActiveSessionState(currentDayWorkout, data.lastExerciseWeights || lastExerciseWeights);
-        showToast('Backup importado com sucesso! Dados confirmados restaurados.', 'emerald');
+        showToast('Cópia recuperada.', 'emerald');
       }
     },
     [
@@ -1023,8 +1027,8 @@ export default function App() {
     });
     showToast(
       activeSessionSnapshot
-        ? 'Backup completo (incluindo sessão ativa em andamento) exportado!'
-        : 'Backup completo exportado com sucesso!',
+        ? 'Cópia de segurança salva.'
+        : 'Cópia de segurança salva.',
       'emerald'
     );
   };
@@ -1038,7 +1042,7 @@ export default function App() {
         const parsed = JSON.parse(e.target?.result as string);
         const validation = validateBackupPayload(parsed);
         if (!validation.valid || !validation.data) {
-          showToast(validation.error || 'Arquivo de backup inválido.', 'rose');
+          showToast(validation.error || 'Esse arquivo não é uma cópia do AURUS.', 'rose');
           return;
         }
 
@@ -1062,13 +1066,16 @@ export default function App() {
         setShowDailyGuideModal(false);
       } catch (err) {
         console.error('Error importing backup:', err);
-        showToast('Arquivo de backup inválido.', 'rose');
+        showToast('Esse arquivo não é uma cópia do AURUS.', 'rose');
       } finally {
         event.target.value = '';
       }
     };
     reader.readAsText(file);
   };
+
+  // Durante o treino a tela fica só com o exercício (sem cabeçalho nem abas)
+  const isInWorkout = activeTab === 'executar' && stopwatch.status !== 'not_started';
 
   const activeSessionStats = useMemo(
     () => countCompletedSetsInSession(currentDayWorkout?.exercises || [], sessionSets),
@@ -1105,8 +1112,8 @@ export default function App() {
       setSessionSets(applied.updatedSessionSets);
       showToast(
         scope === 'day'
-          ? 'Ajuste do treino do dia aplicado com sucesso!'
-          : 'Ajuste semanal aplicado à sua rotina!',
+          ? 'Treino do dia atualizado.'
+          : 'Treinos da semana atualizados.',
         'emerald'
       );
     },
@@ -1143,34 +1150,13 @@ export default function App() {
           setOnboardingCompleted(true);
           setShowOnboardingModal(false);
           setActiveTab(destination);
-          showToast('Perfil e rotina configurados com sucesso!', 'emerald');
+          showToast('Tudo pronto!', 'emerald');
         }}
         onCloseOrSkip={() => setShowOnboardingModal(false)}
       />
 
       {/* AVISO DE FIM DE DESCANSO */}
       <RestFinishedBanner visible={timerFinishedAlert} onDismiss={() => setTimerFinishedAlert(false)} />
-
-      {/* SIDEBAR NAVIGATION */}
-      <Sidebar
-        activeTab={activeTab}
-        setActiveTab={(tab) => {
-          if (tab === 'perfil') setProfileSubView('profile_home');
-          setActiveTab(tab);
-        }}
-        mobileMenuOpen={mobileMenuOpen}
-        setMobileMenuOpen={setMobileMenuOpen}
-        profile={profile}
-        goldenAnalysis={goldenAnalysis}
-        customAiWorkouts={customAiWorkouts}
-        onOpenDailyGuide={() => setShowDailyGuideModal(true)}
-        onQuickReformulateWeek={() => handleReformulateWorkout({ scope: 'week' })}
-        isGeneratingAi={isGeneratingAiWorkout}
-        onOpenWizard={() => {
-          setActiveTab('questionario');
-          setWizardStep(1);
-        }}
-      />
 
       {/* DAILY GUIDE MODAL */}
       <DailyGuideModal
@@ -1241,18 +1227,18 @@ export default function App() {
 
       {/* MAIN CONTENT AREA */}
       <div className="flex-1 flex flex-col min-w-0 bg-ink text-fg">
+        {!isInWorkout && (
         <Header
           activeTab={activeTab}
           setActiveTab={(tab) => {
             if (tab === 'perfil') setProfileSubView('profile_home');
             setActiveTab(tab);
           }}
-          onOpenMobileMenu={() => setMobileMenuOpen(true)}
-          onOpenDailyGuide={() => setShowDailyGuideModal(true)}
           userName={profile.nome}
         />
+        )}
 
-        <main className="flex-1 px-4 sm:px-6 pt-4 pb-28 lg:pb-8 max-w-7xl w-full mx-auto space-y-5 sm:space-y-6">
+        <main className={`flex-1 px-5 w-full max-w-md mx-auto ${isInWorkout ? 'pt-safe pb-6' : 'pt-1 pb-28'}`}>
           <Suspense fallback={<div className="min-h-[60vh]" aria-busy="true" />}>
           {/* TAB 0: DASHBOARD PRINCIPAL (INÍCIO) */}
           {activeTab === 'inicio' && (
@@ -1277,6 +1263,7 @@ export default function App() {
                 setActiveTab(tab);
               }}
               onStartWorkoutSession={handleStartWorkoutFromDashboard}
+              isSessionActive={stopwatch.status !== 'not_started'}
             />
           )}
 
@@ -1296,13 +1283,13 @@ export default function App() {
               preferences={preferences}
               onUpdatePreferences={(updated) => {
                 setPreferences(updated);
-                showToast('Preferência atualizada!', 'emerald');
+                showToast('Salvo.', 'emerald');
               }}
               onSaveFullProfile={(updatedProfile) => {
                 setProfile(updatedProfile);
                 repository.set('onboardingDone', true);
                 setOnboardingCompleted(true);
-                showToast('Perfil e rotina atualizados com sucesso!', 'emerald');
+                showToast('Perfil salvo.', 'emerald');
               }}
               onExportBackup={handleExportBackup}
               onImportBackup={handleImportBackup}
@@ -1310,7 +1297,7 @@ export default function App() {
               onResetWorkoutHistory={() => {
                 setWorkoutHistory([]);
                 setLastExerciseWeights({});
-                showToast('Histórico de treinos redefinido.', 'gold');
+                showToast('Histórico apagado.', 'gold');
               }}
               isSessionActive={
                 stopwatch.status !== 'not_started' || activeSessionStats.completedSets > 0
@@ -1354,7 +1341,7 @@ export default function App() {
               onToggleTrainingDay={handleToggleTrainingDay}
               onSaveAndFinish={handleSaveAndFinishWizard}
               onSaveAndGenerateAi={async () => {
-                handleSaveAndFinishWizard('scanner');
+                handleSaveAndFinishWizard('evolucao');
                 handleReformulateWorkout({ scope: 'week' });
               }}
               isSaving={isSavingMetrics}
@@ -1363,33 +1350,9 @@ export default function App() {
             />
           )}
 
-          {/* TAB 2: 3D SCANNER (GRUPO 3) */}
-          {activeTab === 'scanner' && (
-            <Scanner3DView
-              goldenAnalysis={goldenAnalysis}
-              selectedPartKey={selectedPartKey}
-              onSelectPart={setSelectedPartKey}
-              onOpenWizard={() => {
-                setActiveTab('questionario');
-                setWizardStep(1);
-              }}
-              onGenerateAiWorkout={() => handleReformulateWorkout({ scope: 'week' })}
-              isGeneratingAi={isGeneratingAiWorkout}
-              profile={profile}
-              metrics={metrics}
-              onboardingCompleted={onboardingCompleted}
-              workoutHistory={workoutHistory}
-              checkins={checkins}
-              onAddCheckin={handleAddCheckin}
-              onDeleteCheckin={handleDeleteCheckin}
-              onSeedDemoEvolution={handleSeedDemoEvolution}
-              onClearDemoCheckins={handleClearDemoCheckins}
-            />
-          )}
-
           {/* TAB 3: LIVE ARENA */}
           {activeTab === 'executar' && currentDayWorkout && (
-            <ArenaView
+            <WorkoutView
               currentDayWorkout={currentDayWorkout}
               dynamicWorkouts={dynamicWorkouts}
               selectedDayId={selectedDayId}
@@ -1466,12 +1429,12 @@ export default function App() {
               isGeneratingAi={isGeneratingAiWorkout}
               onResetToDefault={() => {
                 if (stopwatch.status !== 'not_started' || activeSessionStats.completedSets > 0) {
-                  showToast('Finalize ou descarte o treino em andamento antes de restaurar o template.', 'gold');
+                  showToast('Termine ou descarte o treino de agora antes disso.', 'gold');
                   setActiveTab('executar');
                   return;
                 }
                 setCustomAiWorkouts(null);
-                showToast('Restaurado para o template inicial.', 'gold');
+                showToast('Treinos voltaram ao original.', 'gold');
               }}
               onNavigateToArena={(dayId) => {
                 if (dayId && dayId !== selectedDayId) {
@@ -1495,7 +1458,7 @@ export default function App() {
               customExercises={customExercises}
               onSaveCustomExercises={(updatedList) => {
                 setCustomExercises(updatedList);
-                showToast('Exercício personalizado salvo no catálogo!', 'emerald');
+                showToast('Exercício salvo.', 'emerald');
               }}
               onUpdateWorkoutsAndSessionSets={(
                 updatedWorkouts,
@@ -1520,24 +1483,14 @@ export default function App() {
           )}
 
           {/* TAB 5: EVOLUTION & CHECKINS */}
-          {activeTab === 'evolucao' && (
-            <EvolutionView
+          {(activeTab === 'evolucao' || activeTab === 'scanner') && (
+            <ProgressView
               profile={profile}
               metrics={metrics}
               goldenAnalysis={goldenAnalysis}
+              onboardingCompleted={onboardingCompleted}
               checkins={checkins}
               workoutHistory={workoutHistory}
-              lastExerciseWeights={lastExerciseWeights}
-              dynamicWorkouts={dynamicWorkouts}
-              initialExerciseId={initialEvolutionExerciseId}
-              onClearInitialExerciseId={() => setInitialEvolutionExerciseId(null)}
-              initialSubView={initialEvolutionSubView}
-              onClearInitialSubView={() => setInitialEvolutionSubView(null)}
-              onAddCheckin={handleAddCheckin}
-              onDeleteCheckin={handleDeleteCheckin}
-              onSeedDemoEvolution={handleSeedDemoEvolution}
-              onClearDemoCheckins={handleClearDemoCheckins}
-              isSavingCheckin={isSavingCheckin}
               onNavigateTab={setActiveTab}
             />
           )}
@@ -1545,6 +1498,7 @@ export default function App() {
         </main>
 
         {/* FIXED BOTTOM NAVIGATION FOR MOBILE */}
+        {!isInWorkout && (
         <BottomNav
           activeTab={activeTab}
           setActiveTab={(tab) => {
@@ -1553,6 +1507,7 @@ export default function App() {
           }}
           redZonesCount={goldenAnalysis.redZones.length}
         />
+        )}
       </div>
     </div>
   );

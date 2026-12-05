@@ -78,8 +78,8 @@ export const INITIAL_AI_WORKOUTS: WorkoutDay[] = [
     id: 'seg',
     dayName: 'Segunda-feira',
     shortDay: 'SEG',
-    title: 'Treino A // Hipertrofia de Peitoral & Braço',
-    subtitle: 'Expansão de Caixa Torácica (Delta 33cm) e Tríceps',
+    title: 'Treino A · Peito e tríceps',
+    subtitle: 'Peito, tríceps e pescoço',
     focusGroups: ['peito', 'braco', 'pescoco'],
     mobility: [
       {
@@ -157,8 +157,8 @@ export const INITIAL_AI_WORKOUTS: WorkoutDay[] = [
     id: 'ter',
     dayName: 'Terça-feira',
     shortDay: 'TER',
-    title: 'Treino B // Dorsais, Bíceps Progressivo & Cintura',
-    subtitle: 'Manutenção de Simetria, Pico de Bíceps e Compactação do Core',
+    title: 'Treino B · Costas, bíceps e abdômen',
+    subtitle: 'Costas, bíceps e abdômen',
     focusGroups: ['ombros', 'braco', 'cintura'],
     mobility: [
       {
@@ -204,7 +204,7 @@ export const INITIAL_AI_WORKOUTS: WorkoutDay[] = [
       },
       {
         id: 'e9',
-        name: 'Prancha Abdominal RKC',
+        name: 'Prancha abdominal',
         targetGroup: 'cintura',
         baseSets: 4,
         reps: '45 seg',
@@ -230,8 +230,8 @@ export const INITIAL_AI_WORKOUTS: WorkoutDay[] = [
     id: 'qua',
     dayName: 'Quarta-feira',
     shortDay: 'QUA',
-    title: 'Treino C // Potência & Volume de Membros Inferiores',
-    subtitle: 'Foco em Coxas e Estabilidade de Joelho para Futsal/Vôlei',
+    title: 'Treino C · Pernas',
+    subtitle: 'Coxas e panturrilhas',
     focusGroups: ['coxa', 'panturrilha'],
     mobility: [
       {
@@ -303,8 +303,8 @@ export const INITIAL_AI_WORKOUTS: WorkoutDay[] = [
     id: 'qui',
     dayName: 'Quinta-feira',
     shortDay: 'QUI',
-    title: 'Treino D // Reforço AUREUS: Peito e Braços',
-    subtitle: 'Ataque Intensivo às Zonas Vermelhas (Peito e Braços)',
+    title: 'Treino D · Peito e braços',
+    subtitle: 'Peito, bíceps e tríceps',
     focusGroups: ['peito', 'braco', 'pescoco'],
     mobility: [
       {
@@ -328,7 +328,7 @@ export const INITIAL_AI_WORKOUTS: WorkoutDay[] = [
       },
       {
         id: 'e17',
-        name: 'Dips / Paralelas ou Graviton',
+        name: 'Paralelas (ou graviton)',
         targetGroup: 'peito',
         baseSets: 3,
         reps: '10-12',
@@ -376,13 +376,13 @@ export const INITIAL_AI_WORKOUTS: WorkoutDay[] = [
     id: 'sex',
     dayName: 'Sexta-feira',
     shortDay: 'SEX',
-    title: 'Treino E // Recuperação Ativa, Mobilidade & Vacuum',
-    subtitle: 'Dia Específico do Atleta: Mobilidade, Alongamento e Redução de Cintura',
+    title: 'Treino E · Mobilidade e cardio',
+    subtitle: 'Alongamento, cardio leve e abdômen',
     focusGroups: ['cintura', 'panturrilha'],
     mobility: [
       {
         id: 'm6',
-        name: 'Fluxo Completo de Mobilidade (World’s Greatest Stretch)',
+        name: 'Alongamento dinâmico completo',
         duration: '10 min',
         focus: 'Quadril, Tornozelo e Descompressão Torácica'
       },
@@ -396,7 +396,7 @@ export const INITIAL_AI_WORKOUTS: WorkoutDay[] = [
     exercises: [
       {
         id: 'e21',
-        name: 'Cardio Contínuo em Ritmo Moderado (Zona 2)',
+        name: 'Cardio leve (esteira ou bike)',
         targetGroup: 'cintura',
         baseSets: 1,
         reps: '30-40 min',
@@ -407,7 +407,7 @@ export const INITIAL_AI_WORKOUTS: WorkoutDay[] = [
       },
       {
         id: 'e22',
-        name: 'Stomach Vacuum (Vácuo Abdominal Clássico)',
+        name: 'Vácuo abdominal',
         targetGroup: 'cintura',
         baseSets: 5,
         reps: '25 seg',
@@ -422,8 +422,8 @@ export const INITIAL_AI_WORKOUTS: WorkoutDay[] = [
     id: 'sab',
     dayName: 'Sábado',
     shortDay: 'SÁB',
-    title: 'Treino F // Híbrido de Simetria & Esporte',
-    subtitle: 'Refino de Posteriores, Panturrilhas, Core e Bíceps',
+    title: 'Treino F · Posterior e panturrilha',
+    subtitle: 'Posterior de coxa, panturrilha, abdômen e bíceps',
     focusGroups: ['coxa', 'cintura', 'panturrilha', 'braco'],
     mobility: [
       {
@@ -436,7 +436,7 @@ export const INITIAL_AI_WORKOUTS: WorkoutDay[] = [
     exercises: [
       {
         id: 'e23',
-        name: 'Stiff com Halteres ou Barra (RDL)',
+        name: 'Stiff com halteres ou barra',
         targetGroup: 'coxa',
         baseSets: 4,
         reps: '10-12',

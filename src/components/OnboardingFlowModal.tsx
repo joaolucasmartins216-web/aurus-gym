@@ -1,20 +1,6 @@
 import React, { useState } from 'react';
-import {
-  ArrowLeft,
-  ArrowRight,
-  Calendar,
-  Check,
-  CheckCircle2,
-  Dumbbell,
-  Eye,
-  Sparkles,
-  TrendingUp,
-  User,
-  Wand2,
-  X
-} from 'lucide-react';
+import { ArrowLeft, Check, Dumbbell, TrendingUp, Ruler } from 'lucide-react';
 import { BiometricMetrics, UserProfile } from '../types';
-import { AurusLogo } from './AurusLogo';
 
 interface OnboardingFlowModalProps {
   isOpen: boolean;
@@ -43,23 +29,23 @@ const DAY_PILLS = [
 const OBJECTIVES = [
   {
     id: 'Hipertrofia & Proporção Áurea',
-    title: 'Hipertrofia & Estética',
-    desc: 'Ganho de massa muscular com simetria proporcional.'
+    title: 'Ganhar músculo',
+    desc: 'Corpo maior e mais proporcional.'
   },
   {
     id: 'Ganho de Força Bruta',
-    title: 'Ganho de Força',
-    desc: 'Progressão consistente de cargas nos grandes levantamentos.'
+    title: 'Ficar mais forte',
+    desc: 'Levantar cada vez mais peso.'
   },
   {
     id: 'Condicionamento Híbrido',
-    title: 'Condicionamento & Esporte',
-    desc: 'Equilíbrio entre musculação, resistência e esportes.'
+    title: 'Fôlego e esporte',
+    desc: 'Musculação junto com outro esporte.'
   },
   {
     id: 'Definição & Recomposição',
-    title: 'Definição Muscular',
-    desc: 'Manutenção de massa magra e redução de percentual.'
+    title: 'Perder gordura',
+    desc: 'Manter o músculo e secar.'
   }
 ];
 
@@ -105,16 +91,16 @@ export function OnboardingFlowModal({
 
   const handleNextFromStep3 = () => {
     if (!nome.trim()) {
-      setValidationError('Informe seu nome ou apelido para personalizar seu perfil.');
+      setValidationError('Escreva seu nome.');
       return;
     }
     setValidationError(null);
-    setStep(4);
+    setStep(3);
   };
 
   const handleNextFromStep4 = () => {
     if (diasSelecionados.length === 0) {
-      setValidationError('Selecione pelo menos 1 dia de treino por semana.');
+      setValidationError('Marque pelo menos 1 dia.');
       return;
     }
     setValidationError(null);
@@ -125,7 +111,7 @@ export function OnboardingFlowModal({
     setDiasSelecionados((prev) => {
       if (prev.includes(dayId)) {
         if (prev.length <= 1) {
-          setValidationError('Mantenha pelo menos 1 dia de treino selecionado.');
+          setValidationError('Deixe pelo menos 1 dia marcado.');
           return prev;
         }
         setValidationError(null);
@@ -171,16 +157,21 @@ export function OnboardingFlowModal({
     onCompleteOnboarding(finalProfile, finalMetrics, destination);
   };
 
+  const btnPrimary =
+    'w-full h-14 rounded-[14px] bg-gold text-[#12100D] text-[17px] font-extrabold cursor-pointer';
+  const errorBox = validationError && (
+    <p className="rounded-2xl border border-bad/60 bg-raised px-4 py-3 text-[15px]">{validationError}</p>
+  );
+
   return (
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Configuração inicial AURUS GYM"
-      className="fixed inset-0 z-50 bg-ink text-fg flex flex-col justify-between overflow-y-auto"
+      aria-label="Começar no AURUS GYM"
+      className="fixed inset-0 z-50 bg-ink text-fg overflow-y-auto"
     >
-      {/* Top Progress Header */}
-      <header className="w-full max-w-md mx-auto px-5 pt-5 pb-3 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
+      <div className="min-h-full w-full max-w-md mx-auto px-5 pt-safe pb-8 flex flex-col">
+        <header className="h-16 flex items-center justify-between">
           {step > 1 ? (
             <button
               type="button"
@@ -188,357 +179,160 @@ export function OnboardingFlowModal({
                 setValidationError(null);
                 setStep((prev) => Math.max(1, prev - 1) as OnboardingStep);
               }}
-              aria-label="Voltar etapa anterior"
-              className="w-9 h-9 rounded-xl bg-surface border border-white/[0.08] flex items-center justify-center text-fg hover:bg-raised cursor-pointer"
+              aria-label="Voltar"
+              className="w-11 h-11 -ml-2 flex items-center justify-center text-muted cursor-pointer"
             >
-              <ArrowLeft className="w-4 h-4" />
+              <ArrowLeft className="w-6 h-6" />
             </button>
           ) : (
-            <AurusLogo size="sm" />
+            <span className="text-[15px] font-extrabold tracking-[0.08em] text-gold">AURUS</span>
           )}
-          <span className="text-xs font-bold tracking-wider uppercase text-gold">
-            Etapa {step} de 5
-          </span>
-        </div>
+          <span className="text-[15px] text-muted">{step} de 3</span>
+          <button
+            type="button"
+            onClick={onCloseOrSkip}
+            className="min-h-[44px] px-1 text-[15px] font-semibold text-muted cursor-pointer"
+          >
+            Pular
+          </button>
+        </header>
 
-        {/* Barra de progresso segmentada */}
-        <div className="flex items-center gap-1.5 flex-1 max-w-[140px]">
-          {[1, 2, 3, 4, 5].map((idx) => (
-            <span
-              key={idx}
-              className={`h-1.5 flex-1 rounded-full transition-colors ${
-                idx <= step ? 'bg-gold' : 'bg-raised'
-              }`}
-            />
-          ))}
-        </div>
-
-        <button
-          type="button"
-          onClick={onCloseOrSkip}
-          aria-label="Pular configuração inicial"
-          className="text-xs font-semibold text-muted hover:text-fg inline-flex items-center gap-1 cursor-pointer"
-        >
-          <span>Pular</span>
-          <X className="w-4 h-4" />
-        </button>
-      </header>
-
-      {/* Main Step Content */}
-      <main className="flex-1 w-full max-w-md mx-auto px-5 py-4 flex flex-col justify-center">
-        {/* ================================================================ */}
-        {/* STEP 1: ABERTURA (SPLASH / IDENTIDADE AURUS GYM)                 */}
-        {/* ================================================================ */}
         {step === 1 && (
-          <div className="text-center space-y-6 py-6">
-            <div className="relative mx-auto w-24 h-24 rounded-3xl bg-surface border border-gold/40 flex items-center justify-center shadow-[0_0_50px_rgba(201, 169, 97,0.18)]">
-              <AurusLogo size="lg" />
+          <div className="flex-1 flex flex-col justify-center gap-8">
+            <div>
+              <h1 className="text-[32px] leading-10 font-extrabold">Bem-vindo ao AURUS</h1>
+              <p className="mt-2 text-[17px] leading-[26px] text-muted">Seu treino de academia, simples.</p>
             </div>
-
-            <div className="space-y-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-raised border border-gold/30 text-[11px] font-bold uppercase tracking-widest text-gold">
-                <Sparkles className="w-3.5 h-3.5" />
-                Performance Precision
-              </span>
-              <h1 className="text-3xl font-extrabold tracking-tight text-fg">
-                AURUS <span className="text-gold">GYM</span>
-              </h1>
-              <p className="text-sm text-muted max-w-xs mx-auto leading-relaxed">
-                Arquitetura de alta performance para acompanhamento de treinos, progressão de cargas e simetria corporal.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-3 gap-2.5 pt-2">
-              <div className="p-3 rounded-2xl bg-surface border border-white/[0.06]">
-                <div className="font-mono text-sm font-extrabold text-gold">
-                  Arena
-                </div>
-                <div className="text-[11px] text-muted mt-0.5">Séries & Timer</div>
-              </div>
-              <div className="p-3 rounded-2xl bg-surface border border-white/[0.06]">
-                <div className="font-mono text-sm font-extrabold text-fg">
-                  Evolução
-                </div>
-                <div className="text-[11px] text-muted mt-0.5">PRs & Volume</div>
-              </div>
-              <div className="p-3 rounded-2xl bg-surface border border-white/[0.06]">
-                <div className="font-mono text-sm font-extrabold text-ok">
-                  3D & IA
-                </div>
-                <div className="text-[11px] text-muted mt-0.5">Simetria Áurea</div>
-              </div>
-            </div>
-
-            <div className="pt-4">
-              <button
-                type="button"
-                onClick={() => setStep(2)}
-                className="w-full h-12 rounded-xl bg-gold hover:bg-gold-bright text-ink font-bold text-sm inline-flex items-center justify-center gap-2 shadow-lg cursor-pointer"
-              >
-                <span>Começar configuração</span>
-                <ArrowRight className="w-4 h-4 stroke-[2.5]" />
-              </button>
-            </div>
-          </div>
-        )}
-
-        {/* ================================================================ */}
-        {/* STEP 2: BOAS-VINDAS (PILARES DO ECOSSISTEMA)                     */}
-        {/* ================================================================ */}
-        {step === 2 && (
-          <div className="space-y-5 py-2">
-            <div className="space-y-1.5">
-              <span className="text-[11px] font-bold uppercase tracking-widest text-gold">
-                BOAS-VINDAS AO AURUS GYM
-              </span>
-              <h1 className="text-2xl font-extrabold text-fg tracking-tight">
-                Tudo para sua evolução na musculação
-              </h1>
-              <p className="text-xs text-muted leading-relaxed">
-                Em menos de 1 minuto vamos ajustar sua rotina semanal. Você não precisa preencher medidas corporais detalhadas agora para começar a treinar.
-              </p>
-            </div>
-
-            <div className="space-y-2.5">
-              <div className="p-3.5 rounded-2xl bg-surface border border-white/[0.06] flex items-start gap-3">
-                <div className="w-10 h-10 rounded-xl bg-raised text-gold flex items-center justify-center shrink-0">
-                  <Dumbbell className="w-5 h-5" />
-                </div>
-                <div>
-                  <h2 className="text-sm font-bold text-fg">
-                    Arena de Execução e Cronômetros
-                  </h2>
-                  <p className="text-xs text-muted mt-0.5">
-                    Registre cargas, repetições e acompanhe o descanso mesmo se minimizar o aplicativo.
-                  </p>
-                </div>
-              </div>
-
-              <div className="p-3.5 rounded-2xl bg-surface border border-white/[0.06] flex items-start gap-3">
-                <div className="w-10 h-10 rounded-xl bg-raised text-gold flex items-center justify-center shrink-0">
-                  <TrendingUp className="w-5 h-5" />
-                </div>
-                <div>
-                  <h2 className="text-sm font-bold text-fg">
-                    Gráficos Reais de Evolução e PRs
-                  </h2>
-                  <p className="text-xs text-muted mt-0.5">
-                    Histórico fiel baseado exclusivamente nas séries que você concluir.
-                  </p>
-                </div>
-              </div>
-
-              <div className="p-3.5 rounded-2xl bg-surface border border-white/[0.06] flex items-start gap-3">
-                <div className="w-10 h-10 rounded-xl bg-raised text-gold flex items-center justify-center shrink-0">
-                  <Eye className="w-5 h-5" />
-                </div>
-                <div>
-                  <h2 className="text-sm font-bold text-fg">
-                    Scanner 3D & Coach IA
-                  </h2>
-                  <p className="text-xs text-muted mt-0.5">
-                    Mapeamento anatômico interativo e ajustes inteligentes na sua rotina.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setStep(3)}
-              className="w-full h-12 rounded-xl bg-gold hover:bg-gold-bright text-ink font-bold text-sm inline-flex items-center justify-center gap-2 shadow-lg cursor-pointer"
-            >
-              <span>Configurar meu perfil</span>
-              <ArrowRight className="w-4 h-4 stroke-[2.5]" />
+            <ul className="flex flex-col gap-5">
+              {[
+                { icon: Dumbbell, text: 'Mostra o treino do dia, um exercício por vez.' },
+                { icon: TrendingUp, text: 'Guarda seus pesos para você ver que está evoluindo.' },
+                { icon: Ruler, text: 'Com suas medidas, mostra o que falta em cada parte do corpo.' }
+              ].map(({ icon: Icon, text }) => (
+                <li key={text} className="flex items-start gap-4 text-[17px] leading-[26px]">
+                  <Icon className="w-6 h-6 mt-0.5 text-gold shrink-0" />
+                  <span>{text}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="text-[14px] text-muted">Tudo fica salvo só no seu celular.</p>
+            <button type="button" onClick={() => setStep(2)} className={btnPrimary}>
+              Começar
             </button>
           </div>
         )}
 
-        {/* ================================================================ */}
-        {/* STEP 3: SEU PERFIL (NOME, EXPERIÊNCIA, OBJETIVO)                 */}
-        {/* ================================================================ */}
-        {step === 3 && (
-          <div className="space-y-5 py-2">
-            <div className="space-y-1">
-              <span className="text-[11px] font-bold uppercase tracking-widest text-gold">
-                PASSO 1 • IDENTIFICAÇÃO
-              </span>
-              <h1 className="text-2xl font-extrabold text-fg tracking-tight">
-                Seu Perfil
-              </h1>
-              <p className="text-xs text-muted">
-                Como devemos chamar você e qual seu foco atual de treinamento?
-              </p>
+        {step === 2 && (
+          <div className="flex-1 flex flex-col gap-6 pt-2">
+            <h1 className="text-[28px] leading-9 font-extrabold">Sobre você</h1>
+            {errorBox}
+            <div className="grid grid-cols-3 gap-3">
+              <label className="col-span-2 flex flex-col gap-1.5">
+                <span className="text-[15px] font-semibold">Seu nome</span>
+                <input
+                  id="onboarding-name-input"
+                  type="text"
+                  value={nome}
+                  onChange={(e) => {
+                    setNome(e.target.value);
+                    if (validationError) setValidationError(null);
+                  }}
+                  placeholder="Ex.: João"
+                  className="h-14 rounded-[14px] border border-[#2E2A24] bg-raised px-4 text-[18px] font-bold focus:outline-none focus:border-gold"
+                />
+              </label>
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[15px] font-semibold">Peso (kg)</span>
+                <input
+                  id="onboarding-weight-input"
+                  type="number"
+                  inputMode="decimal"
+                  step="0.5"
+                  value={pesoOpcional}
+                  onChange={(e) => setPesoOpcional(e.target.value)}
+                  className="h-14 rounded-[14px] border border-[#2E2A24] bg-raised px-4 text-[18px] font-bold focus:outline-none focus:border-gold"
+                />
+              </label>
             </div>
 
-            {validationError && (
-              <div className="p-3 rounded-xl bg-rose-950/60 border border-rose-500/40 text-xs text-rose-200">
-                {validationError}
-              </div>
-            )}
-
-            <div className="space-y-4">
-              <div className="grid grid-cols-3 gap-2.5">
-                <div className="col-span-2 space-y-1.5">
-                  <label
-                    htmlFor="onboarding-name-input"
-                    className="block text-[11px] font-bold uppercase tracking-wider text-muted"
+            <div className="flex flex-col gap-2">
+              <span className="text-[15px] font-semibold">Há quanto tempo você treina?</span>
+              <div className="grid grid-cols-3 gap-2">
+                {([
+                  ['Iniciante', 'Menos de 1 ano'],
+                  ['Intermediário', '1 a 3 anos'],
+                  ['Avançado', 'Mais de 3']
+                ] as const).map(([lvl, label]) => (
+                  <button
+                    key={lvl}
+                    type="button"
+                    aria-pressed={experiencia === lvl}
+                    onClick={() => setExperiencia(lvl)}
+                    className={`min-h-[52px] px-2 rounded-[14px] text-[14px] font-bold cursor-pointer ${
+                      experiencia === lvl ? 'bg-fg text-[#12100D]' : 'bg-surface border border-[#26221D] text-muted'
+                    }`}
                   >
-                    Seu Nome
-                  </label>
-                  <input
-                    id="onboarding-name-input"
-                    type="text"
-                    value={nome}
-                    onChange={(e) => {
-                      setNome(e.target.value);
-                      if (validationError) setValidationError(null);
-                    }}
-                    placeholder="Ex.: João"
-                    className="w-full h-11 bg-surface border border-white/[0.08] focus:border-gold rounded-xl px-3.5 text-sm font-bold text-fg focus:outline-none"
-                  />
-                </div>
-
-                <div className="space-y-1.5">
-                  <label
-                    htmlFor="onboarding-weight-input"
-                    className="block text-[11px] font-bold uppercase tracking-wider text-muted"
-                  >
-                    Peso (kg)
-                  </label>
-                  <input
-                    id="onboarding-weight-input"
-                    type="number"
-                    step="0.5"
-                    value={pesoOpcional}
-                    onChange={(e) => setPesoOpcional(e.target.value)}
-                    className="w-full h-11 bg-surface border border-white/[0.08] focus:border-gold rounded-xl px-3 font-mono text-sm font-bold text-fg focus:outline-none"
-                  />
-                </div>
+                    {label}
+                  </button>
+                ))}
               </div>
+            </div>
 
-              {/* Nível de Experiência */}
-              <div className="space-y-1.5">
-                <span className="block text-[11px] font-bold uppercase tracking-wider text-muted">
-                  Experiência na Musculação
-                </span>
-                <div className="grid grid-cols-3 gap-2">
-                  {(['Iniciante', 'Intermediário', 'Avançado'] as const).map((lvl) => (
+            <div className="flex flex-col gap-2">
+              <span className="text-[15px] font-semibold">O que você quer?</span>
+              <div className="rounded-[20px] border border-[#26221D] bg-surface overflow-hidden">
+                {OBJECTIVES.map((obj) => {
+                  const on = objetivo === obj.id;
+                  return (
                     <button
-                      key={lvl}
+                      key={obj.id}
                       type="button"
-                      onClick={() => setExperiencia(lvl)}
-                      className={`h-11 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
-                        experiencia === lvl
-                          ? 'bg-gold border-gold text-ink'
-                          : 'bg-surface border-white/[0.06] text-muted hover:text-fg'
-                      }`}
+                      aria-pressed={on}
+                      onClick={() => setObjetivo(obj.id)}
+                      className="w-full min-h-[64px] px-4 py-3 flex items-center justify-between gap-3 text-left border-t border-[#221F1B] first:border-t-0 cursor-pointer"
                     >
-                      {lvl}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Objetivo Principal */}
-              <div className="space-y-1.5">
-                <span className="block text-[11px] font-bold uppercase tracking-wider text-muted">
-                  Objetivo Principal
-                </span>
-                <div className="space-y-2">
-                  {OBJECTIVES.map((obj) => {
-                    const isSelected = objetivo === obj.id;
-                    return (
-                      <button
-                        key={obj.id}
-                        type="button"
-                        onClick={() => setObjetivo(obj.id)}
-                        className={`w-full p-3.5 rounded-xl border text-left flex items-center justify-between gap-3 transition-all cursor-pointer ${
-                          isSelected
-                            ? 'bg-raised border-gold'
-                            : 'bg-surface border-white/[0.06] hover:bg-raised/60'
+                      <span>
+                        <span className="block text-[16px] font-bold">{obj.title}</span>
+                        <span className="block text-[14px] text-muted">{obj.desc}</span>
+                      </span>
+                      <span
+                        className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${
+                          on ? 'bg-gold text-[#12100D]' : 'border border-[#3A352E]'
                         }`}
                       >
-                        <div>
-                          <div className="text-xs font-bold text-fg">
-                            {obj.title}
-                          </div>
-                          <div className="text-[11px] text-muted mt-0.5">
-                            {obj.desc}
-                          </div>
-                        </div>
-                        <div
-                          className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 ${
-                            isSelected
-                              ? 'bg-gold text-ink'
-                              : 'border border-white/20'
-                          }`}
-                        >
-                          {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
+                        {on && <Check className="w-4 h-4" strokeWidth={3} />}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={handleNextFromStep3}
-              className="w-full h-12 rounded-xl bg-gold hover:bg-gold-bright text-ink font-bold text-sm inline-flex items-center justify-center gap-2 shadow-lg cursor-pointer"
-            >
-              <span>Continuar para Sua Rotina</span>
-              <ArrowRight className="w-4 h-4 stroke-[2.5]" />
+            <div className="flex-1" />
+            <button type="button" onClick={handleNextFromStep3} className={btnPrimary}>
+              Continuar
             </button>
           </div>
         )}
 
-        {/* ================================================================ */}
-        {/* STEP 4: SUA ROTINA (DIAS DA SEMANA E DURAÇÃO)                    */}
-        {/* ================================================================ */}
-        {step === 4 && (
-          <div className="space-y-5 py-2">
-            <div className="space-y-1">
-              <span className="text-[11px] font-bold uppercase tracking-widest text-gold">
-                PASSO 2 • DISPONIBILIDADE
-              </span>
-              <h1 className="text-2xl font-extrabold text-fg tracking-tight">
-                Sua Rotina
-              </h1>
-              <p className="text-xs text-muted">
-                Selecione os dias em que pretende treinar e o tempo médio disponível por sessão.
-              </p>
-            </div>
-
-            {validationError && (
-              <div className="p-3 rounded-xl bg-rose-950/60 border border-rose-500/40 text-xs text-rose-200">
-                {validationError}
-              </div>
-            )}
-
-            <div className="bg-surface border border-white/[0.06] rounded-2xl p-4 space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-fg">
-                  Dias de treino na semana
-                </span>
-                <span className="font-mono text-xs font-bold text-gold">
-                  {diasSelecionados.length} dias/sem
-                </span>
-              </div>
-
+        {step === 3 && (
+          <div className="flex-1 flex flex-col gap-6 pt-2">
+            <h1 className="text-[28px] leading-9 font-extrabold">Seus dias de treino</h1>
+            {errorBox}
+            <div className="flex flex-col gap-2">
+              <span className="text-[15px] font-semibold">Em quais dias você vai à academia?</span>
               <div className="grid grid-cols-7 gap-1.5">
                 {DAY_PILLS.map((d) => {
-                  const active = diasSelecionados.includes(d.id);
+                  const on = diasSelecionados.includes(d.id);
                   return (
                     <button
                       key={d.id}
                       type="button"
+                      aria-pressed={on}
+                      aria-label={d.full}
                       onClick={() => handleToggleDay(d.id)}
-                      className={`h-11 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                        active
-                          ? 'bg-gold text-ink shadow-sm'
-                          : 'bg-raised text-muted hover:text-fg'
+                      className={`h-12 rounded-xl text-[14px] font-bold cursor-pointer ${
+                        on ? 'bg-gold text-[#12100D]' : 'bg-surface border border-[#26221D] text-muted'
                       }`}
                     >
                       {d.label}
@@ -546,22 +340,20 @@ export function OnboardingFlowModal({
                   );
                 })}
               </div>
+              <p className="text-[14px] text-muted">{diasSelecionados.length} dias por semana</p>
             </div>
 
-            <div className="bg-surface border border-white/[0.06] rounded-2xl p-4 space-y-3">
-              <span className="block text-xs font-bold text-fg">
-                Duração média por sessão
-              </span>
+            <div className="flex flex-col gap-2">
+              <span className="text-[15px] font-semibold">Quanto tempo você tem por treino?</span>
               <div className="grid grid-cols-4 gap-2">
                 {[45, 60, 75, 90].map((min) => (
                   <button
                     key={min}
                     type="button"
+                    aria-pressed={duracaoMediaMin === min}
                     onClick={() => setDuracaoMediaMin(min)}
-                    className={`h-10 rounded-xl font-mono text-xs font-bold transition-all cursor-pointer ${
-                      duracaoMediaMin === min
-                        ? 'bg-gold text-ink'
-                        : 'bg-raised text-muted'
+                    className={`h-12 rounded-xl text-[15px] font-bold cursor-pointer ${
+                      duracaoMediaMin === min ? 'bg-fg text-[#12100D]' : 'bg-surface border border-[#26221D] text-muted'
                     }`}
                   >
                     {min} min
@@ -570,115 +362,23 @@ export function OnboardingFlowModal({
               </div>
             </div>
 
-            <div className="bg-surface border border-white/[0.06] rounded-2xl p-4 space-y-3">
-              <span className="block text-xs font-bold text-fg">
-                Modalidades complementares
-              </span>
-              <div className="flex flex-wrap gap-2">
-                {['Musculação', 'Futsal / Esportes', 'Cardio / Corrida', 'Mobilidade'].map(
-                  (mod) => {
-                    const active = modalidades.includes(mod);
-                    return (
-                      <button
-                        key={mod}
-                        type="button"
-                        onClick={() => handleToggleModality(mod)}
-                        className={`h-9 px-3.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer ${
-                          active
-                            ? 'bg-gold text-ink'
-                            : 'bg-raised text-muted'
-                        }`}
-                      >
-                        {active && <Check className="w-3.5 h-3.5" />}
-                        <span>{mod}</span>
-                      </button>
-                    );
-                  }
-                )}
-              </div>
-            </div>
-
+            <div className="flex-1" />
             <button
               type="button"
-              onClick={handleNextFromStep4}
-              className="w-full h-12 rounded-xl bg-gold hover:bg-gold-bright text-ink font-bold text-sm inline-flex items-center justify-center gap-2 shadow-lg cursor-pointer"
+              onClick={() => {
+                if (diasSelecionados.length === 0) {
+                  setValidationError('Marque pelo menos 1 dia.');
+                  return;
+                }
+                handleFinalize('inicio');
+              }}
+              className={btnPrimary}
             >
-              <span>Revisar Configuração</span>
-              <ArrowRight className="w-4 h-4 stroke-[2.5]" />
+              Pronto
             </button>
           </div>
         )}
-
-        {/* ================================================================ */}
-        {/* STEP 5: TUDO PRONTO (RESUMO E ACESSO AO DASHBOARD)               */}
-        {/* ================================================================ */}
-        {step === 5 && (
-          <div className="space-y-5 py-2 text-center">
-            <div className="w-16 h-16 rounded-full bg-ok/15 border border-ok/40 mx-auto flex items-center justify-center text-ok">
-              <CheckCircle2 className="w-8 h-8" />
-            </div>
-
-            <div className="space-y-1.5">
-              <span className="text-[11px] font-bold uppercase tracking-widest text-ok">
-                CONFIGURAÇÃO CONCLUÍDA
-              </span>
-              <h1 className="text-2xl font-extrabold text-fg tracking-tight">
-                Tudo pronto, {nome.trim() || 'Atleta'}!
-              </h1>
-              <p className="text-xs text-muted max-w-xs mx-auto leading-relaxed">
-                Seu perfil e sua rotina semanal foram configurados. Você pode iniciar um treino na Arena agora ou explorar o painel principal.
-              </p>
-            </div>
-
-            <div className="bg-surface border border-white/[0.06] rounded-2xl p-4 text-left space-y-3">
-              <div className="flex items-center justify-between text-xs border-b border-white/[0.05] pb-2.5">
-                <span className="text-muted">Atleta & Nível</span>
-                <span className="font-bold text-fg">
-                  {nome.trim()} · {experiencia}
-                </span>
-              </div>
-              <div className="flex items-center justify-between text-xs border-b border-white/[0.05] pb-2.5">
-                <span className="text-muted">Objetivo</span>
-                <span className="font-bold text-gold truncate max-w-[200px]">
-                  {objetivo}
-                </span>
-              </div>
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-muted">Programação</span>
-                <span className="font-mono font-bold text-fg">
-                  {diasSelecionados.length} dias/sem · ~{duracaoMediaMin} min
-                </span>
-              </div>
-            </div>
-
-            <div className="space-y-2.5 pt-2">
-              <button
-                type="button"
-                onClick={() => handleFinalize('inicio')}
-                className="w-full h-12 rounded-xl bg-gold hover:bg-gold-bright text-ink font-bold text-sm inline-flex items-center justify-center gap-2 shadow-lg cursor-pointer"
-              >
-                <Check className="w-4 h-4 stroke-[2.5]" />
-                <span>Ir para o Início (Dashboard)</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleFinalize('executar')}
-                className="w-full h-11 rounded-xl bg-raised hover:bg-raised-2 border border-white/[0.08] text-xs font-bold text-fg inline-flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <Dumbbell className="w-4 h-4 text-gold" />
-                <span>Abrir Arena de Treino direto</span>
-              </button>
-            </div>
-          </div>
-        )}
-      </main>
-
-      <footer className="w-full max-w-md mx-auto px-5 pb-6 text-center">
-        <span className="text-[11px] text-muted">
-          AURUS GYM • Seus dados ficam salvos localmente no seu dispositivo
-        </span>
-      </footer>
+      </div>
     </div>
   );
 }
