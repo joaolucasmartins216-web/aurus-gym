@@ -12,6 +12,7 @@
     "check": "npm run typecheck && npm test && npm run build",
     "android:sync": "vite build && cap sync android",
     "android:open": "cap open android",
+    "android:apk": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/gerar-apk.ps1",
     "android:run": "vite build && cap sync android && cap run android"
   },
   "dependencies": {
